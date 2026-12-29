@@ -1,0 +1,66 @@
+// The members' pictures, one for each thing a member may really be doing.
+export global Team {
+    pure public function pose(who: string, mood: string) -> image {
+        if (who == "claude") {
+            if (mood == "blink") { return @image-url("team/claude-blink.webp"); }
+            if (mood == "listen") { return @image-url("team/claude-listen.webp"); }
+            if (mood == "think") { return @image-url("team/claude-think.webp"); }
+            if (mood == "talk") { return @image-url("team/claude-talk.webp"); }
+            if (mood == "object") { return @image-url("team/claude-object.webp"); }
+            if (mood == "agree") { return @image-url("team/claude-agree.webp"); }
+            if (mood == "work") { return @image-url("team/claude-work.webp"); }
+            if (mood == "give") { return @image-url("team/claude-give.webp"); }
+            if (mood == "take") { return @image-url("team/claude-take.webp"); }
+            if (mood == "review") { return @image-url("team/claude-review.webp"); }
+            if (mood == "wait") { return @image-url("team/claude-wait.webp"); }
+            if (mood == "yawn") { return @image-url("team/claude-yawn.webp"); }
+            if (mood == "sleep") { return @image-url("team/claude-sleep.webp"); }
+            if (mood == "wake") { return @image-url("team/claude-wake.webp"); }
+            if (mood == "worry") { return @image-url("team/claude-worry.webp"); }
+            if (mood == "happy") { return @image-url("team/claude-happy.webp"); }
+            if (mood == "proud") { return @image-url("team/claude-proud.webp"); }
+            return @image-url("team/claude-idle.webp");
+        }
+        if (who == "chatgpt") {
+            if (mood == "blink") { return @image-url("team/chatgpt-blink.webp"); }
+            if (mood == "listen") { return @image-url("team/chatgpt-listen.webp"); }
+            if (mood == "think") { return @image-url("team/chatgpt-think.webp"); }
+            if (mood == "talk") { return @image-url("team/chatgpt-talk.webp"); }
+            if (mood == "object") { return @image-url("team/chatgpt-object.webp"); }
+            if (mood == "agree") { return @image-url("team/chatgpt-agree.webp"); }
+            if (mood == "work") { return @image-url("team/chatgpt-work.webp"); }
+            if (mood == "give") { return @image-url("team/chatgpt-give.webp"); }
+            if (mood == "take") { return @image-url("team/chatgpt-take.webp"); }
+            if (mood == "review") { return @image-url("team/chatgpt-review.webp"); }
+            if (mood == "wait") { return @image-url("team/chatgpt-wait.webp"); }
+            if (mood == "yawn") { return @image-url("team/chatgpt-yawn.webp"); }
+            if (mood == "sleep") { return @image-url("team/chatgpt-sleep.webp"); }
+            if (mood == "wake") { return @image-url("team/chatgpt-wake.webp"); }
+            if (mood == "worry") { return @image-url("team/chatgpt-worry.webp"); }
+            if (mood == "happy") { return @image-url("team/chatgpt-happy.webp"); }
+            if (mood == "proud") { return @image-url("team/chatgpt-proud.webp"); }
+            return @image-url("team/chatgpt-idle.webp");
+        }
+        if (who == "gemini") {
+            if (mood == "blink") { return @image-url("team/gemini-blink.webp"); }
+            if (mood == "listen") { return @image-url("team/gemini-listen.webp"); }
+            if (mood == "think") { return @image-url("team/gemini-think.webp"); }
+            if (mood == "talk") { return @image-url("team/gemini-talk.webp"); }
+            if (mood == "object") { return @image-url("team/gemini-object.webp"); }
+            if (mood == "agree") { return @image-url("team/gemini-agree.webp"); }
+            if (mood == "work") { return @image-url("team/gemini-work.webp"); }
+            if (mood == "give") { return @image-url("team/gemini-give.webp"); }
+            if (mood == "take") { return @image-url("team/gemini-take.webp"); }
+            if (mood == "review") { return @image-url("team/gemini-review.webp"); }
+            if (mood == "wait") { return @image-url("team/gemini-wait.webp"); }
+            if (mood == "yawn") { return @image-url("team/gemini-yawn.webp"); }
+            if (mood == "sleep") { return @image-url("team/gemini-sleep.webp"); }
+            if (mood == "wake") { return @image-url("team/gemini-wake.webp"); }
+            if (mood == "worry") { return @image-url("team/gemini-worry.webp"); }
+            if (mood == "happy") { return @image-url("team/gemini-happy.webp"); }
+            if (mood == "proud") { return @image-url("team/gemini-proud.webp"); }
+            return @image-url("team/gemini-idle.webp");
+        }
+        return @image-url("team/claude-idle.webp");
+    }
+}

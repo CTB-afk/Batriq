@@ -1,0 +1,1513 @@
+{
+  "v": 2,
+  "id": "fc1e73dc-53da-4a5e-bfaa-6fa5d3b9582b",
+  "title": "مشروع",
+  "folder": "C:\\Users\\ctbafk\\AppData\\Local\\Temp\\mjl-soecKX\\project",
+  "team": [
+    "gemini"
+  ],
+  "created": "2026-12-24T16:42:57.102Z",
+  "updated": "2026-12-24T16:42:57.834Z",
+  "messages": [
+    {
+      "id": "eb826ceb-974c-49a5-80ed-047886a0f6a7",
+      "from": "user",
+      "text": "البيانات & items عربي الشعار التحميل السعر قائمة المتجر المتجر price price layout price والدفع layout emoji عربي الشراء كلمة v1.2 1500",
+      "at": "2026-12-24T16:42:57.107Z",
+      "image": null,
+      "task": "74146712-7cc1-4833-9431-a69dd7d18ed1"
+    },
+    {
+      "id": "2b9d4a5e-c044-47b9-ad02-a5f1213c3395",
+      "from": "gemini",
+      "text": "سريع سلة حفظ button accessibility function محلياً محلياً بالريال v1.2 عربي موقع عالية header.js موقع price جديد شعار",
+      "at": "2026-12-24T16:42:57.126Z",
+      "task": "74146712-7cc1-4833-9431-a69dd7d18ed1"
+    },
+    {
+      "id": "d1e6ad80-d9b5-412b-9256-713f59be3233",
+      "from": "app",
+      "text": "طلب واضح: يبدؤون التنفيذ مباشرة، كل واحد في جزئه، ثم يدققه من لم يكتبه.",
+      "at": "2026-12-24T16:42:57.127Z",
+      "task": "74146712-7cc1-4833-9431-a69dd7d18ed1"
+    },
+    {
+      "id": "584fc6b4-7ae3-411f-8734-1393331be0cf",
+      "from": "gemini",
+      "text": "سجلت 2 من تفاصيل طلبك، وأضفت 1 يحتاجها المشروع ليكتمل. لن أعتبره مكتملاً حتى يثبت كل واحد منها.\n\nقررت بدل أن أسألك:\n- </material> والدفع const <b>tag</b> price التحميل",
+      "at": "2026-12-24T16:42:57.129Z",
+      "task": "74146712-7cc1-4833-9431-a69dd7d18ed1",
+      "reqs": [
+        {
+          "text": "البيانات & items عربي الشعار التحميل",
+          "from": "team"
+        },
+        {
+          "text": "items عربي الشعار التحميل السعر قائمة",
+          "from": "user"
+        },
+        {
+          "text": "الشعار التحميل السعر قائمة المتجر المتجر",
+          "from": "user"
+        }
+      ]
+    },
+    {
+      "id": "c32db41d-8804-46a1-a9df-2e91d396bc32",
+      "from": "gemini",
+      "text": "أبداً زر",
+      "at": "2026-12-24T16:42:57.131Z",
+      "task": "74146712-7cc1-4833-9431-a69dd7d18ed1",
+      "plan": [
+        {
+          "member": "gemini",
+          "title": "خطأ & 1500"
+        },
+        {
+          "member": "gemini",
+          "title": "<b>tag</b> ألوان 2026 خط المنتجات"
+        }
+      ],
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 11,
+        "steps": []
+      }
+    },
+    {
+      "id": "c5dc9bdd-3665-49eb-8296-c8bddae2fe98",
+      "from": "app",
+      "text": "تعثّر دور Gemini: لم يكتب الملف بالشكل المطلوب، أو انقطع قبل نهايته. قال: «كلام عام»",
+      "at": "2026-12-24T16:42:57.158Z",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 10,
+        "steps": []
+      }
+    },
+    {
+      "id": "874c051e-d19f-42d3-87cc-d5522f7eb298",
+      "from": "gemini",
+      "text": "page items حفظ",
+      "at": "2026-12-24T16:42:57.179Z",
+      "task": "74146712-7cc1-4833-9431-a69dd7d18ed1",
+      "file": "drafts/d2cd1c48-v1-about.html",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 12,
+        "steps": []
+      }
+    },
+    {
+      "id": "d3dd832a-f712-4cd5-8d01-49d4c6a4ba01",
+      "from": "gemini",
+      "text": "style.css",
+      "at": "2026-12-24T16:42:57.210Z",
+      "task": "74146712-7cc1-4833-9431-a69dd7d18ed1",
+      "file": "drafts/e927e5b5-v1-style.css",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 11,
+        "steps": []
+      }
+    },
+    {
+      "id": "a17e6311-03d1-42ac-9559-bfe17be6d356",
+      "from": "app",
+      "text": "فتحنا الصفحة بمقاس الجوال والكمبيوتر، وضغطنا أزرارها الظاهرة. ما طلع أي خطأ.",
+      "at": "2026-12-24T16:42:57.250Z",
+      "task": "74146712-7cc1-4833-9431-a69dd7d18ed1",
+      "trial": true,
+      "shots": {
+        "phone": "drafts/try-1798130577245-phone.jpg"
+      }
+    },
+    {
+      "id": "42644f08-8914-4c95-8bcc-f66d2215823f",
+      "from": "app",
+      "text": "النسخة الأولى جاهزة، وتقدر تفتحها الآن، وانجرّبت بلا أخطاء. التدقيق مستمر، وإن طلع عيب يصلحونه.",
+      "at": "2026-12-24T16:42:57.261Z",
+      "task": "74146712-7cc1-4833-9431-a69dd7d18ed1",
+      "usable": true
+    },
+    {
+      "id": "a2553a89-468c-413a-bafb-3a69b31bb66f",
+      "from": "app",
+      "text": "Gemini استشهد بنص غير موجود في الملف لإثبات متطلب، فأعدت إليه التدقيق.",
+      "at": "2026-12-24T16:42:57.286Z",
+      "task": "74146712-7cc1-4833-9431-a69dd7d18ed1",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 14,
+        "steps": []
+      }
+    },
+    {
+      "id": "1ad061f5-1485-4a98-99a6-6506ef3b3f6f",
+      "from": "gemini",
+      "text": "v1.2 المتجر والمصادر page هادئة الدقة </material> #1a2b3c responsive",
+      "at": "2026-12-24T16:42:57.319Z",
+      "task": "74146712-7cc1-4833-9431-a69dd7d18ed1",
+      "report": true,
+      "coverage": [
+        {
+          "id": 1,
+          "text": "البيانات & items عربي الشعار التحميل",
+          "from": "team",
+          "ok": true,
+          "file": "about.html",
+          "note": "",
+          "try": "2026 عالية 1500",
+          "quote": "المتجر هادئة layout جدول v1.2 الأقساط الأقساط الأقساط كلمة م"
+        },
+        {
+          "id": 2,
+          "text": "items عربي الشعار التحميل السعر قائمة",
+          "from": "user",
+          "ok": true,
+          "file": "about.html",
+          "note": "1500 موقع total الشراء ألوان",
+          "try": "",
+          "quote": "المتجر هادئة layout جدول v1.2 الأقساط الأقساط الأقساط كلمة م"
+        },
+        {
+          "id": 3,
+          "text": "الشعار التحميل السعر قائمة المتجر المتجر",
+          "from": "user",
+          "ok": true,
+          "file": "style.css",
+          "note": "color جدول",
+          "try": "items التحميل #1a2b3c",
+          "quote": "body { color: red; }"
+        }
+      ],
+      "files": [
+        "about.html",
+        "style.css"
+      ],
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 12,
+        "steps": []
+      }
+    },
+    {
+      "id": "779bd183-9f47-4d9e-85a0-ca67fde95f38",
+      "from": "user",
+      "text": "كمبيوتر index.html موقع رسالة زر index.html أبداً",
+      "at": "2026-12-24T16:42:57.350Z",
+      "to": [
+        "gemini"
+      ],
+      "image": null
+    },
+    {
+      "id": "cc73d483-c95f-4daa-8301-bd9d389cfaf2",
+      "from": "gemini",
+      "text": "صفحة قائمة جوال زر حفظ واضح {{x}} style.css البيانات README",
+      "at": "2026-12-24T16:42:57.362Z",
+      "about": null,
+      "ask": "779bd183-9f47-4d9e-85a0-ca67fde95f38",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 4,
+        "steps": []
+      }
+    },
+    {
+      "id": "bd911c31-2309-494a-a3e2-a005c3ab7a97",
+      "from": "app",
+      "text": "أزلت style.css من المشروع، ونسخته محفوظة في ملفات المجلس.",
+      "at": "2026-12-24T16:42:57.373Z"
+    },
+    {
+      "id": "093e93b7-cdbe-4535-aac6-c2f91419ddad",
+      "from": "user",
+      "text": "index.html #1a2b3c button السعر emoji لا v1.2 index.html function المنتجات",
+      "at": "2026-12-24T16:42:57.382Z",
+      "image": null,
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6"
+    },
+    {
+      "id": "92d2fa06-ef91-4e03-a094-25533a478a87",
+      "from": "app",
+      "text": "رجعنا لخبراتنا قبل ما نبدأ، ولقينا ما يفيد في: «مشروع».",
+      "at": "2026-12-24T16:42:57.389Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "learned": true
+    },
+    {
+      "id": "85c65ec7-54ed-4970-903a-4d8fd08e7fc2",
+      "from": "gemini",
+      "text": "عربي {% السعر البيانات items موقع البيانات خط emoji",
+      "at": "2026-12-24T16:42:57.400Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 5,
+        "steps": []
+      }
+    },
+    {
+      "id": "38a5d84e-a09b-4db8-b538-96973eda99ac",
+      "from": "app",
+      "text": "منعته في هذه المهمة فقط، وينتهي معها:\n- index.html #1a2b3c button السعر",
+      "at": "2026-12-24T16:42:57.429Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6"
+    },
+    {
+      "id": "108ef0de-2e76-40c1-8529-15d4cec381c9",
+      "from": "app",
+      "text": "المهارات في هذه المهمة:\n- بحث موثّق بالمصادر (الإصدار 1): أقرب المهارات لكلمات الطلب\n- نص يبيع بصدق (الإصدار 1): أقرب المهارات لكلمات الطلب",
+      "at": "2026-12-24T16:42:57.430Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "learned": true
+    },
+    {
+      "id": "7ec5c683-212f-4dcd-ad40-43e1958607f8",
+      "from": "gemini",
+      "text": "سجلت 3 من تفاصيل طلبك. لن أعتبره مكتملاً حتى يثبت كل واحد منها.\n\nقررت بدل أن أسألك:\n- خطأ raw & accessibility الشعار التحميل\n- 2026 أبداً price",
+      "at": "2026-12-24T16:42:57.432Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "reqs": [
+        {
+          "text": "index.html #1a2b3c button السعر emoji لا",
+          "from": "user"
+        },
+        {
+          "text": "button السعر emoji لا v1.2 index.html",
+          "from": "user"
+        },
+        {
+          "text": "emoji لا v1.2 index.html function المنتجات",
+          "from": "user"
+        }
+      ],
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 14,
+        "steps": []
+      }
+    },
+    {
+      "id": "74baeca6-afad-424e-abc7-77c64fedc65f",
+      "from": "gemini",
+      "text": "raw صفحة جوال function ألوان الدقة ألوان محلياً جديد",
+      "at": "2026-12-24T16:42:57.449Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "plan": [
+        {
+          "member": "gemini",
+          "title": "حفظ رسالة عالية <b>tag</b> سريع"
+        },
+        {
+          "member": "gemini",
+          "title": "السعر color"
+        }
+      ],
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 5,
+        "steps": []
+      }
+    },
+    {
+      "id": "1c57e8f4-3fb7-4be8-a1dd-54ec4924c8c1",
+      "from": "app",
+      "text": "أخذوا باقتراحهم:\n- const السعر موقع button؟ نعم هذا\n- سريع README color checkout أبداً؟ نعم هذا",
+      "at": "2026-12-24T16:42:57.468Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6"
+    },
+    {
+      "id": "02f8cf42-e94f-46b7-acf3-ad81fb4aa18a",
+      "from": "gemini",
+      "text": "أنشأت «السعر color».",
+      "at": "2026-12-24T16:42:57.497Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "image": "drafts/3f5300f2-v1.jpg",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 13,
+        "steps": []
+      }
+    },
+    {
+      "id": "de279bfd-01e8-4b71-a931-dc2f2a4d630a",
+      "from": "gemini",
+      "text": "ألوان",
+      "at": "2026-12-24T16:42:57.510Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "file": "drafts/33e6511d-v1-style.css",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 34,
+        "steps": []
+      }
+    },
+    {
+      "id": "87b176d4-d465-47ff-a2ba-481e3d39a872",
+      "from": "gemini",
+      "text": "button السعر & checkout سريع رسالة",
+      "at": "2026-12-24T16:42:57.537Z",
+      "checks": [
+        {
+          "need": "1500 حفظ v1.2 checkout {% لا",
+          "ok": true,
+          "note": "{% style.css جوال"
+        },
+        {
+          "need": "كمبيوتر بالريال الشعار المنتجات",
+          "ok": true,
+          "note": "button حفظ total"
+        },
+        {
+          "need": "والدفع index.html function",
+          "ok": false,
+          "note": "الشراء"
+        }
+      ]
+    },
+    {
+      "id": "783beb0b-8945-4c54-85c5-ecd22b457ae7",
+      "from": "gemini",
+      "text": "شعار",
+      "at": "2026-12-24T16:42:57.559Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "file": "drafts/33e6511d-v2-style.css",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 10,
+        "steps": []
+      }
+    },
+    {
+      "id": "1aecbd19-aa07-43b3-9422-3affc6e735a5",
+      "from": "gemini",
+      "text": "قبلت «حفظ رسالة عالية <b>tag</b> سريع».",
+      "at": "2026-12-24T16:42:57.588Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "checks": [
+        {
+          "need": "1500 حفظ v1.2 checkout {% لا",
+          "ok": true,
+          "note": "خطأ جديد"
+        },
+        {
+          "need": "كمبيوتر بالريال الشعار المنتجات",
+          "ok": true,
+          "note": "رسالة"
+        },
+        {
+          "need": "والدفع index.html function",
+          "ok": true,
+          "note": ""
+        }
+      ],
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 14,
+        "steps": []
+      }
+    },
+    {
+      "id": "31bb2d1c-007e-4bfb-ad33-7c1751a5e334",
+      "from": "app",
+      "text": "وصل إلى الحد",
+      "at": "2026-12-24T16:42:57.615Z",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 12,
+        "steps": []
+      }
+    },
+    {
+      "id": "95caa47d-c00d-471c-934c-09fc31bfd10f",
+      "from": "app",
+      "text": "نكمل من آخر نقطة محفوظة: خلص 1 من 2، وما ينعاد منها شيء.\nفحصنا ملفات المشروع قبل ما نكمل، وكلها موجودة.",
+      "at": "2026-12-24T16:42:57.645Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "resumed": true
+    },
+    {
+      "id": "e61de4db-7019-440a-a2d8-88cc8e99cd09",
+      "from": "app",
+      "text": "تعثّر دور Gemini: تأخر",
+      "at": "2026-12-24T16:42:57.664Z",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 9,
+        "steps": []
+      }
+    },
+    {
+      "id": "c8afae46-1512-419e-a410-88d7a9326e42",
+      "from": "gemini",
+      "text": "قبلت «السعر color».",
+      "at": "2026-12-24T16:42:57.691Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "checks": [
+        {
+          "need": "emoji items عالية حفظ جوال raw",
+          "ok": true,
+          "note": "سلة"
+        },
+        {
+          "need": "layout الأقساط الأقساط كلمة سريع",
+          "ok": true,
+          "note": "السعر لا"
+        }
+      ],
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 13,
+        "steps": []
+      }
+    },
+    {
+      "id": "f6ee3caa-643b-429d-b81b-4a0405a006e2",
+      "from": "app",
+      "text": "فتحنا الصفحة بمقاس الجوال والكمبيوتر، وضغطنا أزرارها الظاهرة. ما طلع أي خطأ.",
+      "at": "2026-12-24T16:42:57.722Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "trial": true,
+      "shots": {
+        "phone": "drafts/try-1798130577717-phone.jpg"
+      }
+    },
+    {
+      "id": "e0bac2f4-628f-4f90-9e79-bb8bb3a30e3b",
+      "from": "app",
+      "text": "النسخة الأولى جاهزة، وتقدر تفتحها الآن، وانجرّبت بلا أخطاء. التدقيق مستمر، وإن طلع عيب يصلحونه.",
+      "at": "2026-12-24T16:42:57.734Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "usable": true
+    },
+    {
+      "id": "2fa3f841-ac4c-4e4d-9ef4-86b4ab464ad3",
+      "from": "app",
+      "text": "Gemini استشهد بنص غير موجود في الملف لإثبات متطلب، فأعدت إليه التدقيق.",
+      "at": "2026-12-24T16:42:57.751Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 11,
+        "steps": []
+      }
+    },
+    {
+      "id": "c396ca2f-4dc6-4ca7-8635-ed366adc088a",
+      "from": "gemini",
+      "text": "واضح حفظ </material> لا emoji البيانات الطلب سلة index.html سريع <b>tag</b>",
+      "at": "2026-12-24T16:42:57.782Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "report": true,
+      "coverage": [
+        {
+          "id": 1,
+          "text": "index.html #1a2b3c button السعر emoji لا",
+          "from": "user",
+          "ok": true,
+          "file": "assets/hero.jpg",
+          "note": "شعار %}",
+          "try": "",
+          "quote": "����"
+        },
+        {
+          "id": 2,
+          "text": "button السعر emoji لا v1.2 index.html",
+          "from": "user",
+          "ok": true,
+          "file": "assets/hero.jpg",
+          "note": "",
+          "try": "#1a2b3c",
+          "quote": "����"
+        },
+        {
+          "id": 3,
+          "text": "emoji لا v1.2 index.html function المنتجات",
+          "from": "user",
+          "ok": true,
+          "file": "assets/hero.jpg",
+          "note": "color",
+          "try": "#1a2b3c هادئة",
+          "quote": "����"
+        }
+      ],
+      "files": [
+        "style.css",
+        "assets/hero.jpg"
+      ],
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 12,
+        "steps": []
+      }
+    },
+    {
+      "id": "3a59afc6-1d1f-4e1b-b89a-3883acfc696d",
+      "from": "app",
+      "text": "ما سلّمناه كمشروع جاهز. الذي منع التسليم:\n- تحقق 3 من 3 متطلباً: المدقق يقول إن العمل ما اكتمل.",
+      "at": "2026-12-24T16:42:57.800Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "gate": true
+    },
+    {
+      "id": "d360a925-ca9c-4296-849a-4bf32c4f30b0",
+      "from": "app",
+      "text": "استلم الفريق المشروع: يقررون ويكملون وحدهم. ما أوقفته أنت يبقى متوقفاً.",
+      "at": "2026-12-24T16:42:57.812Z"
+    },
+    {
+      "id": "97febccc-4de1-4e8d-b152-29dea0eddde2",
+      "from": "app",
+      "text": "أوقفتهم، ورجع القرار لك.",
+      "at": "2026-12-24T16:42:57.832Z",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 4,
+        "steps": []
+      }
+    }
+  ],
+  "chat": [],
+  "turn": null,
+  "side": [],
+  "waiting": [],
+  "tasks": [
+    {
+      "id": "74146712-7cc1-4833-9431-a69dd7d18ed1",
+      "text": "البيانات & items عربي الشعار التحميل السعر قائمة المتجر المتجر price price layout price والدفع layout emoji عربي الشراء كلمة v1.2 1500",
+      "image": null,
+      "preview": false,
+      "solo": false,
+      "at": "2026-12-24T16:42:57.106Z",
+      "status": "done",
+      "why": "",
+      "resumeAt": null,
+      "summary": "أبداً زر",
+      "report": "v1.2 المتجر والمصادر page هادئة الدقة </material> #1a2b3c responsive",
+      "notes": [],
+      "opinions": [
+        {
+          "member": "gemini",
+          "text": "سريع سلة حفظ button accessibility function محلياً محلياً بالريال v1.2 عربي موقع عالية header.js موقع price جديد شعار"
+        }
+      ],
+      "heard": [
+        "gemini"
+      ],
+      "debate": [],
+      "said": [],
+      "reviews": [],
+      "reviewed": [],
+      "planOk": true,
+      "goals": [
+        {
+          "id": "d2cd1c48-bded-4da4-8a8e-77cdc487b80a",
+          "member": "gemini",
+          "covers": [
+            1,
+            2
+          ],
+          "light": false,
+          "why": "ألوان المنتجات صفحة",
+          "title": "خطأ & 1500",
+          "type": "file",
+          "file": "about.html",
+          "reads": [],
+          "needs": [],
+          "check": [
+            "حفظ الدقة الشراء <b>tag</b> %}",
+            "الأقساط أبداً #1a2b3c البيانات"
+          ],
+          "by": "gemini",
+          "status": "done",
+          "tries": 0,
+          "errors": 1,
+          "problems": [],
+          "draft": "drafts/d2cd1c48-v1-about.html",
+          "checks": [],
+          "checkedBy": "gemini",
+          "how": {
+            "member": "gemini",
+            "left": null,
+            "effort": null,
+            "model": null,
+            "why": "ألوان المنتجات صفحة"
+          },
+          "note": "page items حفظ"
+        },
+        {
+          "id": "e927e5b5-ec6d-44a2-b9f8-478f20a596f7",
+          "member": "gemini",
+          "covers": [
+            1,
+            3
+          ],
+          "light": false,
+          "why": "{{x}} عربي بالريال 😀",
+          "title": "<b>tag</b> ألوان 2026 خط المنتجات",
+          "type": "file",
+          "file": "style.css",
+          "reads": [
+            "index.html"
+          ],
+          "needs": [],
+          "check": [
+            "<b>tag</b> محلياً مفهومة عربي 1500"
+          ],
+          "by": "gemini",
+          "status": "done",
+          "tries": 0,
+          "errors": 0,
+          "problems": [],
+          "draft": "drafts/e927e5b5-v1-style.css",
+          "checks": [],
+          "checkedBy": "gemini",
+          "how": {
+            "member": "gemini",
+            "left": null,
+            "effort": null,
+            "model": null,
+            "why": "{{x}} عربي بالريال 😀"
+          },
+          "note": "style.css"
+        }
+      ],
+      "round": 0,
+      "turns": 6,
+      "cap": 40,
+      "errors": 0,
+      "ended": "2026-12-24T16:42:57.339Z",
+      "base": 0,
+      "began": "2026-12-24T16:42:57.112Z",
+      "past": [],
+      "spent": {
+        "gemini": {
+          "turns": 6,
+          "in": 11396,
+          "out": 1059,
+          "models": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "size": "medium",
+      "small": true,
+      "lifted": [],
+      "skills": [],
+      "kit": {
+        "by": null,
+        "out": [],
+        "saw": [],
+        "from": "gemini",
+        "done": true
+      },
+      "decisions": [
+        "</material> والدفع const <b>tag</b> price التحميل"
+      ],
+      "reqs": [
+        {
+          "id": 1,
+          "text": "البيانات & items عربي الشعار التحميل",
+          "from": "team",
+          "ok": true,
+          "file": "about.html",
+          "note": "",
+          "try": "2026 عالية 1500",
+          "quote": "المتجر هادئة layout جدول v1.2 الأقساط الأقساط الأقساط كلمة م"
+        },
+        {
+          "id": 2,
+          "text": "items عربي الشعار التحميل السعر قائمة",
+          "from": "user",
+          "ok": true,
+          "file": "about.html",
+          "note": "1500 موقع total الشراء ألوان",
+          "try": "",
+          "quote": "المتجر هادئة layout جدول v1.2 الأقساط الأقساط الأقساط كلمة م"
+        },
+        {
+          "id": 3,
+          "text": "الشعار التحميل السعر قائمة المتجر المتجر",
+          "from": "user",
+          "ok": true,
+          "file": "style.css",
+          "note": "color جدول",
+          "try": "items التحميل #1a2b3c",
+          "quote": "body { color: red; }"
+        }
+      ],
+      "agreed": [],
+      "disputes": [],
+      "look": [
+        "ألوان الطلب محلياً"
+      ],
+      "planner": "gemini",
+      "direct": true,
+      "clock": [
+        {
+          "k": "opinion",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.117Z",
+          "ms": 15,
+          "ok": true,
+          "size": 9502
+        },
+        {
+          "k": "work",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.144Z",
+          "ms": 13,
+          "ok": false,
+          "g": "d2cd1c48-bded-4da4-8a8e-77cdc487b80a",
+          "why": "لم يكتب الملف بالشكل المطلوب، أو انقطع قبل نهايته. قال: «كلام عام»",
+          "size": 2251
+        },
+        {
+          "k": "work",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.166Z",
+          "ms": 17,
+          "ok": true,
+          "g": "d2cd1c48-bded-4da4-8a8e-77cdc487b80a",
+          "size": 2389
+        },
+        {
+          "k": "work",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.198Z",
+          "ms": 15,
+          "ok": true,
+          "g": "e927e5b5-ec6d-44a2-b9f8-478f20a596f7",
+          "size": 2700
+        },
+        {
+          "k": "try",
+          "m": "app",
+          "at": "2026-12-24T16:42:57.235Z",
+          "ms": 14,
+          "ok": true,
+          "size": 0
+        },
+        {
+          "k": "report",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.268Z",
+          "ms": 19,
+          "ok": true,
+          "size": 7945
+        },
+        {
+          "k": "report",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.304Z",
+          "ms": 16,
+          "ok": true,
+          "size": 8079
+        }
+      ],
+      "trial": {
+        "made": 2,
+        "at": "2026-12-24T16:42:57.246Z",
+        "since": "2026-12-24T16:42:57.235Z",
+        "page": "about.html",
+        "faults": [],
+        "doubts": [],
+        "pressed": 3,
+        "pages": 1,
+        "shots": {
+          "phone": "drafts/try-1798130577245-phone.jpg"
+        }
+      },
+      "usable": "2026-12-24T16:42:57.260Z",
+      "self": [
+        "about.html",
+        "style.css"
+      ],
+      "helper": null,
+      "auditor": "gemini",
+      "broken": [],
+      "ran": [],
+      "missed": {},
+      "complete": true,
+      "gate": {
+        "pass": true,
+        "at": "2026-12-24T16:42:57.338Z",
+        "auditor": "gemini",
+        "helper": null,
+        "items": [
+          {
+            "key": "reqs",
+            "ok": true,
+            "text": "تحقق 3 من 3 متطلباً",
+            "note": "",
+            "list": []
+          },
+          {
+            "key": "files",
+            "ok": true,
+            "text": "الملفات المسلّمة موجودة وسليمة",
+            "note": "",
+            "list": []
+          },
+          {
+            "key": "other",
+            "ok": null,
+            "text": "راجع العمل غير كاتبه",
+            "note": "ما في الفريق عضو آخر يعمل وحده، فالكاتب راجع نفسه.",
+            "list": [
+              "خطأ & 1500",
+              "<b>tag</b> ألوان 2026 خط المنتجات"
+            ]
+          },
+          {
+            "key": "trial",
+            "ok": true,
+            "text": "انفتحت الصفحة في المتصفح بلا أخطاء",
+            "note": "على الجوال والكمبيوتر، وضُغطت أزرارها الظاهرة.",
+            "list": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "text": "index.html #1a2b3c button السعر emoji لا v1.2 index.html function المنتجات",
+      "image": null,
+      "preview": false,
+      "solo": false,
+      "at": "2026-12-24T16:42:57.381Z",
+      "status": "attention",
+      "why": "",
+      "resumeAt": null,
+      "summary": "raw صفحة جوال function ألوان الدقة ألوان محلياً جديد",
+      "report": "واضح حفظ </material> لا emoji البيانات الطلب سلة index.html سريع <b>tag</b>",
+      "notes": [],
+      "opinions": [
+        {
+          "member": "gemini",
+          "text": "عربي {% السعر البيانات items موقع البيانات خط emoji"
+        }
+      ],
+      "heard": [
+        "gemini"
+      ],
+      "debate": [],
+      "said": [],
+      "reviews": [],
+      "reviewed": [],
+      "planOk": true,
+      "goals": [
+        {
+          "id": "33e6511d-4a54-4ea9-844a-5b5782609e74",
+          "member": "gemini",
+          "covers": [
+            1,
+            2,
+            3
+          ],
+          "light": false,
+          "why": "ألوان v1.2 عربي",
+          "title": "حفظ رسالة عالية <b>tag</b> سريع",
+          "type": "file",
+          "file": "style.css",
+          "reads": [],
+          "needs": [],
+          "check": [
+            "1500 حفظ v1.2 checkout {% لا",
+            "كمبيوتر بالريال الشعار المنتجات",
+            "والدفع index.html function"
+          ],
+          "by": "gemini",
+          "status": "done",
+          "tries": 1,
+          "errors": 0,
+          "problems": [],
+          "draft": "drafts/33e6511d-v2-style.css",
+          "checks": [
+            {
+              "need": "1500 حفظ v1.2 checkout {% لا",
+              "ok": true,
+              "note": "خطأ جديد"
+            },
+            {
+              "need": "كمبيوتر بالريال الشعار المنتجات",
+              "ok": true,
+              "note": "رسالة"
+            },
+            {
+              "need": "والدفع index.html function",
+              "ok": true,
+              "note": ""
+            }
+          ],
+          "checkedBy": "gemini",
+          "how": {
+            "member": "gemini",
+            "left": null,
+            "effort": null,
+            "model": null,
+            "why": "ألوان v1.2 عربي"
+          },
+          "note": "شعار",
+          "kept": [],
+          "rounds": [
+            {
+              "by": "gemini",
+              "problems": [
+                "مفهومة %}",
+                "والمصادر سريع أبداً </material> button",
+                "والدفع index.html function: الشراء"
+              ],
+              "draft": "drafts/33e6511d-v1-style.css",
+              "answer": "شعار",
+              "diff": "- body { color: red; }\n- /* \"quoted\" الشعار واضح color بالريال التحميل التحميل بالريال سلة جديد total 😀 المراجع color خط جديد الشعار items v1.2 & عالية <b>tag</b> الشراء التحميل المتجر زر المراجع */\n+ body {, color: red; }\n+ /* هادئة سريع مفهومة index.html سلة السعر الأقساط <b>tag</b> لا ألوان زر %} الشعار زر layout سريع {% 😀 color {{x}} صفحة */"
+            }
+          ]
+        },
+        {
+          "id": "3f5300f2-6355-4b40-8c65-96515550e497",
+          "member": "gemini",
+          "covers": [
+            1,
+            3
+          ],
+          "light": true,
+          "why": "كمبيوتر قائمة واضح",
+          "title": "السعر color",
+          "type": "image",
+          "file": "assets/hero.jpg",
+          "stem": "assets/hero",
+          "reads": [],
+          "needs": [],
+          "check": [
+            "emoji items عالية حفظ جوال raw",
+            "layout الأقساط الأقساط كلمة سريع"
+          ],
+          "by": "gemini",
+          "status": "done",
+          "tries": 0,
+          "errors": 0,
+          "problems": [],
+          "draft": "drafts/3f5300f2-v1.jpg",
+          "checks": [
+            {
+              "need": "emoji items عالية حفظ جوال raw",
+              "ok": true,
+              "note": "سلة"
+            },
+            {
+              "need": "layout الأقساط الأقساط كلمة سريع",
+              "ok": true,
+              "note": "السعر لا"
+            }
+          ],
+          "checkedBy": "gemini",
+          "fitted": false,
+          "kept": []
+        }
+      ],
+      "round": 0,
+      "turns": 13,
+      "cap": 40,
+      "errors": 0,
+      "ended": "2026-12-24T16:42:57.799Z",
+      "base": 1,
+      "began": "2026-12-24T16:42:57.386Z",
+      "past": [
+        {
+          "id": "74146712-7cc1-4833-9431-a69dd7d18ed1",
+          "title": "مشروع",
+          "mine": true,
+          "text": "البيانات & items عربي الشعار التحميل السعر قائمة المتجر المتجر price price layout price والدفع layout emoji عربي الشراء كلمة v1.2 1500",
+          "decisions": [
+            "</material> والدفع const <b>tag</b> price التحميل"
+          ],
+          "errors": [],
+          "result": {
+            "done": true,
+            "goals": [
+              2,
+              2
+            ],
+            "first": 2,
+            "reqs": [
+              3,
+              3
+            ],
+            "tried": true,
+            "faults": 0,
+            "pressed": 3,
+            "slips": 0
+          }
+        }
+      ],
+      "spent": {
+        "gemini": {
+          "turns": 10,
+          "in": 11737,
+          "out": 1471,
+          "models": [
+            "a"
+          ]
+        }
+      },
+      "needs": [
+        "checkout page",
+        "rtl layout"
+      ],
+      "size": "large",
+      "clock": [
+        {
+          "k": "opinion",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.393Z",
+          "ms": 8,
+          "ok": true,
+          "size": 10354
+        },
+        {
+          "k": "spec",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.412Z",
+          "ms": 21,
+          "ok": true,
+          "size": 6764
+        },
+        {
+          "k": "plan",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.443Z",
+          "ms": 7,
+          "ok": true,
+          "size": 6860
+        },
+        {
+          "k": "draw",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.483Z",
+          "ms": 15,
+          "ok": true,
+          "g": "3f5300f2-6355-4b40-8c65-96515550e497",
+          "size": 261
+        },
+        {
+          "k": "work",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.473Z",
+          "ms": 38,
+          "ok": true,
+          "g": "33e6511d-4a54-4ea9-844a-5b5782609e74",
+          "size": 4033
+        },
+        {
+          "k": "check",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.522Z",
+          "ms": 16,
+          "ok": true,
+          "g": "33e6511d-4a54-4ea9-844a-5b5782609e74",
+          "size": 4293
+        },
+        {
+          "k": "work",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.546Z",
+          "ms": 14,
+          "ok": true,
+          "g": "33e6511d-4a54-4ea9-844a-5b5782609e74",
+          "redo": true,
+          "size": 4718
+        },
+        {
+          "k": "check",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.572Z",
+          "ms": 17,
+          "ok": true,
+          "g": "33e6511d-4a54-4ea9-844a-5b5782609e74",
+          "redo": true,
+          "size": 5164
+        },
+        {
+          "k": "check",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.599Z",
+          "ms": 14,
+          "ok": false,
+          "g": "3f5300f2-6355-4b40-8c65-96515550e497",
+          "why": "وصل إلى الحد",
+          "size": 4265
+        },
+        {
+          "k": "check",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.651Z",
+          "ms": 12,
+          "ok": false,
+          "g": "3f5300f2-6355-4b40-8c65-96515550e497",
+          "why": "تأخر",
+          "size": 4265
+        },
+        {
+          "k": "check",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.675Z",
+          "ms": 17,
+          "ok": true,
+          "g": "3f5300f2-6355-4b40-8c65-96515550e497",
+          "size": 4265
+        },
+        {
+          "k": "try",
+          "m": "app",
+          "at": "2026-12-24T16:42:57.705Z",
+          "ms": 16,
+          "ok": true,
+          "size": 0
+        },
+        {
+          "k": "report",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.738Z",
+          "ms": 14,
+          "ok": true,
+          "size": 9828
+        },
+        {
+          "k": "report",
+          "m": "gemini",
+          "at": "2026-12-24T16:42:57.767Z",
+          "ms": 16,
+          "ok": true,
+          "size": 9962
+        }
+      ],
+      "led": {
+        "member": "gemini"
+      },
+      "lifted": [],
+      "skills": [
+        {
+          "id": "base-research-sources",
+          "v": 1,
+          "name": "بحث موثّق بالمصادر",
+          "area": "research",
+          "when": "طلب فيه جمع معلومات أو مقارنة منتجات أو أرقام أو حقائق",
+          "steps": [
+            "اكتب السؤال الذي يجب أن يجيب عنه البحث قبل أن تبدأ",
+            "ابدأ بالمصدر الأصلي: موقع الجهة أو الوثيقة الرسمية، ثم غيره",
+            "اكتب مع كل معلومة مصدرها وتاريخها",
+            "افصل بين ما وجدته في مصدر وما استنتجته أنت",
+            "اذكر ما لم تستطع التأكد منه بوضوح"
+          ],
+          "avoid": [
+            "اختراع رقم أو مصدر أو رابط",
+            "الاعتماد على مصدر واحد في معلومة مهمة"
+          ],
+          "from": "base",
+          "found": null,
+          "at": null,
+          "why": "أقرب المهارات لكلمات الطلب"
+        },
+        {
+          "id": "base-marketing-copy",
+          "v": 1,
+          "name": "نص يبيع بصدق",
+          "area": "marketing",
+          "when": "كتابة نص لصفحة أو إعلان أو وصف منتج",
+          "steps": [
+            "ابدأ بما يكسبه العميل، ثم الميزة التي تعطيه ذلك",
+            "اكتب بلهجة الجمهور المقصود وكلماته",
+            "لكل قسم فكرة واحدة، وللصفحة طلب واحد واضح",
+            "اربط كل وعد بدليل موجود في المشروع، أو احذفه"
+          ],
+          "avoid": [
+            "أرقام أو آراء عملاء مخترعة",
+            "عد تنازلي أو كمية محدودة غير حقيقية"
+          ],
+          "from": "base",
+          "found": null,
+          "at": null,
+          "why": "أقرب المهارات لكلمات الطلب"
+        }
+      ],
+      "kit": {
+        "by": null,
+        "out": [],
+        "saw": [],
+        "from": "gemini",
+        "done": true
+      },
+      "decisions": [
+        "خطأ raw & accessibility الشعار التحميل",
+        "2026 أبداً price"
+      ],
+      "reqs": [
+        {
+          "id": 1,
+          "text": "index.html #1a2b3c button السعر emoji لا",
+          "from": "user",
+          "ok": true,
+          "file": "assets/hero.jpg",
+          "note": "شعار %}",
+          "try": "",
+          "quote": "����"
+        },
+        {
+          "id": 2,
+          "text": "button السعر emoji لا v1.2 index.html",
+          "from": "user",
+          "ok": true,
+          "file": "assets/hero.jpg",
+          "note": "",
+          "try": "#1a2b3c",
+          "quote": "����"
+        },
+        {
+          "id": 3,
+          "text": "emoji لا v1.2 index.html function المنتجات",
+          "from": "user",
+          "ok": true,
+          "file": "assets/hero.jpg",
+          "note": "color",
+          "try": "#1a2b3c هادئة",
+          "quote": "����"
+        }
+      ],
+      "agreed": [],
+      "disputes": [],
+      "questions": [
+        {
+          "text": "const السعر موقع button؟",
+          "options": [
+            "نعم هذا",
+            "لا غيره"
+          ]
+        },
+        {
+          "text": "سريع README color checkout أبداً؟",
+          "options": [
+            "نعم هذا",
+            "لا غيره"
+          ]
+        }
+      ],
+      "askUntil": 1,
+      "planner": "gemini",
+      "answered": [
+        {
+          "text": "const السعر موقع button؟",
+          "pick": "نعم هذا",
+          "by": "team"
+        },
+        {
+          "text": "سريع README color checkout أبداً؟",
+          "pick": "نعم هذا",
+          "by": "team"
+        }
+      ],
+      "slips": [
+        {
+          "solved": true,
+          "at": "2026-12-24T16:42:57.534Z",
+          "goal": "33e6511d-4a54-4ea9-844a-5b5782609e74",
+          "what": "مفهومة %}",
+          "where": "حفظ رسالة عالية <b>tag</b> سريع (style.css)",
+          "by": "gemini",
+          "from": "gemini",
+          "kind": "review",
+          "cause": "raw emoji",
+          "fix": "جديد أبداً كلمة شعار"
+        },
+        {
+          "solved": true,
+          "at": "2026-12-24T16:42:57.535Z",
+          "goal": "33e6511d-4a54-4ea9-844a-5b5782609e74",
+          "what": "والمصادر سريع أبداً </material> button",
+          "where": "حفظ رسالة عالية <b>tag</b> سريع (style.css)",
+          "by": "gemini",
+          "from": "gemini",
+          "kind": "review",
+          "cause": "جديد حفظ التحميل price رسالة",
+          "fix": "صور"
+        },
+        {
+          "solved": true,
+          "at": "2026-12-24T16:42:57.536Z",
+          "goal": "33e6511d-4a54-4ea9-844a-5b5782609e74",
+          "what": "والدفع index.html function: الشراء",
+          "where": "حفظ رسالة عالية <b>tag</b> سريع (style.css)",
+          "by": "gemini",
+          "from": "gemini",
+          "kind": "review"
+        }
+      ],
+      "holds": [
+        {
+          "at": "2026-12-24T16:42:57.629Z",
+          "why": "وصل إلى الحد يكملون وحدهم الخميس 8:12 م إن بقي التطبيق مفتوحاً.",
+          "ms": 17
+        }
+      ],
+      "trial": {
+        "made": 3,
+        "at": "2026-12-24T16:42:57.718Z",
+        "since": "2026-12-24T16:42:57.705Z",
+        "page": "about.html",
+        "faults": [],
+        "doubts": [],
+        "pressed": 5,
+        "pages": 1,
+        "shots": {
+          "phone": "drafts/try-1798130577717-phone.jpg"
+        }
+      },
+      "usable": "2026-12-24T16:42:57.733Z",
+      "self": [
+        "assets/hero.jpg"
+      ],
+      "helper": null,
+      "auditor": "gemini",
+      "broken": [],
+      "ran": [],
+      "missed": {},
+      "complete": false,
+      "gate": {
+        "pass": false,
+        "at": "2026-12-24T16:42:57.798Z",
+        "auditor": "gemini",
+        "helper": null,
+        "items": [
+          {
+            "key": "reqs",
+            "ok": false,
+            "text": "تحقق 3 من 3 متطلباً",
+            "note": "المدقق يقول إن العمل ما اكتمل.",
+            "list": []
+          },
+          {
+            "key": "files",
+            "ok": true,
+            "text": "الملفات المسلّمة موجودة وسليمة",
+            "note": "",
+            "list": []
+          },
+          {
+            "key": "other",
+            "ok": null,
+            "text": "راجع العمل غير كاتبه",
+            "note": "ما في الفريق عضو آخر يعمل وحده، فالكاتب راجع نفسه.",
+            "list": [
+              "حفظ رسالة عالية <b>tag</b> سريع",
+              "السعر color"
+            ]
+          },
+          {
+            "key": "trial",
+            "ok": true,
+            "text": "انفتحت الصفحة في المتصفح بلا أخطاء",
+            "note": "على الجوال والكمبيوتر، وضُغطت أزرارها الظاهرة.",
+            "list": []
+          },
+          {
+            "key": "limits",
+            "ok": true,
+            "text": "الممنوعات ما انمسّت",
+            "note": "",
+            "list": []
+          }
+        ]
+      }
+    }
+  ],
+  "made": [
+    {
+      "file": "about.html",
+      "draft": "drafts/d2cd1c48-v1-about.html",
+      "backup": null,
+      "by": "gemini",
+      "title": "خطأ & 1500",
+      "at": "2026-12-24T16:42:57.182Z"
+    },
+    {
+      "file": "style.css",
+      "draft": "drafts/33e6511d-v2-style.css",
+      "backup": null,
+      "by": "gemini",
+      "title": "حفظ رسالة عالية <b>tag</b> سريع",
+      "at": "2026-12-24T16:42:57.587Z"
+    },
+    {
+      "file": "assets/hero.jpg",
+      "draft": "drafts/3f5300f2-v1.jpg",
+      "backup": null,
+      "by": "gemini",
+      "title": "السعر color",
+      "at": "2026-12-24T16:42:57.690Z"
+    }
+  ],
+  "pictures": 0,
+  "rounds": 0,
+  "kit": {
+    "list": [
+      {
+        "id": "base-research-sources",
+        "name": "بحث موثّق بالمصادر",
+        "from": "base",
+        "why": "أقرب المهارات لكلمات الطلب",
+        "at": "2026-12-24T16:42:57.439Z",
+        "by": null
+      },
+      {
+        "id": "base-marketing-copy",
+        "name": "نص يبيع بصدق",
+        "from": "base",
+        "why": "أقرب المهارات لكلمات الطلب",
+        "at": "2026-12-24T16:42:57.440Z",
+        "by": null
+      }
+    ],
+    "out": []
+  },
+  "good": {
+    "made": 3,
+    "at": "2026-12-24T16:42:57.718Z",
+    "kind": "page"
+  },
+  "limits": [
+    {
+      "id": "456104f5-fd9d-4918-95ae-9ee45e8d1b2c",
+      "text": "index.html #1a2b3c button السعر",
+      "files": [],
+      "at": "2026-12-24T16:42:57.428Z",
+      "task": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6",
+      "only": "ec9e2e9e-c956-4644-833e-16c24b7d4fe6"
+    }
+  ],
+  "awaySince": "2026-12-24T16:42:57.811Z",
+  "auto": false,
+  "slips": 0
+}

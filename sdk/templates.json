@@ -1,0 +1,202 @@
+[
+ {
+  "id": "shop",
+  "kind": "project",
+  "name": {
+   "ar": "متجر بصفحة واحدة",
+   "en": "A one-page shop"
+  },
+  "about": {
+   "ar": "صفحة ومنتجات وسلة، وتشتغل بدون خادم",
+   "en": "A page, products and a cart, without a server"
+  },
+  "text": {
+   "ar": "ابنوا متجراً بصفحة واحدة يبيع … . المنتجات وأسعارها بالريال: … . فيه سلة تحسب المجموع وتحفظ محتواها إذا انقفلت الصفحة، وزر يجهّز الطلب كرسالة واتساب للرقم … . الشكل مرتب على الجوال أولاً. بدون دفع إلكتروني وبدون خادم.",
+   "en": "Build a one-page shop that sells … . The products and their prices: … . It has a cart that adds up the total and is still there after the page is closed, and a button that puts the order together as a WhatsApp message to … . Made for the phone first. No online payment and no server."
+  }
+ },
+ {
+  "id": "cv",
+  "kind": "project",
+  "name": {
+   "ar": "سيرة ذاتية",
+   "en": "A CV"
+  },
+  "about": {
+   "ar": "صفحة للمتصفح ونسخة تنطبع على ورقة",
+   "en": "A page for the browser that also prints on one sheet"
+  },
+  "text": {
+   "ar": "اكتبوا سيرتي الذاتية كصفحة ويب تنطبع على ورقة A4 وحدة. الاسم: … . المسمى: … . الخبرات: … . الدراسة: … . المهارات: … . لا تضيفون أي معلومة ما كتبتها لكم، واللي ناقص اتركوا مكانه واضحاً.",
+   "en": "Write my CV as a web page that prints on one A4 sheet. Name: … . Title: … . Experience: … . Education: … . Skills: … . Add nothing that I did not write here, and leave a clear gap where something is missing."
+  }
+ },
+ {
+  "id": "tool",
+  "kind": "project",
+  "name": {
+   "ar": "أداة صغيرة للمتصفح",
+   "en": "A small tool"
+  },
+  "about": {
+   "ar": "آلة حاسبة أو محوّل أو مولّد، في ملف واحد",
+   "en": "A calculator, a converter or a generator in one file"
+  },
+  "text": {
+   "ar": "ابنوا أداة صغيرة في ملف HTML واحد تسوي … . المدخلات: … . الناتج: … . تتحقق من المدخلات وتقول وش الغلط بكلام واضح، وتشتغل بدون إنترنت. اكتبوا اختبارات للحساب نفسه.",
+   "en": "Build a small tool in one HTML file that does … . What goes in: … . What comes out: … . It checks what is typed, says plainly what is wrong, and works without the internet. Write tests for the calculation itself."
+  }
+ },
+ {
+  "id": "dashboard",
+  "kind": "project",
+  "name": {
+   "ar": "لوحة أرقام من جدول",
+   "en": "A dashboard from a table"
+  },
+  "about": {
+   "ar": "رسوم وملخص من ملف CSV عندك",
+   "en": "Charts and a summary from a CSV file of yours"
+  },
+  "text": {
+   "ar": "عندي ملف CSV في مجلد المشروع اسمه … . سووا لي صفحة تعرض أهم أرقامه: … . كل رقم ينحسب من الملف نفسه بكود، ومعه جدول يتفلتر. وإذا لقيتم صفوفاً ناقصة أو غريبة قولوا لي كم وحدة وما تخفونها.",
+   "en": "There is a CSV file in the project's folder called … . Make me a page that shows its most important numbers: … . Each number is worked out from the file by code, with a table that can be filtered. If some rows are missing or odd, say how many and do not hide them."
+  }
+ },
+ {
+  "id": "invite",
+  "kind": "project",
+  "name": {
+   "ar": "دعوة مناسبة",
+   "en": "An invitation"
+  },
+  "about": {
+   "ar": "صفحة دعوة بالتاريخ والمكان والعد التنازلي",
+   "en": "A page with the date, the place and a countdown"
+  },
+  "text": {
+   "ar": "صمموا صفحة دعوة لـ … . التاريخ والوقت: … . المكان: … . فيها عد تنازلي، وزر يضيف الموعد للتقويم، ومكان لصورة. الأسلوب: … .",
+   "en": "Design an invitation page for … . Date and time: … . Place: … . With a countdown, a button that adds it to the calendar, and room for a picture. The style: … ."
+  }
+ },
+ {
+  "id": "launch",
+  "kind": "flow",
+  "name": {
+   "ar": "من الفكرة للإطلاق",
+   "en": "From idea to launch"
+  },
+  "about": {
+   "ar": "فكرة، نص، تصميم، بناء، فحص",
+   "en": "5 steps, each waits for the one before"
+  },
+  "steps": [
+   {
+    "ar": "اكتبوا وثيقة قصيرة للفكرة: لمن، وش المشكلة، وش أهم 5 أشياء يسويها المشروع، ووش اللي ما يدخل في النسخة الأولى. احفظوها في docs/plan.md",
+    "en": "Write a short paper about the idea: for whom, what problem, the 5 most important things it does, and what is left out of the first version. Save it as docs/plan.md"
+   },
+   {
+    "ar": "صمموا الشكل على الوثيقة: صفحة نمط فيها الألوان والخطوط والأزرار، ثم الصفحة الرئيسية.",
+    "en": "Design the look from that paper: a style page with the colours, fonts and buttons, then the main page."
+   },
+   {
+    "ar": "ابنوا بقية الصفحات والوظائف المكتوبة في الوثيقة، وحدة وحدة.",
+    "en": "Build the other pages and everything the paper lists, one by one."
+   },
+   {
+    "ar": "اختبروا كل وظيفة على الجوال والكمبيوتر وبالعربي والإنجليزي، وأصلحوا كل اللي يطلع.",
+    "en": "Test everything on a phone and a computer, in both languages, and fix all that comes up."
+   },
+   {
+    "ar": "جهزوه للإطلاق: ملف README يشرح التشغيل، وقائمة فحص أخيرة باللي تم واللي ما تم.",
+    "en": "Get it ready to launch: a README that explains how to run it, and a last list of what is done and what is not."
+   }
+  ]
+ },
+ {
+  "id": "repair",
+  "kind": "flow",
+  "name": {
+   "ar": "إصلاح مشروع قائم",
+   "en": "Repair an existing project"
+  },
+  "about": {
+   "ar": "يفهمون، يرتبون الأخطاء، يصلحون، يثبتون",
+   "en": "Understand, order the faults, fix, prove"
+  },
+  "steps": [
+   {
+    "ar": "اقرؤوا المشروع واكتبوا في docs/state.md كيف هو مبني، ووش المكتمل، ووش الناقص، ووش المكسور. بدون تعديل على الكود.",
+    "en": "Read the project and write in docs/state.md how it is built, what is finished, what is missing and what is broken. Change no code."
+   },
+   {
+    "ar": "رتبوا الأخطاء حسب ضررها، وأصلحوا أخطر ثلاثة. مع كل إصلاح اختبار يثبته.",
+    "en": "Order the faults by the harm they do and fix the worst three, each with a test that proves it."
+   },
+   {
+    "ar": "أصلحوا الباقي بنفس الطريقة، ولا تغيّرون شيئاً يشتغل.",
+    "en": "Fix the rest the same way, and change nothing that works."
+   },
+   {
+    "ar": "حدثوا docs/state.md باللي انصلح واللي بقي وليش.",
+    "en": "Bring docs/state.md up to date with what was fixed, what is left and why."
+   }
+  ]
+ },
+ {
+  "id": "paper",
+  "kind": "flow",
+  "name": {
+   "ar": "بحث بمراجع",
+   "en": "A paper with references"
+  },
+  "about": {
+   "ar": "أسئلة، مصادر، كتابة، تدقيق",
+   "en": "Questions, sources, writing, checking"
+  },
+  "steps": [
+   {
+    "ar": "موضوع البحث: … . اكتبوا سؤاله الرئيسي وأسئلته الفرعية وهيكله في outline.md",
+    "en": "The subject: … . Write its main question, the smaller ones and its outline in outline.md"
+   },
+   {
+    "ar": "ابحثوا عن مصادر محكّمة لكل سؤال، واكتبوا في sources.md كل مصدر مع رقمه وفايدته.",
+    "en": "Look for peer-reviewed sources for each question, and write each with its number and use in sources.md"
+   },
+   {
+    "ar": "اكتبوا البحث في paper.md من المصادر المكتوبة فقط، مع الإشارة لكل واحد في مكانه.",
+    "en": "Write the paper in paper.md from those sources only, naming each where it is used."
+   },
+   {
+    "ar": "راجعوا كل جملة لها مرجع: هل المرجع يقولها فعلاً؟ أصلحوا أو احذفوا اللي ما يثبت.",
+    "en": "Check every sentence that has a reference: does the source really say it? Fix or remove what does not hold."
+   }
+  ]
+ },
+ {
+  "id": "content",
+  "kind": "flow",
+  "name": {
+   "ar": "محتوى أسبوع",
+   "en": "A week of posts"
+  },
+  "about": {
+   "ar": "أفكار، نصوص، مراجعة",
+   "en": "Ideas, texts, review"
+  },
+  "steps": [
+   {
+    "ar": "الحساب عن … وجمهوره … . اقترحوا 7 أفكار لمنشورات هذا الأسبوع في ideas.md، ومع كل فكرة هدفها.",
+    "en": "The account is about … and its readers are … . Suggest 7 ideas for this week's posts in ideas.md, each with its aim."
+   },
+   {
+    "ar": "اكتبوا نص كل منشور في posts.md بأسلوب بسيط، بدون أرقام أو معلومات ما لها مصدر.",
+    "en": "Write each post in posts.md in plain words, with no number or fact that has no source."
+   },
+   {
+    "ar": "راجعوا النصوص كقارئ أول مرة يشوفها، وقصروا الطويل.",
+    "en": "Read the texts as somebody who sees them for the first time, and shorten the long ones."
+   }
+  ]
+ }
+]

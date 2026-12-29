@@ -1,0 +1,21 @@
+{
+  "v": 2,
+  "id": "ae0bd0cd-e899-4a2e-8424-8640d73ba515",
+  "title": "بدون مجلد · شات 2",
+  "folder": "C:\\Users\\ctbafk\\AppData\\Local\\Temp\\mjl-nAmMqr\\data\\rooms\\af911c55-d581-41b7-a906-5a68d8fb9598\\output",
+  "team": [
+    "chatgpt",
+    "gemini"
+  ],
+  "created": "2026-12-24T16:43:05.709Z",
+  "updated": "2026-12-24T16:43:05.713Z",
+  "messages": [],
+  "chat": [],
+  "turn": null,
+  "side": [],
+  "waiting": [],
+  "tasks": [],
+  "made": [],
+  "pictures": 0,
+  "dev": null
+}

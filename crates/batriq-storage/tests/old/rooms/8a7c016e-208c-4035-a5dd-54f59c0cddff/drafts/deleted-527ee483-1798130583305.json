@@ -1,0 +1,444 @@
+{
+  "task": {
+    "id": "527ee483-a506-445e-92e3-efde374eed73",
+    "text": "جوال المنتجات 1500 {% شعار layout accessibility سلة header.js </material> color جديد تغيّروا المتجر accessibility raw",
+    "image": null,
+    "preview": false,
+    "solo": false,
+    "at": "2026-12-24T16:43:03.183Z",
+    "status": "done",
+    "why": "",
+    "resumeAt": null,
+    "summary": "التحميل index.html كلمة color الشعار صور README checkout",
+    "report": "كمبيوتر الشعار التحميل كمبيوتر const الأقساط #1a2b3c جدول raw جديد",
+    "notes": [],
+    "opinions": [
+      {
+        "member": "chatgpt",
+        "text": "layout index.html header.js price style.css index.html"
+      }
+    ],
+    "heard": [
+      "chatgpt"
+    ],
+    "debate": [],
+    "said": [],
+    "reviews": [],
+    "reviewed": [],
+    "planOk": true,
+    "goals": [
+      {
+        "id": "83e040b3-dd46-4da1-85fd-5b25bcf2748e",
+        "member": "chatgpt",
+        "covers": [
+          1
+        ],
+        "light": true,
+        "skills": [
+          "S1"
+        ],
+        "why": "والمصادر accessibility",
+        "title": "checkout 1500",
+        "type": "file",
+        "file": "style.css",
+        "reads": [],
+        "needs": [],
+        "check": [
+          "جدول total محلياً page",
+          "items checkout محلياً كمبيوتر بالريال items"
+        ],
+        "by": "chatgpt",
+        "status": "done",
+        "tries": 0,
+        "errors": 0,
+        "problems": [],
+        "draft": "drafts/83e040b3-v1-style.css",
+        "checks": [],
+        "checkedBy": "gemini",
+        "how": {
+          "member": "chatgpt",
+          "left": 12,
+          "effort": "low",
+          "model": null,
+          "why": "والمصادر accessibility"
+        },
+        "note": "أبداً"
+      }
+    ],
+    "round": 0,
+    "turns": 4,
+    "cap": 40,
+    "errors": 0,
+    "ended": "2026-12-24T16:43:03.302Z",
+    "base": 1,
+    "began": "2026-12-24T16:43:03.187Z",
+    "past": [
+      {
+        "id": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+        "title": "مشروع",
+        "mine": true,
+        "text": "2026 البيانات جوال <b>tag</b> responsive لا",
+        "decisions": [
+          "responsive تغيّروا style.css checkout & رسالة",
+          "%} button الطلب قائمة"
+        ],
+        "errors": [
+          {
+            "what": "الصفحة تشير إلى ملف غير موجود: style.css",
+            "where": "البيانات emoji (about.html)",
+            "by": "chatgpt",
+            "from": "app",
+            "kind": "review",
+            "cause": "لا سريع هادئة الشعار",
+            "fix": "{{x}} خطأ أبداً style.css",
+            "solved": true
+          }
+        ],
+        "result": {
+          "done": false,
+          "goals": [
+            2,
+            2
+          ],
+          "first": 1,
+          "reqs": [
+            2,
+            2
+          ],
+          "tried": false,
+          "faults": 0,
+          "pressed": 0,
+          "slips": 1
+        }
+      }
+    ],
+    "spent": {
+      "chatgpt": {
+        "turns": 2,
+        "in": null,
+        "out": null,
+        "models": []
+      },
+      "gemini": {
+        "turns": 2,
+        "in": 7134,
+        "out": 687,
+        "models": [
+          "a"
+        ]
+      }
+    },
+    "size": "medium",
+    "small": true,
+    "lifted": [],
+    "skills": [
+      {
+        "id": "base-design-system",
+        "v": 1,
+        "name": "هوية موحدة للواجهة",
+        "area": "design",
+        "when": "مشروع فيه أكثر من صفحة أو مكوّن، أو له ألوان وشعار",
+        "steps": [
+          "عرّف الألوان والمسافات والخطوط كمتغيرات في مكان واحد",
+          "استخدم مقياساً ثابتاً للمسافات ولأحجام الخط",
+          "المكوّن نفسه له الشكل نفسه في كل الصفحات",
+          "ابنِ على هوية المشروع الموجودة قبل أن تقترح غيرها"
+        ],
+        "avoid": [
+          "لون أو مقاس مكتوب بيده داخل كل صفحة",
+          "تغيير هوية قائمة بلا طلب"
+        ],
+        "from": "base",
+        "found": null,
+        "at": null,
+        "why": "\"quoted\" \"quoted\" موقع"
+      },
+      {
+        "id": "base-marketing-copy",
+        "v": 1,
+        "name": "نص يبيع بصدق",
+        "area": "marketing",
+        "when": "كتابة نص لصفحة أو إعلان أو وصف منتج",
+        "steps": [
+          "ابدأ بما يكسبه العميل، ثم الميزة التي تعطيه ذلك",
+          "اكتب بلهجة الجمهور المقصود وكلماته",
+          "لكل قسم فكرة واحدة، وللصفحة طلب واحد واضح",
+          "اربط كل وعد بدليل موجود في المشروع، أو احذفه"
+        ],
+        "avoid": [
+          "أرقام أو آراء عملاء مخترعة",
+          "عد تنازلي أو كمية محدودة غير حقيقية"
+        ],
+        "from": "base",
+        "found": null,
+        "at": null,
+        "why": "أبداً </material> {% const"
+      },
+      {
+        "id": "base-research-sources",
+        "v": 1,
+        "name": "بحث موثّق بالمصادر",
+        "area": "research",
+        "when": "طلب فيه جمع معلومات أو مقارنة منتجات أو أرقام أو حقائق",
+        "steps": [
+          "اكتب السؤال الذي يجب أن يجيب عنه البحث قبل أن تبدأ",
+          "ابدأ بالمصدر الأصلي: موقع الجهة أو الوثيقة الرسمية، ثم غيره",
+          "اكتب مع كل معلومة مصدرها وتاريخها",
+          "افصل بين ما وجدته في مصدر وما استنتجته أنت",
+          "اذكر ما لم تستطع التأكد منه بوضوح"
+        ],
+        "avoid": [
+          "اختراع رقم أو مصدر أو رابط",
+          "الاعتماد على مصدر واحد في معلومة مهمة"
+        ],
+        "from": "base",
+        "found": null,
+        "at": null,
+        "why": "#1a2b3c \"quoted\""
+      }
+    ],
+    "kit": {
+      "by": null,
+      "out": [],
+      "saw": [],
+      "from": "chatgpt",
+      "done": true
+    },
+    "decisions": [],
+    "reqs": [
+      {
+        "id": 1,
+        "text": "جوال المنتجات 1500 {% شعار layout",
+        "from": "user",
+        "ok": true,
+        "file": "style.css",
+        "note": "كلمة حفظ",
+        "try": "البيانات عربي const",
+        "quote": "body { color: red; }"
+      }
+    ],
+    "agreed": [],
+    "disputes": [],
+    "look": [],
+    "planner": "chatgpt",
+    "direct": true,
+    "clock": [
+      {
+        "k": "opinion",
+        "m": "chatgpt",
+        "at": "2026-12-24T16:43:03.203Z",
+        "ms": 18,
+        "ok": true,
+        "size": 11139
+      },
+      {
+        "k": "work",
+        "m": "chatgpt",
+        "at": "2026-12-24T16:43:03.236Z",
+        "ms": 10,
+        "ok": true,
+        "g": "83e040b3-dd46-4da1-85fd-5b25bcf2748e",
+        "size": 4192
+      },
+      {
+        "k": "report",
+        "m": "gemini",
+        "at": "2026-12-24T16:43:03.264Z",
+        "ms": 7,
+        "ok": false,
+        "why": "التقرير النهائي غير واضح.",
+        "size": 9283
+      },
+      {
+        "k": "report",
+        "m": "gemini",
+        "at": "2026-12-24T16:43:03.288Z",
+        "ms": 9,
+        "ok": true,
+        "size": 9380
+      }
+    ],
+    "usable": "2026-12-24T16:43:03.250Z",
+    "self": [],
+    "helper": null,
+    "auditor": "gemini",
+    "broken": [],
+    "ran": [],
+    "missed": {},
+    "complete": true,
+    "gate": {
+      "pass": true,
+      "at": "2026-12-24T16:43:03.301Z",
+      "auditor": "gemini",
+      "helper": null,
+      "items": [
+        {
+          "key": "reqs",
+          "ok": true,
+          "text": "تحقق 1 من 1 متطلباً",
+          "note": "",
+          "list": []
+        },
+        {
+          "key": "files",
+          "ok": true,
+          "text": "الملفات المسلّمة موجودة وسليمة",
+          "note": "",
+          "list": []
+        },
+        {
+          "key": "other",
+          "ok": true,
+          "text": "راجع العمل غير كاتبه",
+          "note": "المدقق الأخير: Gemini.",
+          "list": []
+        },
+        {
+          "key": "limits",
+          "ok": true,
+          "text": "الممنوعات ما انمسّت",
+          "note": "",
+          "list": []
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "id": "66d95552-a3f6-4e71-aa25-661a951a5707",
+      "from": "user",
+      "text": "جوال المنتجات 1500 {% شعار layout accessibility سلة header.js </material> color جديد تغيّروا المتجر accessibility raw",
+      "at": "2026-12-24T16:43:03.184Z",
+      "image": null,
+      "task": "527ee483-a506-445e-92e3-efde374eed73"
+    },
+    {
+      "id": "76677144-2b58-42c9-b5ce-a58ccc99efbc",
+      "from": "app",
+      "text": "رجعنا لخبراتنا قبل ما نبدأ، ولقينا ما يفيد في: «مشروع». معهم الآن خطأ سابق واحد حتى لا تتكرر.",
+      "at": "2026-12-24T16:43:03.189Z",
+      "task": "527ee483-a506-445e-92e3-efde374eed73",
+      "learned": true
+    },
+    {
+      "id": "35291fb0-39e1-431f-9dfa-b95294426005",
+      "from": "chatgpt",
+      "text": "layout index.html header.js price style.css index.html",
+      "at": "2026-12-24T16:43:03.211Z",
+      "task": "527ee483-a506-445e-92e3-efde374eed73"
+    },
+    {
+      "id": "f6114c42-4e97-4b52-9754-87049d771753",
+      "from": "app",
+      "text": "طلب واضح: يبدؤون التنفيذ مباشرة، كل واحد في جزئه، ثم يدققه من لم يكتبه.",
+      "at": "2026-12-24T16:43:03.212Z",
+      "task": "527ee483-a506-445e-92e3-efde374eed73"
+    },
+    {
+      "id": "cf298982-1bc8-4ea3-b529-697a676244b0",
+      "from": "app",
+      "text": "منعته في هذه المهمة فقط، وينتهي معها:\n- \"quoted\" #1a2b3c &",
+      "at": "2026-12-24T16:43:03.214Z",
+      "task": "527ee483-a506-445e-92e3-efde374eed73"
+    },
+    {
+      "id": "6cb54890-7adb-465c-bcfd-4982314d95e8",
+      "from": "app",
+      "text": "المهارات في هذه المهمة:\n- هوية موحدة للواجهة (الإصدار 1): \"quoted\" \"quoted\" موقع\n- نص يبيع بصدق (الإصدار 1): أبداً </material> {% const\n- بحث موثّق بالمصادر (الإصدار 1): #1a2b3c \"quoted\"",
+      "at": "2026-12-24T16:43:03.215Z",
+      "task": "527ee483-a506-445e-92e3-efde374eed73",
+      "learned": true
+    },
+    {
+      "id": "d1eebc42-5598-487e-bb03-9a5c3b3040b1",
+      "from": "chatgpt",
+      "text": "سجلت 1 من تفاصيل طلبك. لن أعتبره مكتملاً حتى يثبت كل واحد منها.",
+      "at": "2026-12-24T16:43:03.219Z",
+      "task": "527ee483-a506-445e-92e3-efde374eed73",
+      "reqs": [
+        {
+          "text": "جوال المنتجات 1500 {% شعار layout",
+          "from": "user"
+        }
+      ]
+    },
+    {
+      "id": "79187d26-7530-45fa-b956-98afd7ebf9c5",
+      "from": "chatgpt",
+      "text": "التحميل index.html كلمة color الشعار صور README checkout",
+      "at": "2026-12-24T16:43:03.220Z",
+      "task": "527ee483-a506-445e-92e3-efde374eed73",
+      "plan": [
+        {
+          "member": "chatgpt",
+          "title": "checkout 1500"
+        }
+      ],
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 16,
+        "steps": []
+      }
+    },
+    {
+      "id": "bfdda0d4-a115-42f9-b6d2-d95cc90958b2",
+      "from": "chatgpt",
+      "text": "أبداً",
+      "at": "2026-12-24T16:43:03.244Z",
+      "task": "527ee483-a506-445e-92e3-efde374eed73",
+      "file": "drafts/83e040b3-v1-style.css",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 8,
+        "steps": []
+      }
+    },
+    {
+      "id": "1db00f9a-0ae6-46d7-a580-6f13e1746b4c",
+      "from": "app",
+      "text": "النسخة الأولى جاهزة، وتقدر تفتحها الآن. التدقيق مستمر، وإن طلع عيب يصلحونه.",
+      "at": "2026-12-24T16:43:03.251Z",
+      "task": "527ee483-a506-445e-92e3-efde374eed73",
+      "usable": true
+    },
+    {
+      "id": "30d25dfe-5fe8-4e69-b1a5-d559e4379bc5",
+      "from": "app",
+      "text": "اقترح Gemini مهارة جديدة، ولم أعرضه عليك: المهارة تحتاج اسماً ومجالاً ومتى تُستخدم وخطوة واحدة على الأقل..",
+      "at": "2026-12-24T16:43:03.295Z",
+      "task": "527ee483-a506-445e-92e3-efde374eed73",
+      "learned": true
+    },
+    {
+      "id": "5de2b5f6-4a14-4cb7-aeee-5d47341dcf5c",
+      "from": "gemini",
+      "text": "كمبيوتر الشعار التحميل كمبيوتر const الأقساط #1a2b3c جدول raw جديد",
+      "at": "2026-12-24T16:43:03.296Z",
+      "task": "527ee483-a506-445e-92e3-efde374eed73",
+      "report": true,
+      "coverage": [
+        {
+          "id": 1,
+          "text": "جوال المنتجات 1500 {% شعار layout",
+          "from": "user",
+          "ok": true,
+          "file": "style.css",
+          "note": "كلمة حفظ",
+          "try": "البيانات عربي const",
+          "quote": "body { color: red; }"
+        }
+      ],
+      "files": [
+        "style.css"
+      ],
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 7,
+        "steps": []
+      }
+    }
+  ]
+}

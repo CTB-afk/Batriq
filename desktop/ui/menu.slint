@@ -1,0 +1,151 @@
+import { Theme } from "theme.slint";
+import { Icons } from "icons.slint";
+import { Icon, Words, Press, IconButton, Line, Scroll } from "kit.slint";
+
+/// Something he may press. `id` is what Rust is told.
+export struct Act { name: string, id: string, icon: string, tone: string }
+
+/// What is done with a piece of a page, wherever it is shown.
+export global Hand {
+    callback act(string);
+    callback link(string);
+    callback typed(string, string);
+    callback pointed(string, float, float); // a place on a picture, from 0 to 1
+}
+/// The window's own size, for what opens over it.
+export global Room {
+    in-out property <length> wide: 1240px;
+    in-out property <length> tall: 800px;
+    /// How tall a list of so many opens.
+    pure public function drop(n: int) -> length { return min(340px, n * Theme.row + 12px); }
+}
+
+export global Signs {
+    pure public function of(k: string) -> string {
+        return k == "ok" || k == "good" ? Icons.check : k == "bad" || k == "no" ? Icons.x : k == "wipe" ? Icons.wipe : k == "you" ? Icons.bang : k == "on" ? Icons.clock : k == "file" ? Icons.file : k == "folder" ? Icons.folder : k == "image" ? Icons.image : k == "back" ? Icons.back : k == "dot" ? Icons.dot : k == "pen" ? Icons.pen : k == "eye" ? Icons.eye : k == "out" ? Icons.out : k == "play" ? Icons.play : k == "pause" ? Icons.pause : k == "plus" ? Icons.plus : k == "talk" ? Icons.talk : k == "book" ? Icons.book : k == "paste" ? Icons.paste : k == "save" ? Icons.save : k == "clock" ? Icons.clock : k == "moon" ? Icons.moon : k == "sum" ? Icons.sum : k == "people" ? Icons.people : k == "find" ? Icons.find : k == "x" ? Icons.x : k == "gear" ? Icons.gear : k == "list" ? Icons.list : k == "heart" ? Icons.heart : k == "mic" ? Icons.mic : k == "phone" ? Icons.phone : k == "pin" ? Icons.pin : k == "stop" ? Icons.stop : k == "warn" ? Icons.bang : Icons.ring;
+    }
+    pure public function ink(tone: string) -> color {
+        return tone == "good" || tone == "ok" ? Theme.good : tone == "bad" ? Theme.bad : tone == "you" ? Theme.warn : tone == "on" ? Theme.accent : Theme.soft;
+    }
+    pure public function ground(tone: string) -> color {
+        return tone == "good" || tone == "ok" ? Theme.good.with-alpha(12%) : tone == "bad" ? Theme.bad.with-alpha(12%) : tone == "you" ? Theme.warn.with-alpha(14%) : tone == "on" ? Theme.accent.with-alpha(12%) : Theme.pick;
+    }
+}
+
+/// A list that opens over the page, so that nothing cuts it. The arrows move in it, Enter takes one and Esc leaves.
+export component Drop inherits PopupWindow {
+    in property <[Act]> list;
+    in property <[string]> names; // or only names
+    property <int> count: max(names.length, list.length);
+    in property <int> now: -1; // the one that holds already
+    out property <length> tall: Room.drop(count);
+    property <int> at: now;
+    callback pick(int);
+    close-policy: PopupClosePolicy.close-on-click-outside;
+    height: tall;
+    function step(by: int) {
+        root.at = root.at < 0 ? (by > 0 ? 0 : root.count - 1) : mod(root.at + by + root.count, root.count);
+        root.show-at();
+    }
+    function show-at() {
+        if (root.at * Theme.row + view.content-y < 0px) { view.content-y = -root.at * Theme.row; }
+        if ((root.at + 1) * Theme.row + view.content-y > view.height) { view.content-y = view.height - (root.at + 1) * Theme.row; }
+    }
+    function take(i: int) { root.close(); root.pick(i); }
+    Rectangle {
+        border-radius: 11px;
+        background: Theme.raised;
+        border-width: 1px;
+        border-color: Theme.line;
+        keys := FocusScope {
+            init => { self.focus(); if (root.now > 0) { root.show-at(); } }
+            key-pressed(e) => {
+                if (e.text == Key.Escape || e.text == Key.Tab) { root.close(); return accept; }
+                if (e.text == Key.DownArrow) { root.step(1); return accept; }
+                if (e.text == Key.UpArrow) { root.step(-1); return accept; }
+                if (e.text == Key.Home) { root.at = 0; root.show-at(); return accept; }
+                if (e.text == Key.End) { root.at = root.count - 1; root.show-at(); return accept; }
+                if (e.text == Key.Return || e.text == Key.Space) { if (root.at >= 0) { root.take(root.at); } return accept; }
+                return reject;
+            }
+            view := Flickable {
+                x: 5px; y: 6px;
+                width: parent.width - 10px;
+                height: parent.height - 12px;
+                content-width: self.width;
+                content-height: root.count * Theme.row;
+                for i in root.count: Rectangle {
+                    property <Act> a: root.names.length > 0 ? { name: root.names[i] } : root.list[i];
+                    x: 0px; y: i * Theme.row;
+                    width: view.width;
+                    height: Theme.row;
+                    border-radius: 7px;
+                    background: i == root.at ? Theme.pick : transparent;
+                    accessible-role: list-item;
+                    accessible-label: a.name;
+                    accessible-item-index: i;
+                    accessible-item-selected: i == root.now;
+                    accessible-action-default => { root.take(i); }
+                    TouchArea { moved => { root.at = i; } changed has-hover => { if (self.has-hover) { root.at = i; } } clicked => { root.take(i); } }
+                    HorizontalLayout {
+                        padding-left: 10px; padding-right: 10px; spacing: 10px; cross-axis-alignment: center;
+                        if a.icon != "": Icon { layout-order: Theme.at(0); d: Signs.of(a.icon); dim: 15px; ink: a.tone == "risk" ? Theme.bad : Theme.soft; }
+                        Words { layout-order: Theme.at(1); horizontal-stretch: 1; text: a.name; font-size: Theme.ui; overflow: elide; color: a.tone == "risk" ? Theme.bad : Theme.ink; }
+                        if i == root.now: Icon { layout-order: Theme.at(2); d: Icons.check; dim: 14px; ink: Theme.ink; }
+                    }
+                }
+            }
+        }
+        Scroll { x: Theme.rtl ? 0px : parent.width - self.width; y: 6px; height: parent.height - 12px; whole: view.content-height; seen: view.height; at <=> view.content-y; near: true; }
+    }
+}
+
+/// The three dots, and what is behind them.
+export component More inherits Rectangle {
+    in property <[Act]> list;
+    in property <string> name: @tr("More");
+    width: 30px;
+    height: 30px;
+    property <length> tall: Room.drop(root.list.length);
+    property <bool> up: self.absolute-position.y + 34px + root.tall > Room.tall - 8px;
+    IconButton { width: 100%; height: 100%; icon: Icons.dots; name: root.name; clicked => { drop.show(); } }
+    drop := Drop {
+        list: root.list;
+        width: 252px;
+        x: clamp(Theme.rtl ? 0px : root.width - self.width, 8px - root.absolute-position.x, Room.wide - 8px - self.width - root.absolute-position.x);
+        y: root.up ? -root.tall - 4px : root.height + 4px;
+        pick(i) => { Hand.act(root.list[i].id); }
+    }
+}
+
+/// One of many: what holds now, and the rest when it is pressed.
+export component Picker inherits Press {
+    in property <[string]> options;
+    in property <int> now;
+    callback pick(int);
+    property <length> tall: Room.drop(root.options.length);
+    property <bool> up: self.absolute-position.y + root.height + 4px + root.tall > Room.tall - 8px;
+    height: Theme.control;
+    min-width: 170px;
+    border-radius: 8px;
+    rest: Theme.raised;
+    over: Theme.well;
+    border-width: 1px;
+    border-color: Theme.line;
+    accessible-role: combobox;
+    accessible-value: root.options[root.now];
+    clicked => { drop.show(); }
+    HorizontalLayout {
+        padding-left: 12px; padding-right: 12px; spacing: 8px; cross-axis-alignment: center;
+        Words { layout-order: Theme.at(0); horizontal-stretch: 1; text: root.options[root.now]; font-size: Theme.ui; overflow: elide; }
+        Icon { layout-order: Theme.at(1); d: Icons.down; dim: 14px; }
+    }
+    drop := Drop {
+        names: root.options;
+        now: root.now;
+        width: max(230px, root.width);
+        x: Theme.rtl ? root.width - self.width : 0px;
+        y: root.up ? -root.tall - 4px : root.height + 4px;
+        pick(i) => { root.pick(i); }
+    }
+}

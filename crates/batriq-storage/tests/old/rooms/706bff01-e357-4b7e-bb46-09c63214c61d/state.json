@@ -1,0 +1,22 @@
+{
+  "v": 2,
+  "id": "706bff01-e357-4b7e-bb46-09c63214c61d",
+  "title": "مشروع · شات 2",
+  "folder": "C:\\Users\\ctbafk\\AppData\\Local\\Temp\\mjl-2GhcFn\\project",
+  "team": [
+    "claude",
+    "chatgpt",
+    "gemini"
+  ],
+  "created": "2026-12-24T16:43:01.621Z",
+  "updated": "2026-12-24T16:43:01.626Z",
+  "messages": [],
+  "chat": [],
+  "turn": null,
+  "side": [],
+  "waiting": [],
+  "tasks": [],
+  "made": [],
+  "pictures": 0,
+  "dev": null
+}

@@ -1,0 +1,9 @@
+{
+  "members": [
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "role": "البحث وإنشاء الصور"
+    }
+  ]
+}

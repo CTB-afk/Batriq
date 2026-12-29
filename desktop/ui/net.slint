@@ -1,0 +1,472 @@
+import { ListView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { Icons } from "icons.slint";
+import { Icon, Words, Press, IconButton, Button, Segments, Scroll } from "kit.slint";
+import { Toolbar, Nav } from "shell.slint";
+import { Ways } from "code.slint";
+import { Block, Blocks } from "blocks.slint";
+import { Act, Hand, Signs, Drop, More, Picker } from "menu.slint";
+
+/// A name on the map. Where it stands is told apart from it, since that changes with every picture.
+export struct Chip { id: string, text: string, icon: string, sign: string, ink: color, tone: color, small: bool, picked: bool, dim: bool, bad: bool, said: string }
+export struct At { x: length, y: length }
+/// A member on the map.
+export struct Plate { id: string, name: string, doing: string, picked: bool, off: bool }
+export struct Stand { x: length, y: length, dim: length, picture: image, lean: angle, flip: bool }
+export struct Sorted { id: string, name: string, icon: string, ink: color, count: string, on: bool }
+export struct Found { id: string, name: string, note: string }
+export struct Told { id: string, name: string, kind: string, who: string, state: string, at: string, ink: color, tone: string, picked: bool }
+export struct Tag { text: string, x: length, y: length }
+export struct Knot { at: float, name: string, ink: color, shape: string, id: string }
+/// Something on the small map; places are parts of the whole.
+export struct Dab { x: float, y: float, w: float, h: float, ink: color }
+export struct Strip { from: float, to: float, row: int, ink: color }
+
+export global Net {
+    in property <image> ground;
+    in property <[Chip]> chips;
+    in property <[At]> spots;
+    in property <[Plate]> plates;
+    in property <[Stand]> stands;
+    in property <[Tag]> tags;
+    in property <[Sorted]> kinds;
+    in property <[Found]> found;
+    in property <[Told]> rows;
+    in property <[Block]> side;
+    in property <[Act]> foot;
+    in property <[Act]> menu; // of the page
+    in property <[Act]> acts; // of what was pressed with the right button
+    in property <string> title;
+    in property <string> about; // the kind of what the panel shows
+    in property <string> note;
+    in property <string> note-tone;
+    in property <string> banner;
+    in property <bool> offline;
+    in property <string> count;
+    in property <string> none;
+    in property <string> none-note;
+    in property <[Act]> none-acts;
+    in property <int> mode;
+    in property <bool> list;
+    in property <bool> chat;
+    in property <bool> panel;
+    in property <bool> can-back;
+    in property <int> turned; // another thing is in the panel
+    // the eye and the hand
+    in property <bool> moved;
+    in property <[Dab]> mini; // empty while all of it is in sight
+    in property <Dab> window; // the part that is
+    callback glance(float, float);
+    in property <bool> arranged;
+    in property <bool> follows;
+    in property <bool> can-follow;
+    in property <bool> moving;
+    in property <bool> hot;
+    in property <bool> held;
+    in property <bool> card;
+    in property <length> card-x;
+    in property <length> card-y;
+    in property <string> card-name;
+    in property <string> card-note;
+    in property <string> card-more;
+    // the time
+    in property <bool> live;
+    in property <bool> goes; // the work goes on now
+    in property <bool> playing;
+    in property <string> speed: "1×";
+    in property <float> at: 1;
+    in property <string> clock;
+    in property <string> caption;
+    in property <int> fresh;
+    in property <bool> stall;
+    in property <[Knot]> knots;
+    in property <[Strip]> strips;
+    in-out property <string> query;
+    callback size(length, length, bool);
+    callback down(length, length);
+    callback over(length, length, bool);
+    callback up;
+    callback away;
+    callback wheel(length, length, length);
+    callback twice(length, length);
+    callback key(string) -> bool;
+    callback ask(length, length); // what may be done with what is there: `asked` is another when it is known
+    in property <int> asked;
+    callback scrub(float);
+    callback find(string);
+    callback first;
+}
+
+component Name inherits Rectangle {
+    in property <Chip> c;
+    in property <color> sky;
+    width: min(line.preferred-width, 240px);
+    height: (c.small ? 22px : 28px) * Theme.scale;
+    border-radius: 7px;
+    background: root.sky;
+    border-width: c.picked ? 2.5px : c.small ? 1px : 1.5px;
+    border-color: c.bad ? Theme.bad : c.ink;
+    opacity: c.dim ? 0.36 : 1;
+    accessible-role: button;
+    accessible-label: c.said;
+    accessible-action-default => { Hand.act("net\u{1f}open\u{1f}" + root.c.id); }
+    line := HorizontalLayout {
+        width: 100%; height: 100%;
+        padding-left: c.small ? 6px : 9px; padding-right: self.padding-left; spacing: 6px; cross-axis-alignment: center;
+        Icon { dim: c.small ? 12px : 15px; d: Signs.of(c.icon); ink: c.ink; }
+        Text { text: c.text; color: Theme.ink; font-size: c.small ? Theme.tiny : Theme.small; font-weight: 500; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; }
+        if c.sign != "": Icon { dim: 14px; d: Signs.of(c.sign); ink: c.tone; }
+    }
+}
+component Mate inherits Rectangle {
+    in property <Plate> p;
+    in property <Stand> s;
+    in property <color> sky;
+    width: max(s.dim, 40px);
+    height: self.width;
+    accessible-role: button;
+    accessible-label: p.name + "، " + p.doing;
+    accessible-action-default => { Hand.act("net\u{1f}open\u{1f}" + root.p.id); }
+    Image { opacity: root.p.off ? 0.55 : 1; width: root.s.dim; height: root.s.dim; source: root.s.picture; image-fit: contain; transform-rotation: root.s.lean; transform-scale-x: root.s.flip ? -1 : 1; }
+    Rectangle {
+        y: root.height + 1px; width: tag.preferred-width + 20px; height: 24px * Theme.scale; border-radius: 7px; background: Theme.ink;
+        x: (root.width - self.width) / 2;
+        border-width: root.p.picked ? 2px : 0px; border-color: Theme.accent;
+        tag := Text { text: root.p.name; width: 100%; height: 100%; color: root.sky; font-size: Theme.body; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+    }
+    if root.p.doing != "": Rectangle {
+        y: root.height + 27px * Theme.scale; width: min(230px, says.preferred-width + 12px); height: 19px * Theme.scale; border-radius: 5px; background: root.sky;
+        x: (root.width - self.width) / 2;
+        says := Text { text: root.p.doing; width: 100%; height: 100%; color: Theme.ink; font-size: Theme.tiny; horizontal-alignment: center; vertical-alignment: center; overflow: elide; }
+    }
+}
+/// The buttons that lie over the map stand on their own ground.
+component Over inherits Press { rest: Theme.raised; over: Theme.well; border-width: 1px; border-color: Theme.line; height: 32px; }
+component OverIcon inherits Over {
+    in property <string> icon;
+    width: 34px;
+    Icon { d: root.icon; ink: root.hot || root.picked ? Theme.ink : Theme.soft; }
+    Tooltip { text: @markdown("\{root.name}"); }
+}
+component OverWords inherits Over {
+    width: w.preferred-width + 24px;
+    w := Words { x: 12px; height: 100%; text: root.name; font-size: Theme.small; font-weight: root.picked ? 600 : 500; }
+}
+
+component Nothing inherits VerticalLayout {
+    alignment: center; padding: 30px; spacing: 8px;
+    HorizontalLayout { alignment: center; padding-bottom: 6px; Image { width: 380px; height: 125px; source: Net.offline ? @image-url("../../assets/net/offline.svg") : @image-url("../../assets/net/empty.svg"); image-fit: contain; } }
+    Words { text: Net.none; font-size: Theme.title; font-weight: 700; horizontal-alignment: center; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
+    Words { text: Net.none-note; color: Theme.soft; horizontal-alignment: center; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
+    HorizontalLayout { alignment: center; padding-top: 8px; spacing: 8px; for a in Net.none-acts: Button { name: a.name; main: a.tone == "go"; clicked => { Hand.act(a.id); } } }
+}
+component Sky inherits Rectangle {
+    property <color> sky: Theme.dark ? #000000 : #f8f5ec;
+    background: root.sky;
+    clip: true;
+    function told() { Net.size(root.width, root.height, Theme.dark); }
+    changed width => { root.told(); }
+    changed height => { root.told(); }
+    property <bool> dark: Theme.dark;
+    changed dark => { root.told(); }
+    init => { root.told(); }
+    property <length> drop-x;
+    property <length> drop-y;
+    property <int> asked: Net.asked;
+    changed asked => { drop.show(); }
+    forward-focus: keys;
+    Image { width: 100%; height: 100%; source: Net.ground; image-fit: fill; }
+    keys := FocusScope {
+        accessible-role: groupbox;
+        accessible-label: @tr("The map of the network. The arrows move it, plus and minus zoom, Page Down goes to the next thing.");
+        key-pressed(e) => {
+            if (e.modifiers.control || e.modifiers.alt) { return reject; }
+            if (e.text == Key.Menu || (e.text == Key.F10 && e.modifiers.shift)) { root.drop-x = root.width / 2; root.drop-y = root.height / 3; Net.ask(-1px, -1px); return accept; }
+            return Net.key(e.text == Key.LeftArrow ? "left" : e.text == Key.RightArrow ? "right" : e.text == Key.UpArrow ? "up" : e.text == Key.DownArrow ? "down" : e.text == Key.PageDown ? "next" : e.text == Key.PageUp ? "before" : e.text == Key.Return ? "near" : e.text) ? accept : reject;
+        }
+        hand := TouchArea {
+            mouse-cursor: Net.held ? grabbing : Net.hot ? pointer : grab;
+            changed has-hover => { if (!self.has-hover) { Net.away(); } }
+            pointer-event(e) => {
+                if (e.kind == PointerEventKind.down) {
+                    keys.focus();
+                    if (e.button == PointerEventButton.left) { Net.down(self.mouse-x, self.mouse-y); }
+                }
+                if (e.kind == PointerEventKind.move && !self.pressed) { Net.over(self.mouse-x, self.mouse-y, false); }
+                if (e.kind == PointerEventKind.up && e.button == PointerEventButton.left) { Net.up(); }
+                if (e.kind == PointerEventKind.cancel) { Net.up(); }
+                if (e.kind == PointerEventKind.up && e.button == PointerEventButton.right) { root.drop-x = self.mouse-x; root.drop-y = self.mouse-y; Net.ask(self.mouse-x, self.mouse-y); }
+            }
+            moved => { Net.over(self.mouse-x, self.mouse-y, true); }
+            double-clicked => { Net.twice(self.mouse-x, self.mouse-y); }
+            scroll-event(e) => { Net.wheel(self.mouse-x, self.mouse-y, e.delta-y); return accept; }
+        }
+    }
+    for c[i] in Net.chips: Name { x: Net.spots[i].x - self.width / 2; y: Net.spots[i].y - self.height / 2; c: c; sky: root.sky; }
+    for p[i] in Net.none == "" ? Net.plates : []: Mate { x: Net.stands[i].x - self.width / 2; y: Net.stands[i].y - self.height / 2; p: p; s: Net.stands[i]; sky: root.sky; }
+    for t in Net.tags: Rectangle {
+        x: t.x + 10px; y: t.y - 26px; width: moves.preferred-width + 14px; height: 21px; border-radius: 6px; background: Theme.ink;
+        moves := Text { width: 100%; height: 100%; text: t.text; color: root.sky; font-size: Theme.tiny; font-weight: 600; horizontal-alignment: center; vertical-alignment: center; }
+    }
+    if Net.card: Rectangle {
+        x: clamp(Net.card-x + 16px, 8px, root.width - self.width - 8px); y: clamp(Net.card-y + 18px, 8px, root.height - self.height - 8px);
+        width: min(290px, says.preferred-width); height: says.preferred-height; border-radius: 9px; background: Theme.raised; border-width: 1px; border-color: Theme.line;
+        says := VerticalLayout {
+            padding: 9px; padding-left: 12px; padding-right: 12px; spacing: 2px;
+            Words { text: Net.card-name; font-weight: 600; font-size: Theme.ui; overflow: elide; }
+            Words { text: Net.card-note; color: Theme.soft; font-size: Theme.small; overflow: elide; }
+            if Net.card-more != "": Words { text: Net.card-more; font-size: Theme.small; overflow: elide; }
+        }
+    }
+    if Net.none != "": Nothing { width: 100%; height: 100%; }
+    // what is shown, at the side the language starts at
+    kinds := HorizontalLayout {
+        x: Theme.rtl ? root.width - self.width - 12px : 12px; y: 10px; width: self.preferred-width; height: 30px; spacing: 6px;
+        property <bool> words: root.width > 700px;
+        for k[i] in Net.kinds: Over {
+            layout-order: Theme.at(i); height: 30px; name: k.name + " " + k.count; accessible-checkable: true; accessible-checked: k.on; opacity: k.on ? 1 : 0.5;
+            clicked => { Hand.act("net\u{1f}kind\u{1f}" + k.id); }
+            Tooltip { text: @markdown("\{k.name}"); }
+            HorizontalLayout {
+                padding-left: 9px; padding-right: 9px; spacing: 6px; cross-axis-alignment: center;
+                Icon { layout-order: Theme.at(0); dim: 14px; d: Signs.of(k.icon); ink: k.ink; }
+                if kinds.words: Words { layout-order: Theme.at(1); text: k.name; font-size: Theme.small; }
+                Words { layout-order: Theme.at(2); text: k.count; font-size: Theme.tiny; color: Theme.soft; }
+            }
+        }
+    }
+    if Net.count != "": Rectangle {
+        x: Theme.rtl ? root.width - self.width - 12px : 12px; y: root.height - self.height - 10px; width: min(n.preferred-width + 14px, root.width - eye.width - 40px); height: 22px; border-radius: 6px; background: root.sky.with-alpha(80%);
+        n := Words { x: 7px; width: parent.width - 14px; height: 100%; text: Net.count; font-size: Theme.tiny; color: Theme.soft; overflow: elide; accessible-role: text; accessible-label: self.text; }
+    }
+    eye := HorizontalLayout {
+        visible: Net.none == "";
+        x: Theme.rtl ? 12px : root.width - self.width - 12px; y: root.height - self.height - 10px; width: self.preferred-width; height: 32px; spacing: 6px;
+        if Net.moved: OverWords { layout-order: Theme.at(0); name: @tr("Show all"); clicked => { Hand.act("net\u{1f}fit"); } }
+        if Net.arranged: OverWords { layout-order: Theme.at(1); name: @tr("Undo my layout"); clicked => { Hand.act("net\u{1f}tidy"); } }
+        if Net.can-follow: OverWords { layout-order: Theme.at(2); name: @tr("Follow the work"); picked: Net.follows; clicked => { Hand.act("net\u{1f}follow"); } }
+        OverIcon { layout-order: Theme.at(3); name: Net.moving ? @tr("Stop the motion") : @tr("Start the motion"); picked: Net.moving; icon: Net.moving ? "M4 8c3-4 5 4 8 0s5 4 8 0M4 16c3-4 5 4 8 0s5 4 8 0" : "M4 8h16M4 16h16"; clicked => { Hand.act("net\u{1f}motion"); } }
+        OverIcon { layout-order: Theme.at(4); name: @tr("Zoom out"); icon: "M5 12h14"; clicked => { Hand.act("net\u{1f}zoom\u{1f}out"); } }
+        OverIcon { layout-order: Theme.at(5); name: @tr("Zoom in"); icon: Icons.plus; clicked => { Hand.act("net\u{1f}zoom\u{1f}in"); } }
+    }
+    // where he is, when only a part of it is in sight
+    if Net.mini.length > 0 && root.height > 420px && root.width > 560px: Rectangle {
+        width: 172px; height: self.width * root.height / root.width; x: Theme.rtl ? 12px : root.width - self.width - 12px; y: root.height - self.height - 52px;
+        border-radius: 8px; border-width: 1px; border-color: Theme.line; background: root.sky; clip: true;
+        accessible-role: groupbox; accessible-label: @tr("The small map");
+        for d in Net.mini: Rectangle { x: d.x * parent.width - self.width / 2; y: d.y * parent.height - self.height / 2; width: d.w * parent.width; height: d.h * parent.height; border-radius: self.height / 2; background: d.ink.with-alpha(55%); }
+        Rectangle { x: Net.window.x * parent.width; y: Net.window.y * parent.height; width: Net.window.w * parent.width; height: Net.window.h * parent.height; border-width: 1.5px; border-color: Theme.ink; border-radius: 3px; }
+        look := TouchArea {
+            mouse-cursor: pointer;
+            function to() { Net.glance(clamp(self.mouse-x / self.width, 0, 1), clamp(self.mouse-y / self.height, 0, 1)); }
+            pointer-event(e) => { if (e.kind == PointerEventKind.down) { self.to(); } }
+            moved => { self.to(); }
+        }
+    }
+    drop := Drop {
+        list: Net.acts;
+        width: 250px;
+        x: clamp(root.drop-x, 6px, max(6px, root.width - self.width - 6px));
+        y: clamp(root.drop-y, 6px, max(6px, root.height - self.tall - 6px));
+        pick(i) => { Hand.act(Net.acts[i].id); }
+    }
+}
+
+/// The same in rows, for whoever does not see the map or wants to read it.
+component Rows inherits Rectangle {
+    background: Theme.page;
+    property <[length]> cols: [root.width * 0.40, root.width * 0.14, root.width * 0.15, root.width * 0.21, root.width * 0.10];
+    pure function from(i: int) -> length {
+        return i == 0 ? 0px : i == 1 ? cols[0] : i == 2 ? cols[0] + cols[1] : i == 3 ? cols[0] + cols[1] + cols[2] : cols[0] + cols[1] + cols[2] + cols[3];
+    }
+    pure function place(i: int) -> length { return Theme.rtl ? root.width - from(i) - cols[i] : from(i); }
+    VerticalLayout {
+        Rectangle {
+            height: 34px;
+            for n[i] in [@tr("Name"), @tr("Kind"), @tr("Whose"), @tr("State"), @tr("Time")]: Words { x: root.place(i) + 10px; width: root.cols[i] - 20px; height: 100%; text: n; font-size: Theme.small; color: Theme.soft; }
+            Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+        }
+        Rectangle {
+            vertical-stretch: 1; min-height: 40px;
+            near := TouchArea { }
+            view := ListView {
+            width: 100%; height: 100%; horizontal-scrollbar-policy: always-off; vertical-scrollbar-policy: always-off;
+            for r in Net.rows: Press {
+                height: 36px; border-radius: 0px; picked: r.picked;
+                name: r.name + "، " + r.kind + "، " + r.who + "، " + r.state;
+                clicked => { Hand.act("net\u{1f}open\u{1f}" + r.id); }
+                Text { x: root.place(0) + 10px; width: root.cols[0] - 20px; height: 100%; text: r.name; color: Theme.ink; font-size: Theme.ui; font-weight: 500; overflow: elide; vertical-alignment: center; horizontal-alignment: Theme.rtl ? right : left; }
+                Words { x: root.place(1) + 10px; width: root.cols[1] - 20px; height: 100%; text: r.kind; font-size: Theme.small; color: Theme.soft; overflow: elide; }
+                Words { x: root.place(2) + 10px; width: root.cols[2] - 20px; height: 100%; text: r.who; font-size: Theme.small; color: r.ink; overflow: elide; }
+                Words { x: root.place(3) + 10px; width: root.cols[3] - 20px; height: 100%; text: r.state; font-size: Theme.small; color: Signs.ink(r.tone); overflow: elide; }
+                Words { x: root.place(4) + 10px; width: root.cols[4] - 20px; height: 100%; text: r.at; font-size: Theme.small; color: Theme.soft; overflow: elide; }
+                Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+            }
+            }
+            Scroll { x: Theme.rtl ? 0px : parent.width - self.width; height: 100%; whole: view.content-height; seen: view.visible-height; at <=> view.content-y; near: true; }
+            if Net.rows.length == 0: Nothing { width: 100%; height: 100%; }
+        }
+    }
+}
+
+/// The time of the project, from left to right in every language.
+component Time inherits Rectangle {
+    property <string> now-name: Net.live ? @tr("Live") : Net.fresh > 0 ? @tr("Back to now · {} new", Net.fresh) : @tr("Back to now");
+    background: Theme.page;
+    Rectangle { y: 0px; height: 1px; background: Theme.line; }
+    HorizontalLayout {
+        padding-left: 16px; padding-right: 16px; spacing: 8px; cross-axis-alignment: center;
+        IconButton { width: 44px; height: 40px; border-width: 1px; border-color: Theme.line; icon: Net.playing || (Net.live && Net.goes) ? Icons.pause : Icons.play; name: Net.playing || (Net.live && Net.goes) ? @tr("Pause the recording. Their work goes on") : @tr("Play the recording"); clicked => { Hand.act("net\u{1f}play"); } }
+        Press { width: 54px; height: 40px; border-width: 1px; border-color: Theme.line; name: @tr("Speed") + " " + Net.speed; clicked => { Hand.act("net\u{1f}speed"); } Text { text: Net.speed; color: Theme.ink; font-size: Theme.ui; } }
+        Text { text: Net.clock; color: Theme.ink; font-size: Theme.ui; vertical-alignment: center; min-width: 92px; }
+        line := Rectangle {
+            horizontal-stretch: 1; min-width: 60px; height: 64px;
+            Text { y: 2px; width: 100%; height: 18px; text: Net.caption; color: Theme.soft; font-size: Theme.tiny; horizontal-alignment: center; overflow: elide; }
+            Rectangle { y: 34px; height: 4px; border-radius: 2px; background: Theme.pick; }
+            Rectangle { x: 0px; y: 34px; width: parent.width * Net.at; height: 4px; border-radius: 2px; background: Theme.ink; }
+            for s in Net.strips: Rectangle { x: parent.width * s.from; y: 43px + s.row * 6px; width: max(2px, parent.width * (s.to - s.from)); height: 4px; border-radius: 1.5px; background: s.ink; }
+            bar := TouchArea {
+                y: 22px; height: 28px; mouse-cursor: pointer;
+                accessible-role: slider; accessible-label: @tr("Time in the recording"); accessible-value: Net.clock;
+                accessible-value-minimum: 0; accessible-value-maximum: 100; accessible-value-step: 5;
+                accessible-action-increment => { Net.scrub(min(1, Net.at + 0.05)); }
+                accessible-action-decrement => { Net.scrub(max(0, Net.at - 0.05)); }
+                accessible-action-set-value(v) => { if (v.is-float()) { Net.scrub(clamp(v.to-float() / 100, 0, 1)); } }
+                moved => { if (self.pressed) { Net.scrub(clamp(self.mouse-x / self.width, 0, 1)); } }
+                clicked => { Net.scrub(clamp(self.mouse-x / self.width, 0, 1)); }
+            }
+            for k in Net.knots: TouchArea {
+                x: parent.width * k.at - 9px; y: 26px; width: 18px; height: 20px; mouse-cursor: pointer;
+                accessible-role: button; accessible-label: k.name; accessible-action-default => { Hand.act("net\u{1f}knot\u{1f}" + k.id); }
+                clicked => { Hand.act("net\u{1f}knot\u{1f}" + k.id); }
+                Path { x: 3px; y: 4px; width: 12px; height: 12px; viewbox-width: 24; viewbox-height: 24; commands: k.shape; fill: k.ink; stroke: Theme.page; stroke-width: 1.5px; }
+                Tooltip { text: @markdown("\{k.name}"); }
+            }
+            Rectangle { x: parent.width * Net.at - 7px; y: 29px; width: 14px; height: 14px; border-radius: 7px; background: Theme.ink; border-width: 3px; border-color: Theme.page; }
+        }
+        if Net.stall: Button { name: @tr("First stall"); clicked => { Hand.act("net\u{1f}stall"); } }
+        if Net.goes || !Net.live: Press {
+            height: Theme.control; width: now.preferred-width; border-width: 1px; border-color: Theme.line; border-radius: 8px;
+            name: root.now-name;
+            clicked => { Hand.act("net\u{1f}live"); }
+            now := HorizontalLayout {
+                padding-left: 12px; padding-right: 12px; spacing: 7px; cross-axis-alignment: center;
+                Rectangle { layout-order: Theme.at(0); width: 9px; height: 9px; border-radius: 4.5px; background: Net.live ? Theme.good : Theme.soft; }
+                Words { layout-order: Theme.at(1); text: root.now-name; font-size: Theme.ui; }
+            }
+        }
+    }
+}
+
+export component NetPage inherits Rectangle {
+    background: Theme.page;
+    in property <[Block]> talk;
+    in property <string> word;
+    in-out property <string> draft;
+    callback send(string);
+    property <bool> narrow: root.width - root.chat-w < 780px;
+    property <length> chat-w: Net.chat ? min(300px, root.width * 0.42) : 0px;
+    property <length> panel-w: Net.panel ? min(326px, root.width - 60px) : 0px;
+    property <[string]> modes: [@tr("Overview"), @tr("Live"), @tr("Models"), @tr("Skills"), @tr("Files"), @tr("Memory"), @tr("Performance")];
+    function say() { if (root.draft != "") { root.send(root.draft); } }
+    init => { if (Net.list) { search.focus(); } else { sky.focus(); } }
+    VerticalLayout {
+        Toolbar {
+            line: true; signed: true; title: Net.title; note: Net.note; note-tone: Net.note-tone;
+            Ways { layout-order: Theme.at(0); wide: root.width > 720px; now: 3; }
+            Over {
+                layout-order: Theme.at(1); height: 32px; picked: Net.chat; name: Net.chat ? @tr("Hide the talk") : @tr("The talk beside the map"); clicked => { Hand.act("net\u{1f}chat"); }
+                HorizontalLayout {
+                    padding-left: 11px; padding-right: 11px; spacing: 7px; cross-axis-alignment: center;
+                    Icon { layout-order: Theme.at(0); dim: 16px; d: Icons.talk; ink: Theme.ink; }
+                    if root.width > 900px: Words { layout-order: Theme.at(1); text: @tr("Talk"); font-size: Theme.ui; }
+                }
+            }
+            More { layout-order: Theme.at(2); list: Net.menu; name: @tr("Options of the network"); }
+        }
+        Rectangle {
+            height: 50px;
+            HorizontalLayout {
+                padding-left: 16px; padding-right: 16px; spacing: 8px; cross-axis-alignment: center;
+                if root.width > 900px: Segments { layout-order: Theme.at(0); height: 34px; size: Theme.ui; horizontal-stretch: 0; names: root.modes; now: Net.mode; pick(i) => { Hand.act("net\u{1f}mode\u{1f}\{i}"); } }
+                if root.width <= 900px: Picker { layout-order: Theme.at(0); height: 32px; min-width: 130px; horizontal-stretch: 0; name: @tr("View"); options: root.modes; now: Net.mode; pick(i) => { Hand.act("net\u{1f}mode\u{1f}\{i}"); } }
+                Rectangle { layout-order: Theme.at(1); horizontal-stretch: 1; min-width: 0px; }
+                Rectangle {
+                    layout-order: Theme.at(2); width: min(230px, root.width * 0.3); height: 34px; border-radius: 9px; border-width: 1px; border-color: search.has-focus ? Theme.accent : Theme.line; background: Theme.raised;
+                    TouchArea { mouse-cursor: text; clicked => { search.focus(); } }
+                    if search.text == "": Words { x: 11px; width: parent.width - 22px; height: 100%; text: @tr("Search the network"); color: Theme.faint; font-size: Theme.ui; overflow: elide; }
+                    search := TextInput {
+                        x: 11px; width: parent.width - 22px; height: 100%; single-line: true; color: Theme.ink; font-size: Theme.ui; vertical-alignment: center; horizontal-alignment: Theme.rtl ? right : left;
+                        text <=> Net.query;
+                        accessible-role: text-input; accessible-label: @tr("Search the network by a name, a path or a number");
+                        edited => { Net.find(self.text); }
+                        accepted => { Net.first(); }
+                        key-pressed(e) => { if (e.text == Key.Escape && self.text != "") { self.text = ""; Net.find(""); return accept; } return reject; }
+                    }
+                }
+                Segments { layout-order: Theme.at(3); height: 34px; size: Theme.ui; horizontal-stretch: 0; names: [@tr("Map"), @tr("List")]; now: Net.list ? 1 : 0; pick(i) => { Hand.act("net\u{1f}list\u{1f}" + (i == 1 ? "on" : "off")); } }
+            }
+            Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+        }
+        if Net.banner != "": Rectangle {
+            height: max(b.preferred-height + 14px, Net.offline ? 46px : 0px); background: Theme.warn.with-alpha(14%);
+            property <length> drawn: Net.offline ? 78px : 0px;
+            if Net.offline: Image { x: Theme.rtl ? parent.width - self.width - 14px : 14px; y: 4px; width: 70px; height: parent.height - 8px; source: @image-url("../../assets/net/offline.svg"); image-fit: contain; }
+            b := Words { x: Theme.rtl ? 16px : 16px + parent.drawn; width: parent.width - 32px - parent.drawn; height: 100%; text: Net.banner; font-size: Theme.small; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
+        }
+        body := Rectangle {
+            vertical-stretch: 1; clip: true;
+            property <length> middle: self.width - root.chat-w - (root.narrow ? 0px : root.panel-w);
+            sky := Sky { visible: !Net.list; x: Theme.rtl ? (root.narrow ? 0px : root.panel-w) : root.chat-w; width: body.middle; height: 100%; }
+            if Net.list: Rows { x: sky.x; width: body.middle; height: 100%; }
+            if Net.chat: Rectangle {
+                x: Theme.rtl ? body.width - self.width : 0px; width: root.chat-w; height: 100%; background: Theme.page;
+                VerticalLayout {
+                    talk := Blocks { vertical-stretch: 1; min-height: 60px; list: root.talk; wide: 900px; edge: 12px; body: Theme.ui; follows: true; init => { self.to-end(); } }
+                    Rectangle {
+                        height: 104px;
+                        Rectangle { y: 0px; height: 1px; background: Theme.line; }
+                        box := Rectangle {
+                            x: 10px; y: 10px; width: parent.width - 20px; height: 50px; border-radius: 10px; border-width: 1px; border-color: input.has-focus ? Theme.accent : Theme.line; background: Theme.raised; clip: true;
+                            if input.text == "": Words { x: 10px; y: 6px; width: parent.width - 20px; text: @tr("Write to them while they work"); color: Theme.faint; font-size: Theme.ui; }
+                            input := TextInput {
+                                x: 10px; y: 6px; width: parent.width - 20px; height: parent.height - 12px; single-line: false; wrap: word-wrap; color: Theme.ink; font-size: Theme.ui; horizontal-alignment: Theme.rtl ? right : left;
+                                text <=> root.draft; accessible-role: text-input; accessible-label: @tr("Write to them while they work");
+                                key-pressed(e) => { if (e.text == Key.Return && !e.modifiers.shift) { root.say(); return accept; } return reject; }
+                            }
+                        }
+                        HorizontalLayout { y: 65px; x: 10px; width: parent.width - 20px; height: 32px; alignment: Theme.rtl ? end : start; Button { main: true; enabled: root.draft != ""; name: root.word; height: 32px; clicked => { root.say(); } } }
+                    }
+                }
+                Rectangle { x: Theme.rtl ? 0px : parent.width - 1px; width: 1px; background: Theme.line; }
+            }
+            if Net.panel: Rectangle {
+                x: Theme.rtl ? 0px : body.width - self.width; width: root.panel-w; height: 100%; background: Theme.page;
+                drop-shadow-blur: root.narrow ? 30px : 0px; drop-shadow-color: Theme.shade;
+                VerticalLayout {
+                    HorizontalLayout {
+                        height: 44px; padding-top: 8px; padding-left: Theme.rtl ? 8px : 15px; padding-right: Theme.rtl ? 15px : 8px; cross-axis-alignment: center; spacing: 6px;
+                        if Net.can-back: IconButton { layout-order: Theme.at(0); icon: Theme.rtl ? Icons.right : Icons.left; name: @tr("Back"); clicked => { Hand.act("net\u{1f}back"); } }
+                        Words { layout-order: Theme.at(1); horizontal-stretch: 1; text: Net.about; font-size: Theme.small; color: Theme.soft; overflow: elide; }
+                        IconButton { layout-order: Theme.at(2); icon: Icons.x; name: @tr("Close"); clicked => { Hand.act("net\u{1f}shut"); } }
+                    }
+                    Blocks { vertical-stretch: 1; min-height: 60px; list: Net.side; wide: 900px; edge: 15px; body: Theme.ui; property <int> of: Net.turned; changed of => { self.to-top(); } }
+                }
+                Rectangle { x: Theme.rtl ? parent.width - 1px : 0px; width: 1px; background: Theme.line; }
+            }
+            if Net.query != "" && !Net.list: Rectangle {
+                property <length> w: min(330px, root.width - 30px);
+                x: Theme.rtl ? 74px : body.width - self.w - 74px; y: 2px; width: self.w; height: hits.preferred-height; border-radius: 11px; background: Theme.raised; border-width: 1px; border-color: Theme.line; drop-shadow-blur: 24px; drop-shadow-color: Theme.shade;
+                hits := VerticalLayout {
+                    padding: 5px;
+                    if Net.found.length == 0: Words { height: 38px; text: "  " + @tr("Nothing here has this name.") + "  "; color: Theme.soft; font-size: Theme.ui; }
+                    for f in Net.found: Press {
+                        height: 42px; name: f.name + "، " + f.note; clicked => { Net.query = ""; Hand.act("net\u{1f}near\u{1f}" + f.id); }
+                        VerticalLayout { padding-left: 10px; padding-right: 10px; alignment: center; Words { text: f.name; font-size: Theme.ui; overflow: elide; } Words { text: f.note; font-size: Theme.tiny; color: Theme.soft; overflow: elide; } }
+                    }
+                }
+            }
+        }
+        if Net.none == "": Time { height: 74px; }
+    }
+}

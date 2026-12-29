@@ -1,0 +1,179 @@
+import { Theme, Side } from "theme.slint";
+import { Icons } from "icons.slint";
+import { Icon, Words, Press, IconButton, Button } from "kit.slint";
+import { Signs } from "menu.slint";
+
+/// Something he may put in while he writes: an example, a skill or a file.
+export struct Choice { icon: string, name: string, more: string }
+
+/// The box he writes in, the same in a new project and in an open one.
+export component Compose inherits Rectangle {
+    in-out property <string> text;
+    in property <string> hint;
+    in property <string> word;
+    in property <bool> hears; // there is a way to speak instead of writing
+    in property <bool> listening;
+    in property <string> folder;
+    in property <bool> fresh; // a new project: nothing to ask yet
+    in property <bool> closed; // nothing can be sent now
+    in property <image> picture;
+    in property <bool> has-picture;
+    in property <string> answers; // the message he answers
+    in-out property <bool> opened; // the options over the box
+    in property <[Choice]> choices;
+    out property <int> at;
+    property <bool> told; // Enter alone never starts work that uses his share
+    callback send(string, bool); // the words, and only ask
+    callback attach;
+    callback unattach;
+    callback unanswer;
+    callback pick-folder;
+    callback speak;
+    callback typed(string, int);
+    callback choose(int);
+    callback leave-choices;
+    pure callback take-picture() -> bool; // a picture that was copied
+    in property <length> least: 24px;
+    height: self.preferred-height;
+    preferred-height: col.preferred-height;
+    border-radius: 16px;
+    background: Theme.raised;
+    border-width: 1px;
+    border-color: input.has-focus ? Theme.accent : Theme.line;
+    drop-shadow-blur: 18px;
+    drop-shadow-offset-y: 4px;
+    drop-shadow-color: Theme.shade.transparentize(55%);
+    animate border-color { duration: Theme.quick; }
+    forward-focus: input;
+    changed choices => { root.at = 0; }
+    property <bool> full: !Side.blank(input.text) || root.has-picture;
+    property <bool> empty-press; // he pressed the button with nothing written
+    changed full => { root.empty-press = false; }
+    public function put(text: string, a: int, b: int) { input.text = text; input.focus(); input.set-selection-offsets(a, b); }
+    property <bool> resting; // a second press right after the first is the same press
+    Timer { interval: 700ms; running: root.resting; triggered => { root.resting = false; } }
+    function go(ask: bool) {
+        if (root.closed || root.resting) { return; }
+        if (!root.full) { root.empty-press = true; return; }
+        root.resting = true;
+        root.told = false;
+        root.send(input.text, ask);
+    }
+    col := VerticalLayout {
+        padding: 12px;
+        padding-top: 14px;
+        spacing: 10px;
+        if root.answers != "": HorizontalLayout {
+            spacing: 8px; cross-axis-alignment: center;
+            Rectangle { layout-order: Theme.at(0); width: 3px; height: 22px; border-radius: 1.5px; background: Theme.accent; }
+            Words { layout-order: Theme.at(1); horizontal-stretch: 1; text: root.answers; font-size: Theme.small; color: Theme.soft; overflow: elide; horizontal-alignment: Theme.rtl ? right : left; }
+            IconButton { layout-order: Theme.at(2); icon: Icons.x; dim: 13px; name: @tr("Do not answer this message"); clicked => { root.unanswer(); } }
+        }
+        if root.has-picture: HorizontalLayout {
+            spacing: 8px; alignment: start; cross-axis-alignment: center;
+            Rectangle { layout-order: Theme.at(0); width: 66px; height: 48px; border-radius: 8px; clip: true; background: Theme.well; Image { width: 100%; height: 100%; source: root.picture; image-fit: cover; accessible-role: image; accessible-label: @tr("The attached picture"); } }
+            Button { layout-order: Theme.at(1); name: @tr("Remove the picture"); clicked => { root.unattach(); } }
+        }
+        box := Flickable {
+            height: min(200px, max(root.least, input.preferred-height));
+            content-height: max(self.height, input.preferred-height);
+            content-width: self.width;
+            interactive: input.preferred-height > 200px;
+            input := TextInput {
+                x: 4px;
+                width: box.width - 8px;
+                height: box.content-height;
+                single-line: false;
+                wrap: word-wrap;
+                font-size: Theme.body;
+                line-height-factor: 1.35;
+                color: Theme.ink;
+                selection-background-color: Theme.accent;
+                selection-foreground-color: Theme.on-accent;
+                horizontal-alignment: Side.right(self.text, Theme.rtl) ? right : left;
+                text <=> root.text;
+                accessible-role: text-input;
+                accessible-label: root.hint;
+                edited => { root.typed(self.text, self.cursor-position-byte-offset); }
+                key-pressed(e) => {
+                    if (root.choices.length > 0) {
+                        if (e.text == Key.DownArrow) { root.at = mod(root.at + 1, root.choices.length); return accept; }
+                        if (e.text == Key.UpArrow) { root.at = mod(root.at - 1 + root.choices.length, root.choices.length); return accept; }
+                        if ((e.text == Key.Return && !e.modifiers.control) || e.text == Key.Tab) { root.choose(root.at); return accept; }
+                        if (e.text == Key.Escape) { root.leave-choices(); return accept; }
+                    }
+                    if (e.text == Key.Return && e.modifiers.control) { if (!e.repeat) { root.go(false); } return accept; }
+                    if (e.text == Key.Return && !e.modifiers.shift && self.text != "") { root.told = true; }
+                    if (e.modifiers.control && (e.text == "v" || e.text == "ر") && root.take-picture()) { return accept; }
+                    return reject;
+                }
+                cursor-position-changed(p) => {
+                    if (p.y + box.content-y < 0px) { box.content-y = -p.y; }
+                    if (p.y + 24px + box.content-y > box.height) { box.content-y = box.height - p.y - 24px; }
+                }
+            }
+            if input.text == "" && input.preedit-text == "": Words {
+                // a little to the side, so the caret does not stand on its first letter
+                x: Theme.rtl ? -2px : 7px; y: 0px;
+                width: box.width - 8px;
+                text: root.hint;
+                font-size: Theme.body;
+                color: Theme.faint;
+                vertical-alignment: top;
+                overflow: elide;
+            }
+        }
+        HorizontalLayout {
+            spacing: 4px;
+            cross-axis-alignment: center;
+            IconButton { layout-order: Theme.at(0); icon: Icons.plus; dim: 19px; name: @tr("Add a picture"); clicked => { root.attach(); } }
+            if root.fresh: Press {
+                layout-order: Theme.at(1);
+                name: root.folder == "" ? @tr("Choose the project's folder") : root.folder;
+                height: Theme.control;
+                horizontal-stretch: 0;
+                clicked => { root.pick-folder(); }
+                HorizontalLayout {
+                    padding-left: 8px; padding-right: 9px; spacing: 6px; cross-axis-alignment: center;
+                    Icon { layout-order: Theme.at(0); d: Icons.folder; }
+                    Words { layout-order: Theme.at(1); text: root.folder == "" ? @tr("Choose a folder") : root.folder; font-size: Theme.small; color: Theme.soft; }
+                }
+            }
+            if root.hears: IconButton { layout-order: Theme.at(2); icon: root.listening ? Icons.stop : Icons.mic; dim: 18px; picked: root.listening; ink: root.listening ? Theme.bad : Theme.soft; name: root.listening ? @tr("Stop the microphone") : @tr("Speak instead of writing"); clicked => { input.focus(); root.speak(); } }
+            if !root.fresh: IconButton { layout-order: Theme.at(3); icon: Icons.gear; dim: 18px; picked: root.opened; name: @tr("Options of the request"); clicked => { root.opened = !root.opened; } }
+            Words {
+                layout-order: Theme.at(4); horizontal-stretch: 1; font-size: Theme.small; color: root.listening ? Theme.bad : root.empty-press ? Theme.warn : Theme.soft; overflow: elide;
+                horizontal-alignment: Theme.rtl ? right : left;
+                text: root.listening ? @tr("Listening. Press the square when you finish.") : root.empty-press ? (root.fresh ? @tr("Write your idea first.") : @tr("Write what you want first.")) : root.told && input.text != "" ? (root.fresh ? @tr("Enter goes down a line. Ctrl+Enter begins.") : @tr("Enter goes down a line. Ctrl+Enter does it.")) : input.text.character-count > 200 ? @tr("{} of 60,000 letters, and kept", input.text.character-count) : !root.fresh && input.text == "" && root.width > 440px * Theme.scale ? @tr("@ for a file, / for a skill") : "";
+            }
+            if !root.fresh: Button { layout-order: Theme.at(5); name: @tr("Only ask"); enabled: !root.closed && root.full; clicked => { root.go(true); } }
+            Button { layout-order: Theme.at(6); main: root.full; enabled: !root.closed; name: root.word != "" ? root.word : root.fresh ? @tr("Start the project") : @tr("Do it"); clicked => { if (root.full) { root.go(false); } else { root.empty-press = true; input.focus(); } } }
+        }
+    }
+}
+
+/// What fits what he is writing, by «/» or «@». The arrows move in it while he stays in the box.
+export component Choices inherits Rectangle {
+    in property <[Choice]> list;
+    in property <int> at;
+    callback choose(int);
+    border-radius: 12px;
+    background: Theme.raised;
+    border-width: 1px;
+    border-color: Theme.line;
+    height: col.preferred-height;
+    col := VerticalLayout {
+        padding: 6px;
+        spacing: 1px;
+        for c[i] in root.list: Press {
+            name: c.name; height: 34px; picked: i == root.at;
+            clicked => { root.choose(i); }
+            HorizontalLayout {
+                padding-left: 10px; padding-right: 10px; spacing: 10px; cross-axis-alignment: center;
+                Icon { layout-order: Theme.at(0); d: Signs.of(c.icon); dim: 16px; }
+                Words { layout-order: Theme.at(1); text: c.name; horizontal-stretch: 0; }
+                Words { layout-order: Theme.at(2); text: c.more; font-size: Theme.small; color: Theme.faint; horizontal-stretch: 1; overflow: elide; horizontal-alignment: Theme.rtl ? right : left; }
+            }
+        }
+    }
+}

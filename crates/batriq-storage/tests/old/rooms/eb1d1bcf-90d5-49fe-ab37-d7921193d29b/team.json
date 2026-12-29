@@ -1,0 +1,14 @@
+{
+  "members": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "role": "البرمجة والصور والرأي الثاني"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "role": "البحث وإنشاء الصور"
+    }
+  ]
+}

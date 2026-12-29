@@ -1,0 +1,25 @@
+{
+  "batriq": "1.1",
+  "id": "csv-summary",
+  "version": "1.0.0",
+  "name": { "ar": "ملخص CSV", "en": "CSV summary" },
+  "about": { "ar": "يقرأ جدول CSV كاملاً ويعطي أعمدته ومجاميعها بالحساب، مو بالتخمين.", "en": "Reads a whole CSV table and gives its columns and their totals, worked out and not guessed." },
+  "author": "Batriq",
+  "license": "MIT",
+  "needs": ["read"],
+  "main": "main.js",
+  "tools": [
+    {
+      "name": "summary",
+      "about": { "ar": "أعمدة جدول CSV وعدد صفوفه، ومجموع كل عمود رقمي ومتوسطه وأقله وأكثره", "en": "The columns and rows of a CSV table, with the total, average, least and most of each column of numbers" },
+      "needs": ["read"],
+      "input": { "type": "object", "properties": { "file": { "type": "string", "description": "مسار ملف CSV داخل المشروع" } }, "required": ["file"] }
+    },
+    {
+      "name": "tables",
+      "about": { "ar": "يعرض ملفات CSV الموجودة في المشروع", "en": "Lists the CSV files of the project" },
+      "needs": ["read"],
+      "input": { "type": "object", "properties": {} }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "batriq": "1.0",
+  "id": "word-counter",
+  "version": "1.0.0",
+  "name": { "ar": "عدّاد الكلمات", "en": "Word counter" },
+  "about": { "ar": "يعد كلمات ملف من المشروع وجمله ووقت قراءته، ويكتب تقريراً إذا سمحت له.", "en": "Counts the words, sentences and reading time of a file, and writes a report if you allow it." },
+  "author": "Batriq",
+  "license": "MIT",
+  "needs": ["read", "write"],
+  "main": "main.js",
+  "tools": [
+    {
+      "name": "words",
+      "about": { "ar": "يعد كلمات ملف نصي وجمله ووقت قراءته", "en": "Counts the words, sentences and reading time of a text file" },
+      "needs": ["read"],
+      "input": { "type": "object", "properties": { "file": { "type": "string", "description": "مسار الملف داخل المشروع" } }, "required": ["file"] }
+    },
+    {
+      "name": "report",
+      "about": { "ar": "يكتب تقرير الكلمات لعدة ملفات في ملف Markdown", "en": "Writes a report about several files into a Markdown file" },
+      "needs": ["read", "write"],
+      "input": { "type": "object", "properties": { "files": { "type": "array", "description": "مسارات الملفات" }, "to": { "type": "string", "description": "ملف التقرير" } }, "required": ["files", "to"] }
+    }
+  ]
+}

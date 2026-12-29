@@ -1,0 +1,520 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid ", not saved"
+msgstr "، ما انحفظ"
+
+msgid "@ for a file, / for a skill"
+msgstr "@ لملف، و / لمهارة"
+
+msgid "A first plan"
+msgstr "مخطط أولي"
+
+msgid "A first plan: places only, no colours"
+msgstr "مخطط أولي: أماكن فقط، بدون ألوان"
+
+msgid "A line between"
+msgstr "خط بينهم"
+
+msgid "A pattern"
+msgstr "نمط بحث"
+
+msgid "A value, or what is to be worked out"
+msgstr "قيمة، أو عبارة تنحسب"
+
+msgid "Add a picture"
+msgstr "أرفق صورة"
+
+msgid "After"
+msgstr "بعد"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "All of them"
+msgstr "الكل"
+
+msgid "All projects"
+msgstr "كل المشاريع"
+
+msgid "Ask the assistant"
+msgstr "اسأل المساعد"
+
+msgid "Ask, or say what you want changed"
+msgstr "اسأل، أو قل وش تبي يتغيّر"
+
+msgid "Assistant"
+msgstr "المساعد"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Back to its size"
+msgstr "ارجع لحجمها"
+
+msgid "Back to now"
+msgstr "ارجع للمباشر"
+
+msgid "Back to now · {} new"
+msgstr "ارجع للمباشر · {} جديد"
+
+msgid "Back to the talk"
+msgstr "ارجع للنقاش"
+
+msgid "Before"
+msgstr "قبل"
+
+msgid "Beside"
+msgstr "جنب"
+
+msgid "Check"
+msgstr "الفحص"
+
+msgid "Choose a folder"
+msgstr "اختر مجلداً"
+
+msgid "Choose the project's folder"
+msgstr "اختر مجلد المشروع"
+
+msgid "Choose which examples show"
+msgstr "اختر الأمثلة اللي تطلع لك"
+
+msgid "Close"
+msgstr "أغلق"
+
+msgid "Close the search"
+msgstr "أغلق البحث"
+
+msgid "Close {}"
+msgstr "أغلق {}"
+
+msgid "Computer"
+msgstr "كمبيوتر"
+
+msgid "Copy"
+msgstr "انسخ"
+
+msgid "Council"
+msgstr "المجلس"
+
+msgid "Do it"
+msgstr "نفّذوا"
+
+msgid "Do not answer this message"
+msgstr "إلغاء الرد على هذه الرسالة"
+
+msgid "Done choosing"
+msgstr "انتهيت من الاختيار"
+
+msgid "Drag here to draw a box"
+msgstr "اسحب هنا وارسم صندوقاً"
+
+msgid "Draw"
+msgstr "ارسم"
+
+msgid "Editor"
+msgstr "المحرر"
+
+msgid "Enter goes down a line. Ctrl+Enter begins."
+msgstr "Enter ينزل سطر، وCtrl+Enter يبدأ المشروع."
+
+msgid "Enter goes down a line. Ctrl+Enter does it."
+msgstr "Enter ينزل سطر، وCtrl+Enter للتنفيذ."
+
+msgid "Files"
+msgstr "الملفات"
+
+msgid "Find in the project"
+msgstr "ابحث في المشروع"
+
+msgid "Find in this file"
+msgstr "ابحث في هذا الملف"
+
+msgid "First stall"
+msgstr "أول تعثر"
+
+msgid "Focus on the talk"
+msgstr "ركّز على المحادثة"
+
+msgid "Follow the open project"
+msgstr "خلها تتبع المشروع المفتوح"
+
+msgid "Follow the work"
+msgstr "تابع الحدث"
+
+msgid "Give it the whole page"
+msgstr "اعرضها على كامل الصفحة"
+
+msgid "Hide sidebar"
+msgstr "أخفِ القائمة"
+
+msgid "Hide the plan"
+msgstr "أخفِ الخطة"
+
+msgid "Hide the talk"
+msgstr "أخفِ الشات"
+
+msgid "Hide the terminal and the rest"
+msgstr "أخفِ الطرفية وما معها"
+
+msgid "How he answers"
+msgstr "كيف يرد"
+
+msgid "How much of the newer one is seen"
+msgstr "كم يبان من الجديدة"
+
+msgid "Identity"
+msgstr "الهوية"
+
+msgid "Kind"
+msgstr "النوع"
+
+msgid "Leave focus"
+msgstr "اخرج من التركيز"
+
+msgid "Line"
+msgstr "خط"
+
+msgid "List"
+msgstr "قائمة"
+
+msgid "Listening. Press the square when you finish."
+msgstr "أسمعك. اضغط المربع عند الانتهاء."
+
+msgid "Live"
+msgstr "مباشر"
+
+msgid "Map"
+msgstr "خريطة"
+
+msgid "Memory"
+msgstr "الذاكرة"
+
+msgid "Minimize"
+msgstr "صغّر"
+
+msgid "Minutes"
+msgstr "المحضر"
+
+msgid "Models"
+msgstr "النماذج"
+
+msgid "More"
+msgstr "المزيد"
+
+msgid "Move"
+msgstr "انقل"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Network"
+msgstr "الشبكة"
+
+msgid "New project"
+msgstr "مشروع جديد"
+
+msgid "Not in this project"
+msgstr "خارج هذا المشروع"
+
+msgid "Notes"
+msgstr "الملاحظات"
+
+msgid "Nothing by that name."
+msgstr "ما لقينا شيئاً بهذا الاسم."
+
+msgid "Nothing here has this name."
+msgstr "ما فيه شيء بهذا الاسم."
+
+msgid "Nothing is wrong in the open files, as far as the language's tool says."
+msgstr "ما فيه مشكلة في الملفات المفتوحة، حسب أداة اللغة."
+
+msgid "Notices"
+msgstr "الإشعارات"
+
+msgid "Notices, {} new"
+msgstr "الإشعارات، {} جديدة"
+
+msgid "One over the other"
+msgstr "فوق بعض"
+
+msgid "Only ask"
+msgstr "اسأل فقط"
+
+msgid "Options of the editor"
+msgstr "خيارات المحرر"
+
+msgid "Options of the network"
+msgstr "خيارات الشبكة"
+
+msgid "Options of the project"
+msgstr "خيارات المشروع"
+
+msgid "Options of the request"
+msgstr "خيارات الطلب"
+
+msgid "Options of the studio"
+msgstr "خيارات الاستوديو"
+
+msgid "Output"
+msgstr "المخرجات"
+
+msgid "Over"
+msgstr "فوق"
+
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgid "Page"
+msgstr "الصفحة"
+
+msgid "Pause the recording. Their work goes on"
+msgstr "أوقف العرض. شغلهم مستمر"
+
+msgid "Performance"
+msgstr "الأداء"
+
+msgid "Phone"
+msgstr "جوال"
+
+msgid "Pick"
+msgstr "اختر"
+
+msgid "Pin"
+msgstr "علّق"
+
+msgid "Plan"
+msgstr "الخطة"
+
+msgid "Plan ({})"
+msgstr "الخطة ({})"
+
+msgid "Play the recording"
+msgstr "شغّل التسجيل"
+
+msgid "Problems"
+msgstr "المشكلات"
+
+msgid "Problems ({})"
+msgstr "المشكلات ({})"
+
+msgid "Projects"
+msgstr "مشاريعي"
+
+msgid "Reference and compare"
+msgstr "المرجع والمقارنة"
+
+msgid "Remove the picture"
+msgstr "أزل الصورة"
+
+msgid "Replace"
+msgstr "استبدل"
+
+msgid "Replace too"
+msgstr "استبدل أيضاً"
+
+msgid "Replace with"
+msgstr "استبدل بـ"
+
+msgid "Result"
+msgstr "النتيجة"
+
+msgid "Run and stop at a line"
+msgstr "شغّل وتوقف عند سطر"
+
+msgid "Run or test"
+msgstr "شغّل أو اختبر"
+
+msgid "Scheduled"
+msgstr "المجدول"
+
+msgid "Screen"
+msgstr "الشاشة"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search in the talk"
+msgstr "ابحث في النقاش"
+
+msgid "Search the network"
+msgstr "ابحث في الشبكة"
+
+msgid "Search the network by a name, a path or a number"
+msgstr "ابحث في الشبكة باسم أو مسار أو رقم"
+
+msgid "Search the settings"
+msgstr "ابحث في الإعدادات"
+
+msgid "Send"
+msgstr "أرسل"
+
+msgid "Send {} too"
+msgstr "أرسل معه {}"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Show all"
+msgstr "اعرض الكل"
+
+msgid "Show sidebar"
+msgstr "أظهر القائمة"
+
+msgid "Show the plan"
+msgstr "أظهر الخطة"
+
+msgid "Show the terminal and the rest"
+msgstr "أظهر الطرفية وما معها"
+
+msgid "Side by side"
+msgstr "جنب بعض"
+
+msgid "Skills"
+msgstr "المهارات"
+
+msgid "Small and large letters are not the same"
+msgstr "فرّق بين الحروف الكبيرة والصغيرة"
+
+msgid "Speak instead of writing"
+msgstr "تكلّم بدل الكتابة"
+
+msgid "Speed"
+msgstr "السرعة"
+
+msgid "Split"
+msgstr "قسّم"
+
+msgid "Start options"
+msgstr "خيارات البدء"
+
+msgid "Start the motion"
+msgstr "شغّل الحركة"
+
+msgid "Start the project"
+msgstr "ابدأ المشروع"
+
+msgid "State"
+msgstr "الحالة"
+
+msgid "Stay with this project"
+msgstr "خلها على هذا المشروع"
+
+msgid "Stop everything"
+msgstr "أوقف الكل"
+
+msgid "Stop the microphone"
+msgstr "أوقف المايك"
+
+msgid "Stop the motion"
+msgstr "أوقف الحركة"
+
+msgid "Studio"
+msgstr "الاستوديو"
+
+msgid "Tablet"
+msgstr "تابلت"
+
+msgid "Take {} away from the question"
+msgstr "شيل {} من السؤال"
+
+msgid "Talk"
+msgstr "الشات"
+
+msgid "Team and usage"
+msgstr "الفريق والحصص"
+
+msgid "Terminal"
+msgstr "الطرفية"
+
+msgid "The attached picture"
+msgstr "الصورة المرفقة"
+
+msgid "The map of the network. The arrows move it, plus and minus zoom, Page Down goes to the next thing."
+msgstr "خريطة الشبكة. الأسهم تحركها، وزائد وناقص للتكبير والتصغير، وPage Down ينقلك للشيء التالي."
+
+msgid "The next one"
+msgstr "التالي"
+
+msgid "The one before"
+msgstr "السابق"
+
+msgid "The small map"
+msgstr "الخريطة المصغرة"
+
+msgid "The talk beside the map"
+msgstr "الشات بجانب الخريطة"
+
+msgid "The whole word"
+msgstr "الكلمة كاملة"
+
+msgid "Time"
+msgstr "الوقت"
+
+msgid "Time in the recording"
+msgstr "الوقت في التسجيل"
+
+msgid "To the newest"
+msgstr "للأحدث"
+
+msgid "Undo my layout"
+msgstr "رجّع الترتيب"
+
+msgid "Versions"
+msgstr "النسخ"
+
+msgid "View"
+msgstr "العرض"
+
+msgid "What can be done here"
+msgstr "وش يمكن هنا"
+
+msgid "What did you do?"
+msgstr "وش سويت؟"
+
+msgid "What do you want done with this picture?"
+msgstr "وش تبي في هذه الصورة؟"
+
+msgid "What do you want to do?"
+msgstr "وش تبي تسوي؟"
+
+msgid "What is the project, who uses it, and how should it look?"
+msgstr "وش المشروع، ومين يستخدمه، وكيف تبي شكله؟"
+
+msgid "Where do you want to go?"
+msgstr "وين تبي تروح؟"
+
+msgid "Who answers"
+msgstr "مين يرد"
+
+msgid "Whose"
+msgstr "عند مين"
+
+msgid "Write a change, or ask them something"
+msgstr "اكتب تعديلاً، أو اسألهم عن شيء"
+
+msgid "Write to them while they work"
+msgstr "وجّههم وهم يشتغلون"
+
+msgid "Write what you want first."
+msgstr "اكتب طلبك أولاً."
+
+msgid "Write your idea first."
+msgstr "اكتب فكرتك أولاً."
+
+msgid "Your projects will show here."
+msgstr "تطلع هنا بعد أول مشروع."
+
+msgid "Zoom"
+msgstr "كبّر"
+
+msgid "Zoom in"
+msgstr "كبّر"
+
+msgid "Zoom out"
+msgstr "صغّر"
+
+msgid "{} of 60,000 letters, and kept"
+msgstr "{} من 60,000 حرف، ومحفوظ"

@@ -1,0 +1,314 @@
+import { Theme } from "theme.slint";
+import { Icons } from "icons.slint";
+import { Team } from "team.slint";
+
+export component Icon inherits Rectangle {
+    in property <string> d;
+    in property <color> ink: Theme.soft;
+    in property <length> dim: 17px;
+    width: dim;
+    height: dim;
+    Path {
+        width: 100%;
+        height: 100%;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        commands: root.d;
+        stroke: root.ink;
+        stroke-width: 1.35px;
+        stroke-line-cap: round;
+        stroke-line-join: round;
+        fill: transparent;
+    }
+}
+
+/// Plain words. They start at the side the window's language starts at: Slint's own `start` is always the left.
+export component Words inherits Text {
+    color: Theme.ink;
+    font-size: Theme.body;
+    vertical-alignment: center;
+    horizontal-alignment: Theme.rtl ? right : left;
+}
+
+/// How far a list is, thin beside it. It is wider to hold than it looks, and only seen while he is over the list or it moves.
+export component Scroll inherits Rectangle {
+    in property <length> whole; // all that there is
+    in property <length> seen; // what fits
+    in-out property <length> at; // the list's own place: zero or less
+    in property <bool> near; // the mouse is over the list
+    property <bool> moving;
+    property <length> grip: max(34px, self.height * (seen / max(1px, whole)));
+    property <length> run: max(1px, self.height - grip);
+    width: 14px;
+    visible: whole > seen + 1px;
+    changed at => { root.moving = true; }
+    Timer { interval: 900ms; running: root.moving && !hold.pressed; triggered => { root.moving = false; } }
+    bar := Rectangle {
+        x: Theme.rtl ? 3px : root.width - self.width - 3px;
+        y: root.run * clamp(-root.at / max(1px, root.whole - root.seen), 0, 1);
+        width: hold.has-hover || hold.pressed ? 8px : 5px;
+        height: root.grip;
+        border-radius: self.width / 2;
+        background: Theme.ink.with-alpha(hold.pressed ? 46% : hold.has-hover ? 36% : 22%);
+        opacity: root.near || root.moving || hold.has-hover || hold.pressed ? 1 : 0;
+        animate opacity { duration: Theme.slow; }
+        animate width { duration: Theme.quick; }
+    }
+    hold := TouchArea {
+        property <length> from;
+        property <length> was;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down) {
+                // beside the bar goes there, on it holds it
+                if (self.mouse-y < bar.y || self.mouse-y > bar.y + bar.height) { root.at = -clamp((self.mouse-y - root.grip / 2) / root.run, 0, 1) * (root.whole - root.seen); }
+                self.from = self.mouse-y;
+                self.was = root.at;
+            }
+        }
+        moved => { if (self.pressed) { root.at = clamp(self.was - (self.mouse-y - self.from) / root.run * (root.whole - root.seen), root.seen - root.whole, 0px); } }
+    }
+}
+
+/// Anything that is pressed: hover, press, keyboard focus and its name for screen readers, once for the whole app.
+export component Press inherits Rectangle {
+    in property <string> name;
+    in property <bool> enabled: true;
+    in property <bool> picked;
+    in property <color> rest: transparent;
+    in property <color> over: Theme.hover;
+    out property <bool> hot: touch.has-hover && root.enabled;
+    out property <bool> down: touch.pressed;
+    in property <bool> once; // it begins something: a second press right after the first is the same press
+    property <bool> resting;
+    callback clicked;
+    callback asked(length, length); // the right button, or the menu key: where
+    function press() {
+        if (!root.enabled || root.resting) { return; }
+        if (root.once) { root.resting = true; }
+        root.clicked();
+    }
+    Timer { interval: 700ms; running: root.resting; triggered => { root.resting = false; } }
+    border-radius: 7px;
+    background: !enabled ? rest : touch.pressed ? Theme.press : touch.has-hover ? over : picked ? Theme.pick : rest;
+    opacity: enabled ? 1 : 0.42;
+    animate background { duration: Theme.quick; }
+    accessible-role: button;
+    accessible-label: name;
+    accessible-enabled: enabled;
+    accessible-action-default => { root.press(); }
+    forward-focus: keys;
+    keys := FocusScope {
+        focus-on-click: false;
+        enabled: root.enabled;
+        key-pressed(e) => {
+            if (e.text == Key.Return || e.text == Key.Space) { if (!e.repeat) { root.press(); } return accept; }
+            if (e.text == Key.Menu || (e.text == Key.F10 && e.modifiers.shift)) { root.asked(24px, root.height); return accept; }
+            return reject;
+        }
+        touch := TouchArea {
+            enabled: root.enabled;
+            clicked => { root.press(); }
+            pointer-event(e) => { if (e.kind == PointerEventKind.up && e.button == PointerEventButton.right && self.has-hover) { root.asked(self.mouse-x, self.mouse-y); } }
+        }
+    }
+    @children
+    if keys.has-focus: Rectangle {
+        border-width: 2px;
+        border-color: Theme.accent;
+        border-radius: root.border-radius;
+    }
+}
+
+export component IconButton inherits Press {
+    in property <string> icon;
+    in property <color> ink: Theme.soft;
+    in property <length> dim: 17px;
+    width: 30px;
+    height: 30px;
+    Icon { d: root.icon; dim: root.dim; ink: root.hot || root.picked ? Theme.ink : root.ink; }
+    Tooltip { text: @markdown("\{root.name}"); }
+}
+
+export component Button inherits Press {
+    in property <string> icon;
+    in property <bool> main;
+    in property <bool> danger;
+    height: Theme.control;
+    once: main;
+    border-radius: 8px;
+    rest: main ? Theme.ink : Theme.raised;
+    over: main ? Theme.ink.transparentize(12%) : Theme.well;
+    border-width: main ? 0px : 1px;
+    border-color: Theme.line;
+    horizontal-stretch: 0;
+    HorizontalLayout {
+        padding-left: 14px;
+        padding-right: 14px;
+        spacing: 7px;
+        cross-axis-alignment: center;
+        if root.icon != "": Icon { layout-order: Theme.at(0); d: root.icon; dim: 16px; ink: label.color; }
+        label := Words {
+            layout-order: Theme.at(1);
+            text: root.name;
+            font-size: Theme.ui;
+            font-weight: root.main ? 600 : 500;
+            color: root.main ? Theme.page : root.danger ? Theme.bad : Theme.ink;
+        }
+    }
+}
+
+/// The app's own mark. Its light and dark drawings are two files, and small ones have thicker lines.
+export component Mark-of-app inherits Image {
+    in property <length> dim: 22px;
+    width: dim;
+    height: dim;
+    source: Theme.dark ? (dim <= 32px ? @image-url("../../assets/batriq/batriq-dark-small.svg") : @image-url("../../assets/batriq/batriq-dark.svg")) : (dim <= 32px ? @image-url("../../assets/batriq/batriq-light-small.svg") : @image-url("../../assets/batriq/batriq-light.svg"));
+    image-fit: contain;
+    accessible-role: image;
+    accessible-label: "Batriq";
+}
+
+/// A member in the pose of what it is really doing.
+export component Face inherits Rectangle {
+    in property <string> who;
+    in property <string> mood: "idle";
+    in property <length> dim: 44px;
+    in property <bool> off;
+    /// It blinks, and hops a little when something really changed for it.
+    in property <bool> alive;
+    property <bool> shut;
+    property <bool> up;
+    property <string> was: root.mood;
+    property <string> between; // it yawns before it sleeps, and wakes before it begins
+    property <string> shown: root.between != "" ? root.between : root.mood;
+    // how far each feeling moves it: down, aside, turned, and for how long
+    property <length> down: shown == "happy" ? -10px : shown == "take" ? -4px : shown == "agree" ? 3px : shown == "sleep" ? -3px : shown == "talk" || shown == "object" || shown == "give" ? 0px : -6px;
+    property <length> aside: shown == "talk" ? -4px : 0px;
+    property <angle> turn: shown == "object" || shown == "give" ? -3deg : 0deg;
+    property <duration> beat: shown == "wake" || shown == "sleep" ? 300ms : shown == "happy" || shown == "proud" ? 240ms : 160ms;
+    width: dim;
+    height: dim;
+    accessible-role: image;
+    accessible-label: who;
+    changed mood => {
+        if (root.alive && !Theme.still && root.was != "") {
+            root.between = root.was == "sleep" ? "wake" : root.mood == "sleep" ? "yawn" : "";
+            root.up = true;
+        }
+        root.was = root.mood;
+    }
+    init => { root.was = root.mood; }
+    Timer { interval: root.who == "claude" ? 3100ms : root.who == "chatgpt" ? 4300ms : 3700ms; running: root.alive && !Theme.still && !root.off && root.shown == "idle"; triggered => { root.shut = true; } }
+    Timer { interval: 150ms; running: root.shut; triggered => { root.shut = false; } }
+    Timer { interval: root.beat; running: root.up; triggered => { root.up = false; } }
+    Timer { interval: 1000ms; running: root.between != ""; triggered => { root.between = ""; root.up = true; } }
+    Image {
+        width: 100%;
+        height: 100%;
+        x: root.up ? root.aside : 0px;
+        y: root.up ? root.down : 0px;
+        transform-rotation: root.up ? root.turn : 0deg;
+        animate x, y, transform-rotation { duration: Theme.still ? 0ms : root.beat; easing: ease-out; }
+        visible: Theme.faces;
+        source: Team.pose(root.who, root.shut && root.shown == "idle" ? "blink" : root.shown);
+        image-fit: contain;
+        opacity: root.off ? 0.35 : 1;
+        animate opacity { duration: Theme.slow; }
+    }
+    // he asked not to see them: their colour and first letter stay
+    if !Theme.faces: Rectangle {
+        width: min(parent.width, 40px); height: self.width; border-radius: self.width / 2;
+        background: Theme.member(root.who).with-alpha(root.off ? 8% : 16%);
+        Text { text: root.who == "claude" ? "Cl" : root.who == "chatgpt" ? "GP" : "Ge"; color: Theme.member(root.who); font-size: parent.width * 0.4; font-weight: 600; horizontal-alignment: center; vertical-alignment: center; }
+    }
+}
+
+export component Dot inherits Rectangle {
+    in property <string> tone;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: tone == "you" ? Theme.warn : tone == "on" ? Theme.accent : tone == "good" ? Theme.good : tone == "bad" ? Theme.bad : Theme.line;
+}
+
+export component Bar inherits Rectangle {
+    in property <float> value; // 0 to 1
+    in property <color> ink: Theme.accent;
+    height: 5px;
+    border-radius: 2.5px;
+    background: Theme.pick;
+    Rectangle {
+        x: Theme.rtl ? parent.width - self.width : 0;
+        width: parent.width * clamp(root.value, 0, 1);
+        height: 100%;
+        border-radius: 2.5px;
+        background: root.ink;
+        animate width { duration: Theme.slow; easing: ease-out; }
+    }
+}
+
+export component Switch inherits Rectangle {
+    in property <string> name;
+    in-out property <bool> on;
+    callback changed-to(bool);
+    width: 40px;
+    height: 24px;
+    border-radius: 12px;
+    background: on ? Theme.accent : Theme.ink.with-alpha(38%);
+    animate background { duration: Theme.quick; }
+    accessible-role: switch;
+    accessible-label: name;
+    accessible-checkable: true;
+    accessible-checked: on;
+    accessible-action-default => { root.flip(); }
+    public function flip() { root.changed-to(!root.on); }
+    Rectangle {
+        x: (root.on != Theme.rtl) ? 19px : 3px;
+        y: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 9px;
+        background: #ffffff;
+        drop-shadow-blur: 3px;
+        drop-shadow-offset-y: 1px;
+        drop-shadow-color: #00000040;
+        animate x { duration: Theme.quick; easing: ease-out; }
+    }
+    f := FocusScope {
+        key-pressed(e) => { if (e.text == Key.Space || e.text == Key.Return) { if (!e.repeat) { root.flip(); } return accept; } return reject; }
+        TouchArea { clicked => { root.flip(); } }
+    }
+    if f.has-focus: Rectangle { border-width: 2px; border-color: Theme.ink; border-radius: root.border-radius; }
+}
+
+/// One of a few: the Mac's segmented control.
+export component Segments inherits Rectangle {
+    in property <[string]> names;
+    in property <int> now;
+    in property <length> size: Theme.small;
+    callback pick(int);
+    height: Theme.control;
+    border-radius: 9px;
+    background: Theme.pick;
+    HorizontalLayout {
+        padding: 2px;
+        spacing: 2px;
+        for n[i] in root.names: Press {
+            layout-order: Theme.at(i);
+            name: n;
+            border-radius: 7px;
+            accessible-checkable: true;
+            accessible-checked: i == root.now;
+            rest: i == root.now ? Theme.raised : transparent;
+            over: i == root.now ? Theme.raised : Theme.hover;
+            clicked => { root.pick(i); }
+            HorizontalLayout {
+                padding-left: 12px;
+                padding-right: 12px;
+                Words { text: n; font-size: root.size; font-weight: i == root.now ? 600 : 400; color: i == root.now ? Theme.ink : Theme.soft; horizontal-alignment: center; overflow: elide; }
+            }
+        }
+    }
+}
+
+export component Line inherits Rectangle { height: 1px; background: Theme.line; }

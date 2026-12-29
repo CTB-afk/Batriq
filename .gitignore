@@ -1,0 +1,7 @@
+target/
+*.log
+node_modules/
+.test-data/
+dist/
+.restore/
+result.txt

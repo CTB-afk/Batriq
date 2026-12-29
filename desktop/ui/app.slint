@@ -1,0 +1,390 @@
+import "fonts/PlexArabic-Regular.ttf";
+import "fonts/PlexArabic-Medium.ttf";
+import "fonts/PlexArabic-Bold.ttf";
+import { Theme, Side, Look } from "theme.slint";
+import { Icons } from "icons.slint";
+import { Icon, Words, IconButton, Button, Segments, Line } from "kit.slint";
+import { Nav, Sidebar, Project, Lights } from "shell.slint";
+import { Room, Act, Hand, Signs } from "menu.slint";
+import { Choice } from "compose.slint";
+import { ProjectPage, Seat } from "project.slint";
+import { Mark, Pic, Block, Blocks, Card, Lane, Spot, Wire, Tick, Cell } from "blocks.slint";
+import { CodePage, Code, Leaf, Tab, Pane } from "code.slint";
+import { StudioPage, Studio, Sight, Shades, Ring, Slab } from "studio.slint";
+import { NetPage, Net, Chip, At, Plate, Stand, Sorted, Found, Told, Tag, Knot, Strip, Dab } from "net.slint";
+import { StartPage, SheetPage, SettingsPage, WelcomePage, Finder, Modal, Mate, Part, Hit } from "pages.slint";
+
+/// What the screens show. Rust fills it from the engine; nothing here is made up.
+export global Data {
+    in property <[Project]> projects;
+    in property <string> now;
+    in property <string> usage;
+    in property <int> skills; // what waits for his yes
+    in property <int> hints;
+    in property <int> going;
+    in property <int> news;
+    in property <string> word; // what the button that sends says, when it is not its own words
+    // the open project
+    in property <string> title;
+    in property <string> note;
+    in property <string> note-tone;
+    in property <[Seat]> seats;
+    in property <int> pass-from;
+    in property <int> pass-to;
+    in property <int> passes;
+    in property <[Block]> talk;
+    in property <[Block]> card;
+    in property <[Block]> aside;
+    in property <[Block]> options;
+    in property <[Block]> steer; // how what he writes reaches them while they work
+    in property <[Act]> menu;
+    in property <int> tab;
+    in property <int> waits;
+    in-out property <string> draft;
+    in-out property <bool> opened;
+    in-out property <bool> finding;
+    in property <image> picture;
+    in property <bool> has-picture;
+    in property <string> answers;
+    // a new one
+    in property <string> hello;
+    in property <string> hello-note;
+    in property <string> kept-in;
+    in property <bool> optioned;
+    in property <bool> choosing;
+    in property <Act> last;
+    in property <[Mate]> mates;
+    in property <[Act]> examples;
+    in property <[Block]> start;
+    in property <string> folder;
+    in property <image> new-picture;
+    in property <bool> has-new-picture;
+    in-out property <string> trouble;
+    in-out property <string> idea;
+    // every other page
+    in property <string> page-title;
+    in property <[Block]> page;
+    in property <[Part]> parts;
+    in property <int> part;
+    // over the page
+    in property <[Block]> over;
+    in property <bool> over-large;
+    in property <[Hit]> hits;
+    in property <[Choice]> choices;
+    in-out property <string> toast;
+    in-out property <bool> toast-bad;
+    in property <bool> hears;
+    in property <bool> listening;
+    in property <string> warning; // something of his is not saved yet
+    callback send(string, bool, bool); // the words, only ask, a new project
+    callback attach(bool);
+    callback unattach(bool);
+    callback pick-folder;
+    callback speak;
+    callback typed(string, int, bool);
+    callback choose(int, bool);
+    callback leave-choices;
+    pure callback take-picture(bool) -> bool;
+    callback look(string);
+    callback paste-outside;
+    callback moved; // he is here
+}
+
+export component App inherits Window {
+    in property <string> name: "Batriq";
+    title: root.name;
+    icon: @image-url("../../assets/icon-256.png");
+    no-frame: true;
+    resize-border-width: Nav.full || Nav.screen ? 0px : 6px;
+    preferred-width: 1240px;
+    preferred-height: 800px;
+    min-width: 760px;
+    min-height: 520px;
+    background: Theme.page;
+    default-font-family: Theme.font;
+    default-font-size: Theme.body;
+    changed width => { Nav.wide = self.width; Room.wide = self.width; }
+    changed height => { Room.tall = self.height; }
+    init => { Nav.wide = self.width; Room.wide = self.width; Room.tall = self.height; }
+    public function talk-end() { project.to-end(); }
+    public function talk-row(i: int) { project.to-row(i); }
+    public function talk-low() -> bool { return project.low; }
+    public function page-top() { page.to-top(); settings.to-top(); }
+    public function page-row(i: int) { page.to-row(i); }
+    public function side-top() { project.side-top(); }
+    public function show-plan() { project.show-plan(); }
+    public function write() { if (Nav.page == "start") { start.write(); } else if (Nav.page == "project") { project.write(); } else if (Nav.page == "code") { Code.act("write"); } else { keys.focus(); } }
+    /// What a key does, or a command chosen by its name.
+    public function do-key(id: string) {
+        if (id == "new" || id == "new-2") { Nav.go("start"); }
+        else if (id == "search") { Nav.commands = false; Nav.palette = true; }
+        else if (id == "commands") { Nav.commands = true; Nav.palette = true; }
+        else if (id == "side") { Nav.toggle-side(); }
+        else if (id == "settings") { if (Nav.page != "settings") { Nav.go("settings"); } }
+        else if (id == "news") { Nav.go("news"); }
+        else if (id == "stop") { if (Data.going > 0) { Hand.act("stop-all"); } }
+        else if (id == "apart") { Hand.act("beside"); }
+        else if (id == "space") { Hand.act("space\u{1f}\{Nav.page == "code" ? 2 : Nav.page == "studio" ? (Nav.network ? 3 : 0) : Nav.page == "net" ? 0 : 1}"); }
+        else if (id == "focus" && (Nav.page == "code" || Nav.page == "studio")) { Nav.focus = !Nav.focus; }
+        else if (Nav.page == "project") {
+            if (id == "plan") { project.toggle-plan(); }
+            else if (id == "find") { Data.finding = true; }
+            else if (id == "focus") { Nav.focus = !Nav.focus; }
+            else if (id == "map") { Hand.act("map\u{1f}"); }
+            else if (id == "tab-0") { Hand.act("tab\u{1f}0"); }
+            else if (id == "tab-1") { Hand.act("tab\u{1f}1"); }
+            else if (id == "tab-2") { Hand.act("tab\u{1f}2"); }
+            else if (id == "tab-3") { Hand.act("tab\u{1f}3"); }
+        }
+    }
+    public function put-idea(text: string, a: int, b: int) { start.put(text, a, b); }
+    public function put(text: string, a: int, b: int) { if (Nav.page == "start") { start.put(text, a, b); } else { project.put(text, a, b); } }
+
+    keys := FocusScope {
+        capture-key-pressed(e) => {
+            Data.moved();
+            if (e.text == Key.F11 && !(Nav.page == "code" && Code.asks)) { if (!e.repeat) { Nav.fill(!Nav.screen); } return accept; }
+            if (Nav.palette || Data.over.length > 0 || Nav.page == "welcome") { return reject; }
+            // the editor has keys of its own, which come before those of the window
+            if (Nav.page == "code") {
+                if (Code.choosing) { return reject; }
+                // a program in the terminal has the first word about its keys
+                if (Code.deep && !e.modifiers.shift && Code.way(e.text, e.modifiers.control, false, e.modifiers.alt) == "") { return reject; }
+                if (Code.way(e.text, e.modifiers.control, e.modifiers.shift, e.modifiers.alt) != "") {
+                    Code.act(Code.way(e.text, e.modifiers.control, e.modifiers.shift, e.modifiers.alt));
+                    return accept;
+                }
+            }
+            if (!e.modifiers.control && !e.modifiers.alt && e.text.character-count != 1) { return reject; }
+            if (Nav.way(e.text, e.modifiers.control, e.modifiers.shift, e.modifiers.alt) != "") {
+                if (!e.repeat) { root.do-key(Nav.way(e.text, e.modifiers.control, e.modifiers.shift, e.modifiers.alt)); }
+                return accept;
+            }
+            return reject;
+        }
+        key-pressed(e) => {
+            if (e.modifiers.control && (e.text == "v" || e.text == "ر")) { Data.paste-outside(); return accept; }
+            if (e.text == Key.Escape) {
+                if (Nav.page == "settings") { Nav.back(); return accept; }
+                if (Nav.page == "project" && project.leave()) { return accept; }
+                if (Nav.focus) { Nav.focus = false; return accept; }
+                if (Nav.page == "net") { Hand.act("net\u{1f}esc"); return accept; }
+                if (Nav.page == "studio") { Hand.act("st\u{1f}esc"); return accept; }
+                if (Nav.screen) { Nav.fill(false); return accept; }
+            }
+            return reject;
+        }
+        // placed by hand: the page always has all that the sidebar leaves
+        Rectangle {
+            side := Sidebar {
+                x: Theme.rtl ? parent.width - self.width : 0px;
+                y: 0px;
+                height: 100%;
+                visible: self.width > 0px;
+                width: Nav.showing-side ? Nav.side-wide : 0px;
+                animate width { duration: Nav.side-held ? 0ms : Theme.slow; easing: ease-in-out; }
+                changed width => { Nav.side-now = self.width; }
+                init => { Nav.side-now = self.width; }
+                projects: Data.projects;
+                now: Data.now;
+                usage: Data.usage;
+                skills: Data.skills;
+                hints: Data.hints;
+                going: Data.going;
+                news: Data.news;
+            }
+            Rectangle {
+                x: Theme.rtl ? 0px : side.width;
+                y: 0px;
+                width: parent.width - side.width;
+                height: 100%;
+                start := StartPage {
+                    visible: Nav.page == "start";
+                    hello: Data.hello; note: Data.hello-note; kept-in: Data.kept-in; optioned: Data.optioned; choosing: Data.choosing; last: Data.last; mates: Data.mates; examples: Data.examples; options: Data.start; choices: Data.choices; folder: Data.folder; picture: Data.new-picture; has-picture: Data.has-new-picture; trouble: Data.trouble; hears: Data.hears; listening: Data.listening;
+                    word: Data.word;
+                    draft <=> Data.idea;
+                    send(t) => { Data.send(t, false, true); }
+                    attach => { Data.attach(true); }
+                    unattach => { Data.unattach(true); }
+                    pick-folder => { Data.pick-folder(); }
+                    speak => { Data.speak(); }
+                    typed(t, n) => { Data.typed(t, n, true); }
+                    choose(i) => { Data.choose(i, true); }
+                    leave-choices => { Data.leave-choices(); }
+                    take-picture => { return Data.take-picture(true); }
+                }
+                project := ProjectPage {
+                    visible: Nav.page == "project";
+                    title: Data.title; note: Data.note; note-tone: Data.note-tone; seats: Data.seats; pass-from: Data.pass-from; pass-to: Data.pass-to; passes: Data.passes; talk: Data.talk; card: Data.card; aside: Data.aside; options: Data.options; steer: Data.steer; menu: Data.menu; tab: Data.tab; waits: Data.waits; choices: Data.choices; picture: Data.picture; has-picture: Data.has-picture; answers: Data.answers; hears: Data.hears; listening: Data.listening;
+                    word: Data.word;
+                    draft <=> Data.draft;
+                    opened <=> Data.opened;
+                    finding <=> Data.finding;
+                    send(t, a) => { Data.send(t, a, false); }
+                    attach => { Data.attach(false); }
+                    unattach => { Data.unattach(false); }
+                    speak => { Data.speak(); }
+                    typed(t, n) => { Data.typed(t, n, false); }
+                    choose(i) => { Data.choose(i, false); }
+                    leave-choices => { Data.leave-choices(); }
+                    take-picture => { return Data.take-picture(false); }
+                    pick-tab(i) => { Hand.act("tab\u{1f}\{i}"); }
+                }
+                page := SheetPage {
+                    visible: Nav.page == "page";
+                    title: Data.page-title; list: Data.page;
+                }
+                settings := SettingsPage {
+                    visible: Nav.page == "settings";
+                    list: Data.page; parts: Data.parts; part: Data.part;
+                    pick-part(i) => { Hand.act("part\u{1f}\{i}"); }
+                }
+                if Nav.page == "code": CodePage { nobody => { keys.focus(); } }
+                if Nav.page == "studio": StudioPage { }
+                if Nav.page == "net": NetPage { talk: Data.talk; word: Data.word != "" ? Data.word : @tr("Send"); draft <=> Data.draft; send(t) => { Data.send(t, false, false); } }
+                if Nav.page == "welcome": WelcomePage { list: Data.page; }
+                if Data.warning != "": Rectangle {
+                    y: 52px; height: said.preferred-height + 16px; width: 100%; background: Theme.warn.with-alpha(16%);
+                    said := Words { x: 24px; width: parent.width - 48px; height: 100%; text: Data.warning; font-size: Theme.small; wrap: word-wrap; horizontal-alignment: center; }
+                }
+            }
+        }
+    }
+    if Data.over.length > 0: Modal { list: Data.over; large: Data.over-large; }
+    if Nav.palette: Finder {
+        hits: Data.hits;
+        look(t) => { Data.look(t); }
+        go(id) => { Nav.palette = false; root.write(); Hand.act(id); }
+        leave => { Nav.palette = false; root.write(); }
+    }
+    if Data.toast != "": Rectangle {
+        y: root.height - self.height - 24px;
+        width: min(root.width - 60px, words.preferred-width + 74px);
+        height: max(42px, words.preferred-height + 22px);
+        border-radius: 12px;
+        background: Theme.ink;
+        drop-shadow-blur: 24px;
+        drop-shadow-offset-y: 8px;
+        drop-shadow-color: Theme.shade;
+        HorizontalLayout {
+            padding-left: 16px; padding-right: 8px; spacing: 10px; cross-axis-alignment: center;
+            words := Words { layout-order: Theme.at(0); text: Data.toast; color: Theme.page; wrap: word-wrap; horizontal-stretch: 1; accessible-role: text; accessible-label: self.text; }
+            IconButton { layout-order: Theme.at(1); icon: Icons.x; ink: Theme.page; name: @tr("Close"); clicked => { Data.toast = ""; } }
+        }
+    }
+    // the last thing drawn, so nothing is ever over them. The right of the window is the right in every language.
+    Lights { x: root.width - self.width - 16px; y: 14px; }
+}
+
+/// The plan and what is beside it, in a window of its own: on another screen, or beside the talk. It follows the open project.
+export component Beside inherits Window {
+    in property <string> name;
+    in property <[Block]> list;
+    in property <int> tab;
+    in property <int> waits;
+    /// It stays with this project, whichever one is open in the first window.
+    in property <bool> stays;
+    title: "\{root.name} · Batriq";
+    icon: @image-url("../../assets/icon-256.png");
+    no-frame: true;
+    resize-border-width: Nav.full ? 0px : 6px;
+    preferred-width: 560px; preferred-height: 760px;
+    min-width: 400px; min-height: 420px;
+    background: Theme.page;
+    default-font-family: Theme.font;
+    default-font-size: Theme.body;
+    changed width => { Nav.wide = self.width; Room.wide = self.width; }
+    changed height => { Room.tall = self.height; }
+    init => { Nav.wide = self.width; Room.wide = self.width; Room.tall = self.height; }
+    public function to-top() { view.to-top(); }
+    FocusScope {
+        capture-key-pressed(e) => {
+            if (!e.modifiers.control && !e.modifiers.alt) { return reject; }
+            if (Nav.way(e.text, e.modifiers.control, e.modifiers.shift, e.modifiers.alt) != "") {
+                if (!e.repeat) { Hand.act("key\u{1f}" + Nav.way(e.text, e.modifiers.control, e.modifiers.shift, e.modifiers.alt)); }
+                return accept;
+            }
+            return reject;
+        }
+        VerticalLayout {
+            Rectangle {
+                height: 52px;
+                WindowMoveArea { }
+                HorizontalLayout {
+                    padding-left: 18px; padding-right: Nav.corner + 4px; cross-axis-alignment: center;
+                    Words { text: root.name; font-weight: 600; overflow: elide; horizontal-stretch: 1; accessible-role: text; accessible-label: self.text; }
+                    IconButton { icon: Icons.pin; picked: root.stays; name: root.stays ? @tr("Follow the open project") : @tr("Stay with this project"); clicked => { Hand.act("apart-stay"); } }
+                }
+            }
+            HorizontalLayout {
+                padding-left: 14px; padding-right: 14px; padding-bottom: 10px;
+                Segments {
+                    horizontal-stretch: 1;
+                    names: [root.waits > 0 ? @tr("Plan ({})", root.waits) : @tr("Plan"), @tr("Minutes"), @tr("Result"), @tr("Files")];
+                    now: root.tab;
+                    pick(i) => { Hand.act("tab-apart\u{1f}\{i}"); }
+                }
+            }
+            Line { }
+            view := Blocks { vertical-stretch: 1; list: root.list; alone: true; wide: 800px; edge: 18px; body: Theme.ui; }
+        }
+    }
+    Lights { x: root.width - self.width - 16px; y: 14px; }
+}
+
+/// Before anything is read: the records are locked, and Windows here does not know the code.
+export component Recover inherits Window {
+    in property <string> says;
+    in-out property <string> code <=> box.text;
+    callback open;
+    title: "Batriq";
+    icon: @image-url("../../assets/icon-256.png");
+    no-frame: true;
+    preferred-width: 520px; preferred-height: 400px; min-width: 440px; min-height: 380px;
+    background: Theme.page;
+    default-font-family: Theme.font;
+    default-font-size: Theme.body;
+    forward-focus: box;
+    VerticalLayout {
+        padding: 28px; padding-top: 48px; spacing: 12px; alignment: center;
+        Text { text: "سجلاتك مشفرة. اكتب رمز الاسترداد"; font-size: 20px; font-weight: 600; color: Theme.ink; horizontal-alignment: right; wrap: word-wrap; }
+        Text { text: "ويندوز على هذا الجهاز ما يعرف الرمز. ما تغيّر شيء من بياناتك."; color: Theme.soft; horizontal-alignment: right; wrap: word-wrap; }
+        Text { text: "Your records are encrypted, and Windows on this computer does not know the code. Write the recovery code. Nothing of yours was changed."; color: Theme.soft; wrap: word-wrap; }
+        Rectangle {
+            height: 40px; border-radius: 8px; border-width: 1px; border-color: box.has-focus ? Theme.accent : Theme.line; background: Theme.raised;
+            box := TextInput {
+                x: 12px; width: parent.width - 24px; height: 100%; vertical-alignment: center; single-line: true; color: Theme.ink; font-size: Theme.body;
+                accessible-role: text-input; accessible-label: "رمز الاسترداد / Recovery code";
+                accepted => { root.open(); }
+            }
+        }
+        if root.says != "": Text { text: root.says; color: Theme.bad; horizontal-alignment: right; wrap: word-wrap; }
+        HorizontalLayout {
+            alignment: end;
+            Button { name: "افتح · Open"; main: true; clicked => { root.open(); } }
+        }
+    }
+    WindowMoveArea { height: 44px; y: 0px; }
+    Lights { x: root.width - self.width - 16px; y: 14px; }
+}
+
+/// Beside the clock, while the window is closed and the work goes on.
+export component Tray inherits SystemTrayIcon {
+    in property <string> note: "Batriq";
+    in property <string> open-name;
+    in property <string> quit-name;
+    in property <string> stop-name;
+    callback open;
+    callback stop;
+    callback quit;
+    icon: @image-url("../../assets/icon-256.png");
+    tooltip: root.note;
+    clicked => { root.open(); }
+    Menu {
+        MenuItem { title: root.open-name; activated => { root.open(); } }
+        MenuItem { title: root.stop-name; activated => { root.stop(); } }
+        MenuItem { title: root.quit-name; activated => { root.quit(); } }
+    }
+}
+
+export { Theme, Side, Look, Nav, Project, Choice, Seat, Mate, Part, Hit, Act, Mark, Pic, Block, Card, Lane, Spot, Wire, Tick, Hand, Signs, Code, Leaf, Tab, Pane, Studio, Sight, Shades, Ring, Slab, Net, Chip, At, Plate, Stand, Sorted, Found, Told, Tag, Knot, Strip, Dab }

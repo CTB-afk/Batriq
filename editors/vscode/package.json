@@ -1,0 +1,31 @@
+{
+  "name": "batriq",
+  "displayName": "Batriq",
+  "description": "Opens the file and the line you are at in Batriq, or puts what you chose in the project's box there.",
+  "version": "1.0.0",
+  "publisher": "batriq",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "capabilities": { "untrustedWorkspaces": { "supported": false, "description": "It starts Batriq on this computer." }, "virtualWorkspaces": false },
+  "contributes": {
+    "commands": [
+      { "command": "batriq.open", "title": "%open%", "category": "Batriq" },
+      { "command": "batriq.ask", "title": "%ask%", "category": "Batriq" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "batriq.open", "when": "resourceScheme == file", "group": "z_batriq@1" },
+        { "command": "batriq.ask", "when": "resourceScheme == file && editorHasSelection", "group": "z_batriq@2" }
+      ]
+    },
+    "configuration": {
+      "title": "Batriq",
+      "properties": {
+        "batriq.path": { "type": "string", "default": "", "scope": "machine", "description": "%path%" }
+      }
+    }
+  }
+}

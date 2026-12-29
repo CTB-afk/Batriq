@@ -1,0 +1,786 @@
+import { Theme, Side } from "theme.slint";
+import { Icons } from "icons.slint";
+import { Icon, Words, Press, IconButton, Button, Segments, Line, Scroll, Face } from "kit.slint";
+import { Act, Hand, Drop, More, Room, Signs } from "menu.slint";
+import { Nav, Toolbar } from "shell.slint";
+import { Block, Blocks } from "blocks.slint";
+
+/// One row of a list beside the code. `kind`: head, old and new for what a replacement changes, words for a sentence, or nothing.
+/// `open` is -1 for what cannot be opened. `id` is what a press does.
+export struct Leaf { id: string, name: string, note: string, icon: string, tone: string, kind: string, deep: int, open: int, picked: bool, menu: [Act], quick: [Act] }
+export struct Tab { id: string, name: string, full: string, dirty: bool, tone: string }
+/// One of the places a file is read in. `kind`: text, or none when it only says something.
+export struct Pane {
+    page: image, tabs: [Tab], now: int, kind: string, title: string, text: string, acts: [Act],
+    bar: string, bar-acts: [Act], calm: bool, // it only says what is looked at
+    cx: float, cy: float, ch: float, whole: float, wide: float, top: float, left: float, line: string, name: string,
+}
+
+export global Code {
+    in property <[Pane]> panes;
+    in property <int> now; // the one he writes in
+    in property <bool> down; // one over the other
+    in-out property <float> share: 0.5;
+    in-out property <bool> side: true;
+    in-out property <length> side-width: 262px;
+    in property <int> part;
+    in property <string> head;
+    in property <[Act]> head-acts;
+    in property <[Leaf]> rows;
+    in property <int> row-mark; // another list: it begins from its top
+    in property <[Act]> menu; // the project's
+    in property <string> title;
+    // under the code
+    in-out property <bool> low;
+    in-out property <length> low-height: 220px;
+    in property <int> low-part;
+    in property <image> screen;
+    in property <[Tab]> screens;
+    in property <int> screen-now;
+    in property <float> sx;
+    in property <float> sy;
+    in property <float> sh;
+    in property <string> screen-text;
+    in property <string> screen-says; // why there is none
+    in property <[Leaf]> faults;
+    in property <[Act]> low-acts;
+    in property <bool> asks; // a run stands still, and a value may be asked for
+    // the thin line at the bottom
+    in property <[Act]> state;
+    in property <[Act]> state-end;
+    // inside of the file
+    in-out property <bool> finding;
+    in-out property <bool> replacing;
+    in-out property <string> find;
+    in-out property <string> with;
+    in property <string> found;
+    in property <bool> case;
+    in property <bool> word;
+    in property <bool> pattern;
+    // in all of the project
+    in-out property <string> look;
+    in-out property <string> look-with;
+    in property <string> looked;
+    in property <string> look-yes; // the button that replaces
+    in-out property <string> did; // the words of a commit
+    in property <string> commit; // its button, or nothing when there is nothing to keep
+    // the assistant
+    in property <[Block]> aide;
+    in-out property <string> aide-text;
+    in property <string> aide-mode;
+    in property <string> aide-by;
+    in property <string> aide-says; // what this way of asking may do
+    in property <bool> aide-writes;
+    in property <[Act]> aide-with; // what goes with the question
+    in-out property <length> aide-width: 344px;
+    in property <int> take-aide;
+    in property <bool> to-aide; // the last call for the keys was the assistant's
+    in property <int> aide-end;
+    in property <[Act]> steps; // of a run that stands or goes
+    // the quick chooser
+    in property <bool> choosing;
+    in property <string> choose-hint;
+    in-out property <string> choose-text;
+    in property <[Leaf]> choices;
+    in property <int> choice;
+    in property <string> choose-note;
+    // what may come next, and what a word is
+    in property <[Leaf]> offers;
+    in property <int> offer;
+    in property <float> offer-x;
+    in property <float> offer-y;
+    in property <string> tip;
+    in property <float> tip-x;
+    in property <float> tip-y;
+    in property <[Act]> here; // the menu of the right button
+    in property <bool> deep; // he writes in the terminal
+    in property <int> take; // the page takes the keys
+    in property <int> take-find;
+    in property <int> take-low;
+    callback act(string);
+    callback key(int, string, bool, bool, bool) -> bool;
+    callback press(int, float, float, bool, bool, bool);
+    callback drag(int, float, float);
+    callback up(int);
+    callback asked(int, float, float);
+    callback wheel(int, float, float, bool);
+    callback to(int, float, float);
+    callback over(int, float, float);
+    callback size(int, float, float);
+    callback focus(int, bool);
+    callback typed(string, string);
+    pure callback way(string, bool, bool, bool) -> string;
+}
+
+/// A box of one line.
+component Box inherits Rectangle {
+    in property <string> hint;
+    in-out property <string> text;
+    in property <bool> code; // from the left, whatever is in it
+    out property <bool> held: input.has-focus;
+    callback typed(string);
+    callback enter(bool);
+    callback leave;
+    callback move(int);
+    public function take() { input.focus(); input.select-all(); }
+    height: round(30 * Theme.scale) * 1px;
+    border-radius: 7px;
+    background: Theme.well;
+    border-width: 1px;
+    border-color: input.has-focus ? Theme.accent : Theme.line;
+    clip: true;
+    horizontal-stretch: 1;
+    min-width: 60px;
+    input := TextInput {
+        x: 9px; width: parent.width - 18px; height: 100%; vertical-alignment: center; single-line: true;
+        color: Theme.ink; font-size: Theme.small; text <=> root.text;
+        horizontal-alignment: Side.right(self.text, Theme.rtl) ? right : left;
+        accessible-label: root.hint;
+        edited => { root.typed(self.text); }
+        key-pressed(e) => {
+            if (e.text == Key.Escape) { root.leave(); return accept; }
+            if (e.text == Key.Return) { root.enter(e.modifiers.shift); return accept; }
+            if (e.text == Key.DownArrow) { root.move(1); return accept; }
+            if (e.text == Key.UpArrow) { root.move(-1); return accept; }
+            return reject;
+        }
+    }
+    if input.text == "" && input.preedit-text == "": Words { x: Theme.rtl ? 7px : 11px; width: parent.width - 18px; height: 100%; text: root.hint; font-size: Theme.small; color: Theme.faint; overflow: elide; }
+}
+/// A choice of the search, by its sign.
+component Sign inherits Press {
+    in property <string> sign;
+    width: 28px; height: 28px;
+    accessible-checkable: true;
+    accessible-checked: root.picked;
+    Text { text: root.sign; font-size: 12px; font-weight: 600; color: root.picked ? Theme.accent : Theme.soft; horizontal-alignment: center; vertical-alignment: center; }
+    Tooltip { text: @markdown("\{root.name}"); }
+}
+
+/// The text itself: a picture of what is in sight, with a cursor that blinks over it.
+component Sheet inherits Rectangle {
+    in property <int> at;
+    in property <image> picture;
+    in property <float> cx;
+    in property <float> cy;
+    in property <float> ch; // nothing when no cursor is in sight
+    in property <string> name;
+    in property <string> value;
+    out property <bool> held: keys.has-focus;
+    property <bool> on: true;
+    property <length> drop-x;
+    property <length> drop-y;
+    // the picture lies on the points of the screen, or its letters are not sharp
+    property <length> ox: round(self.absolute-position.x / 1phx) * 1phx - self.absolute-position.x;
+    property <length> oy: round(self.absolute-position.y / 1phx) * 1phx - self.absolute-position.y;
+    public function take() { keys.focus(); }
+    clip: true;
+    background: Theme.page;
+    accessible-role: text-input;
+    accessible-label: root.name;
+    accessible-value: root.value;
+    changed width => { Code.size(root.at, root.width / 1px, root.height / 1px); }
+    changed height => { Code.size(root.at, root.width / 1px, root.height / 1px); }
+    init => { Code.size(root.at, root.width / 1px, root.height / 1px); }
+    changed cx => { root.on = true; }
+    changed cy => { root.on = true; }
+    Timer { interval: 530ms; running: keys.has-focus && !Theme.calm; triggered => { root.on = !root.on; } }
+    Image { x: root.ox; y: root.oy; width: root.picture.width * 1phx; height: root.picture.height * 1phx; source: root.picture; }
+    keys := FocusScope {
+        changed has-focus => { root.on = true; Code.focus(root.at, self.has-focus); }
+        key-pressed(e) => { root.on = true; if (Code.key(root.at, e.text, e.modifiers.control, e.modifiers.shift, e.modifiers.alt)) { return accept; } return reject; }
+        touch := TouchArea {
+            mouse-cursor: text;
+            pointer-event(e) => {
+                if (e.kind == PointerEventKind.down) {
+                    keys.focus();
+                    if (e.button == PointerEventButton.right) { Code.asked(root.at, self.mouse-x / 1px, self.mouse-y / 1px); root.drop-x = clamp(self.mouse-x, 0px, max(0px, root.width - 262px)); root.drop-y = min(self.mouse-y, max(0px, Room.tall - 12px - root.absolute-position.y - Room.drop(Code.here.length))); drop.show(); }
+                    else if (e.button == PointerEventButton.left) { Code.press(root.at, self.mouse-x / 1px, self.mouse-y / 1px, e.modifiers.control, e.modifiers.shift, e.modifiers.alt); }
+                }
+                if (e.kind == PointerEventKind.up && e.button == PointerEventButton.left) { Code.up(root.at); }
+            }
+            moved => { if (self.pressed) { Code.drag(root.at, self.mouse-x / 1px, self.mouse-y / 1px); } else { still.running = false; still.running = true; } }
+            changed has-hover => { if (!self.has-hover) { still.running = false; Code.over(-1, 0, 0); } }
+            scroll-event(e) => { Code.wheel(root.at, (e.modifiers.shift ? e.delta-y : e.delta-x) / 1px, (e.modifiers.shift ? 0px : e.delta-y) / 1px, e.modifiers.control); return accept; }
+        }
+    }
+    still := Timer { interval: 550ms; running: false; triggered => { self.running = false; Code.over(root.at, touch.mouse-x / 1px, touch.mouse-y / 1px); } }
+    // held over the edge, it goes on by itself
+    Timer { interval: 60ms; running: touch.pressed && (touch.mouse-y < 0px || touch.mouse-y > root.height); triggered => { Code.drag(root.at, touch.mouse-x / 1px, touch.mouse-y / 1px); } }
+    if root.ch > 0 && (keys.has-focus ? root.on : true): Rectangle {
+        x: root.cx * 1px; y: root.cy * 1px; width: keys.has-focus ? 2px : 1px; height: root.ch * 1px;
+        background: keys.has-focus ? Theme.accent : Theme.faint;
+    }
+    drop := Drop { list: Code.here; width: 262px; x: root.drop-x; y: root.drop-y; pick(i) => { Code.act(Code.here[i].id); } }
+}
+
+/// A list of rows, of which only those in sight are there.
+component Rows inherits Rectangle {
+    in property <[Leaf]> rows;
+    in property <int> mark;
+    in property <string> name;
+    property <length> tall: round((Theme.dense ? 25 : 28) * Theme.scale) * 1px;
+    property <int> first: clamp(floor(-view.content-y / root.tall), 0, max(0, root.rows.length - 1));
+    property <int> at: -1;
+    property <[Act]> drop-list;
+    property <length> drop-x;
+    property <length> drop-y;
+    clip: true;
+    accessible-role: list;
+    accessible-label: root.name;
+    changed mark => { view.content-y = 0px; root.at = -1; }
+    function step(by: int) {
+        root.at = clamp(root.at + by, 0, root.rows.length - 1);
+        if (root.at * root.tall + view.content-y < 0px) { view.content-y = -root.at * root.tall; }
+        if ((root.at + 1) * root.tall + view.content-y > view.height) { view.content-y = view.height - (root.at + 1) * root.tall; }
+    }
+    keys := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => {
+            if (e.text == Key.DownArrow) { root.step(1); return accept; }
+            if (e.text == Key.UpArrow) { root.step(-1); return accept; }
+            if (e.text == Key.Home) { root.at = 0; root.step(0); return accept; }
+            if (e.text == Key.End) { root.at = root.rows.length - 1; root.step(0); return accept; }
+            if ((e.text == Key.Return || e.text == Key.Space) && root.at >= 0 && root.at < root.rows.length) { Code.act(root.rows[root.at].id); return accept; }
+            return reject;
+        }
+        view := Flickable {
+            width: 100%; height: 100%;
+            interactive: true;
+            content-width: self.width;
+            content-height: max(self.height, root.rows.length * root.tall);
+            for k in min(root.rows.length - root.first, ceil(root.height / root.tall) + 1): Rectangle {
+                property <int> i: root.first + k;
+                property <Leaf> r: root.rows[i];
+                property <bool> code: r.kind == "old" || r.kind == "new";
+                y: i * root.tall;
+                width: 100%;
+                height: root.tall;
+                accessible-role: list-item;
+                accessible-label: r.note == "" ? r.name : r.name + ", " + r.note;
+                accessible-item-index: i;
+                accessible-item-selected: r.picked;
+                accessible-expandable: r.open >= 0;
+                accessible-expanded: r.open == 1;
+                accessible-action-default => { Code.act(r.id); }
+                Rectangle {
+                    x: 5px; width: parent.width - 10px; border-radius: 6px;
+                    background: r.picked ? Theme.pick : (over.has-hover && r.id != "") || (keys.has-focus && root.at == i) ? Theme.hover : transparent;
+                    border-width: keys.has-focus && root.at == i ? 1px : 0px; border-color: Theme.accent;
+                }
+                over := TouchArea {
+                    clicked => { root.at = i; if (r.id != "") { Code.act(r.id); } }
+                    pointer-event(e) => { if (e.kind == PointerEventKind.down && e.button == PointerEventButton.right && r.menu.length > 0) { root.at = i; root.drop-list = r.menu; root.drop-x = clamp(self.mouse-x, 0px, max(0px, root.width - 252px)); root.drop-y = min(self.absolute-position.y + self.mouse-y, Room.tall - 12px - Room.drop(r.menu.length)) - root.absolute-position.y; drop.show(); } }
+                    HorizontalLayout {
+                        padding-left: Theme.rtl ? 12px : 12px + r.deep * 13px;
+                        padding-right: Theme.rtl ? 12px + r.deep * 13px : 12px;
+                        spacing: 6px;
+                        cross-axis-alignment: center;
+                        if r.open >= 0: Icon { layout-order: Theme.at(0); dim: 11px; ink: Theme.faint; d: r.open == 1 ? Icons.down : Theme.rtl ? Icons.left : Icons.right; }
+                        if r.icon != "": Icon { layout-order: Theme.at(1); dim: 14px; d: Signs.of(r.icon); ink: r.kind == "head" ? Theme.soft : Signs.ink(r.kind == "" && r.icon != "file" && r.icon != "folder" ? r.tone : ""); }
+                        Words {
+                            layout-order: Theme.at(2);
+                            horizontal-stretch: 1;
+                            text: r.name;
+                            overflow: elide;
+                            horizontal-alignment: code ? left : Theme.rtl ? right : left;
+                            font-size: r.kind == "head" || code ? Theme.tiny : Theme.small;
+                            font-weight: r.kind == "head" ? 600 : 400;
+                            color: r.kind == "old" ? Theme.bad : r.kind == "new" ? Theme.good : r.kind == "head" || r.kind == "words" ? Theme.soft : r.tone == "bad" ? Theme.bad : r.tone == "you" ? Theme.warn : r.tone == "good" ? Theme.good : r.tone == "off" ? Theme.faint : Theme.ink;
+                        }
+                        if r.note != "" && !(over.has-hover && r.quick.length > 0): Words { layout-order: Theme.at(3); max-width: root.width * 0.55; text: r.note; overflow: elide; font-size: Theme.tiny; color: r.tone == "bad" ? Theme.bad : r.tone == "you" ? Theme.warn : r.tone == "good" ? Theme.good : Theme.faint; }
+                    }
+                }
+                // what is done with it, where the mouse is
+                if (over.has-hover || quick.has-hover) && r.quick.length > 0: quick-place := Rectangle {
+                    x: Theme.rtl ? 9px : parent.width - self.width - 9px;
+                    width: r.quick.length * 26px;
+                    height: 24px;
+                    border-radius: 6px;
+                    background: Theme.page;
+                    for q[n] in r.quick: IconButton { x: n * 26px; width: 25px; height: 24px; dim: 14px; icon: q.icon == "minus" ? "M5 12h14" : Signs.of(q.icon); name: q.name; clicked => { Code.act(q.id); } }
+                }
+                quick := TouchArea { x: Theme.rtl ? 9px : parent.width - self.width - 9px; width: over.has-hover || self.has-hover ? r.quick.length * 26px : 0px; height: 0px; }
+            }
+        }
+    }
+    Scroll { x: Theme.rtl ? 0px : parent.width - self.width; height: parent.height; whole: view.content-height; seen: view.height; at <=> view.content-y; near: true; }
+    drop := Drop { list: root.drop-list; x: root.drop-x; y: root.drop-y; width: 252px; pick(i) => { Code.act(root.drop-list[i].id); } }
+}
+
+/// The files open in one place.
+component Tabs inherits Rectangle {
+    in property <[Tab]> tabs;
+    in property <int> now;
+    in property <bool> live; // it is the one he writes in
+    in property <int> pane;
+    property <length> drop-x;
+    height: 36px;
+    background: Theme.well;
+    view := Flickable {
+        x: Theme.rtl ? 66px : 0px;
+        width: parent.width - 66px;
+        height: 100%;
+        content-width: max(self.width, line.preferred-width);
+        line := HorizontalLayout {
+            x: Theme.rtl ? view.content-width - self.width : 0px;
+            width: self.preferred-width;
+            for t[i] in root.tabs: Rectangle {
+                layout-order: Theme.at(i);
+                property <bool> on: i == root.now;
+                width: min(210px, label.preferred-width + 48px);
+                // the one he is in stays in sight when the bar is narrower than its files
+                property <length> spot: view.width * 3 + line.x + self.x + self.width; // changes with any of them
+                function seen() { if (on) { view.content-x = max(-(line.x + self.x), min(view.content-x, view.width - (line.x + self.x + self.width))); } }
+                changed on => { self.seen(); }
+                changed spot => { self.seen(); }
+                init => { self.seen(); }
+                background: on ? Theme.page : press.hot ? Theme.hover : transparent;
+                press := Press {
+                    border-radius: 0px; over: transparent;
+                    name: t.dirty ? t.name + @tr(", not saved") : t.name;
+                    accessible-role: tab; accessible-item-selected: on; accessible-item-index: i;
+                    clicked => { Code.act("tab\u{1f}\{root.pane}\u{1f}\{t.id}"); }
+                    asked(x, y) => { Code.act("tab-menu\u{1f}\{root.pane}\u{1f}\{t.id}"); root.drop-x = clamp(parent.x + x + view.content-x, 0px, max(0px, root.width - 252px)); drop.show(); }
+                    label := Words { x: 14px; width: parent.width - 48px + 2px; height: 100%; text: t.name; font-size: Theme.small; font-weight: on && root.live ? 600 : 400; color: t.tone == "bad" ? Theme.bad : t.tone == "you" ? Theme.warn : on ? Theme.ink : Theme.soft; overflow: elide; horizontal-alignment: Theme.rtl ? right : left; }
+                    Tooltip { text: @markdown("\{t.full}"); }
+                }
+                states [ rtl when Theme.rtl: { label.x: 34px; } ]
+                shut := Press {
+                    x: Theme.rtl ? 8px : parent.width - self.width - 8px;
+                    width: 22px; height: 22px;
+                    name: @tr("Close {}", t.name);
+                    clicked => { Code.act("close-tab\u{1f}\{root.pane}\u{1f}\{t.id}"); }
+                    if t.dirty && !self.hot: Rectangle { width: 7px; height: 7px; border-radius: 3.5px; background: Theme.ink; }
+                    if !t.dirty || self.hot: Icon { d: Icons.x; dim: 12px; ink: on || shut.hot ? Theme.soft : Theme.faint; }
+                }
+                if on && root.live: Rectangle { y: parent.height - 2px; height: 2px; background: Theme.accent; }
+                Rectangle { x: Theme.rtl ? 0px : parent.width - 1px; width: 1px; background: Theme.line; }
+            }
+        }
+    }
+    HorizontalLayout {
+        x: Theme.rtl ? 4px : parent.width - 64px; width: 60px; cross-axis-alignment: center;
+        IconButton { icon: Icons.split; dim: 15px; name: @tr("Split"); clicked => { Code.act("split\u{1f}\{root.pane}"); } }
+        IconButton { enabled: root.tabs.length > 0; icon: Icons.dots; name: @tr("What can be done here"); clicked => { Code.act("tab-menu\u{1f}\{root.pane}\u{1f}\{root.tabs[root.now].id}"); root.drop-x = Theme.rtl ? 0px : max(0px, root.width - 252px); drop.show(); } }
+    }
+    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+    drop := Drop { list: Code.here; width: 252px; x: root.drop-x; y: root.height; pick(i) => { Code.act(Code.here[i].id); } }
+}
+/// How far a file is, up and down or across.
+component Slide inherits Rectangle {
+    in property <float> whole;
+    in property <float> seen;
+    in property <float> at;
+    in property <bool> across;
+    callback go(float);
+    property <float> long: across ? self.width / 1px : self.height / 1px;
+    property <float> grip: max(28, long * min(1, seen / max(1, whole)));
+    property <float> place: (long - grip) * clamp(at / max(1, whole - seen), 0, 1);
+    visible: whole > seen + 1;
+    Rectangle {
+        x: root.across ? root.place * 1px : 3px; y: root.across ? 3px : root.place * 1px;
+        width: root.across ? root.grip * 1px : root.width - 6px; height: root.across ? root.height - 6px : root.grip * 1px;
+        border-radius: 4px;
+        background: Theme.ink.with-alpha(touch.pressed ? 46% : touch.has-hover ? 36% : 20%);
+    }
+    touch := TouchArea {
+        property <float> from;
+        property <float> was;
+        property <float> here: root.across ? self.mouse-x / 1px : self.mouse-y / 1px;
+        pointer-event(e) => { if (e.kind == PointerEventKind.down) {
+            if (self.here < root.place || self.here > root.place + root.grip) { root.go(clamp((self.here - root.grip / 2) / max(1, root.long - root.grip), 0, 1) * (root.whole - root.seen)); }
+            self.from = self.here; self.was = clamp((self.here < root.place || self.here > root.place + root.grip) ? (self.here - root.grip / 2) / max(1, root.long - root.grip) * (root.whole - root.seen) : root.at, 0, max(0, root.whole - root.seen));
+        } }
+        moved => { if (self.pressed) { root.go(clamp(self.was + (self.here - self.from) / max(1, root.long - root.grip) * (root.whole - root.seen), 0, max(0, root.whole - root.seen))); } }
+    }
+}
+
+/// One place where a file is read, with all that opens over it.
+component Place inherits Rectangle {
+    in property <Pane> p;
+    in property <int> at;
+    in property <bool> live;
+    clip: true;
+    background: Theme.page;
+    public function take() { sheet.take(); }
+    public function take-find() { if (root.live && Code.finding) { bar.take(); } }
+    tabs := Tabs { y: 0px; width: 100%; tabs: root.p.tabs; now: root.p.now; live: root.live; pane: root.at; }
+    says := Rectangle {
+        y: tabs.height; width: 100%; height: root.p.bar == "" ? 0px : said.preferred-height;
+        visible: root.p.bar != ""; clip: true; background: root.p.calm ? Theme.accent.with-alpha(10%) : Theme.warn.with-alpha(14%);
+        // where the page is narrow the words are over what can be done
+        property <bool> narrow: root.width < 470px;
+        said := VerticalLayout {
+            padding: 7px; padding-left: 14px; padding-right: 14px; spacing: 7px;
+            if says.narrow: Words { text: root.p.bar; font-size: Theme.small; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
+            HorizontalLayout {
+                spacing: 8px; cross-axis-alignment: center;
+                Words { layout-order: Theme.at(0); text: says.narrow ? "" : root.p.bar; font-size: Theme.small; wrap: word-wrap; horizontal-stretch: 1; accessible-role: text; accessible-label: self.text; }
+                for a[i] in root.p.bar-acts: Button { layout-order: Theme.at(i + 1); height: 28px; name: a.name; main: a.tone == "go"; clicked => { Code.act(a.id); } }
+            }
+        }
+    }
+    Rectangle {
+        y: tabs.height + says.height; width: 100%; height: root.height - self.y; clip: true;
+        sheet := Sheet { visible: root.p.kind == "text"; width: 100%; height: 100%; at: root.at; picture: root.p.page; cx: root.p.cx; cy: root.p.cy; ch: root.p.ch; name: root.p.name; value: root.p.line; }
+        if root.p.kind == "text": Slide { x: parent.width - self.width; width: 13px; height: parent.height; whole: root.p.whole; seen: sheet.height / 1px; at: root.p.top; go(n) => { Code.to(root.at, -1, n); } }
+        if root.p.kind == "text": Slide { y: parent.height - self.height; height: 13px; width: parent.width - 14px; across: true; whole: root.p.wide; seen: sheet.width / 1px; at: root.p.left; go(n) => { Code.to(root.at, n, -1); } }
+        if root.p.kind != "text": VerticalLayout {
+            alignment: center; spacing: 10px; padding: 24px;
+            Words { text: root.p.title; font-size: Theme.large; font-weight: 600; horizontal-alignment: center; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
+            if root.p.text != "": Words { text: root.p.text; font-size: Theme.ui; color: Theme.soft; horizontal-alignment: center; wrap: word-wrap; }
+            if root.p.acts.length > 0: HorizontalLayout { alignment: center; spacing: 8px; for a[i] in root.p.acts: Button { layout-order: Theme.at(i); main: i == 0; name: a.name; clicked => { Code.act(a.id); } } }
+        }
+        if root.live && Code.tip != "": Rectangle {
+            property <bool> under: Code.tip-y * 1px + 24px + self.height < parent.height;
+            x: clamp(Code.tip-x * 1px, 6px, max(6px, parent.width - self.width - 16px)); y: self.under ? Code.tip-y * 1px + 24px : max(4px, Code.tip-y * 1px - self.height - 4px);
+            width: min(520px, parent.width - 24px, tip.preferred-width + 24px); height: min(tip.preferred-height + 16px, parent.height * 0.6); clip: true;
+            border-radius: 9px; background: Theme.raised; border-width: 1px; border-color: Theme.line; drop-shadow-blur: 16px; drop-shadow-offset-y: 4px; drop-shadow-color: Theme.shade;
+            tip := Words { x: 12px; y: 8px; width: parent.width - 24px; text: Code.tip; font-size: Theme.small; wrap: word-wrap; vertical-alignment: top; horizontal-alignment: Side.right(self.text, false) ? right : left; }
+        }
+        if root.live && Code.offers.length > 0: Rectangle {
+            property <length> tall: 26px * Theme.scale;
+            property <bool> under: Code.offer-y * 1px + self.height < parent.height || Code.offer-y * 1px < self.height;
+            x: clamp(Code.offer-x * 1px, 4px, max(4px, parent.width - self.width - 16px)); y: self.under ? Code.offer-y * 1px : Code.offer-y * 1px - self.height - 24px * Theme.scale;
+            width: min(420px, parent.width - 20px); height: min(8, Code.offers.length) * self.tall + 8px; clip: true;
+            border-radius: 9px; background: Theme.raised; border-width: 1px; border-color: Theme.line; drop-shadow-blur: 16px; drop-shadow-offset-y: 4px; drop-shadow-color: Theme.shade;
+            property <int> first: clamp(Code.offer - 7, 0, max(0, Code.offers.length - 8));
+            TouchArea { scroll-event(e) => { return accept; } }
+            for k in min(8, Code.offers.length): Rectangle {
+                property <Leaf> o: Code.offers[first + k];
+                x: 4px; y: 4px + k * tall; width: parent.width - 8px; height: tall; border-radius: 6px;
+                background: first + k == Code.offer ? Theme.pick : pressed.has-hover ? Theme.hover : transparent;
+                accessible-role: list-item; accessible-label: o.name; accessible-item-selected: first + k == Code.offer;
+                accessible-action-default => { Code.act("offer\u{1f}\{first + k}"); }
+                pressed := TouchArea { clicked => { Code.act("offer\u{1f}\{first + k}"); } }
+                HorizontalLayout {
+                    padding-left: 8px; padding-right: 8px; spacing: 8px; cross-axis-alignment: center;
+                    Text { text: o.icon; width: 52px * Theme.scale; font-size: Theme.tiny; color: Theme.faint; overflow: elide; }
+                    Text { text: o.name; horizontal-stretch: 1; font-size: Theme.small; color: Theme.ink; overflow: elide; }
+                    Text { text: o.note; max-width: 45% * parent.width; font-size: Theme.tiny; color: Theme.faint; overflow: elide; }
+                }
+            }
+        }
+        // over the text, at its far side
+        bar := Rectangle {
+            public function take() { what.take(); }
+            property <bool> small: root.width < 460px;
+            visible: root.live && Code.finding && root.p.kind == "text";
+            x: parent.width - self.width - 18px; y: 8px;
+            width: min(500px, parent.width - 30px); height: self.visible ? lines.preferred-height : 0px;
+            border-radius: 10px; background: Theme.raised; border-width: 1px; border-color: Theme.line; drop-shadow-blur: 14px; drop-shadow-offset-y: 3px; drop-shadow-color: Theme.shade;
+            TouchArea { scroll-event(e) => { return accept; } }
+            lines := VerticalLayout {
+                padding: 7px; spacing: 6px;
+                HorizontalLayout {
+                    spacing: 4px; cross-axis-alignment: center;
+                    IconButton { layout-order: Theme.at(0); width: 24px; icon: Code.replacing ? Icons.down : Theme.rtl ? Icons.left : Icons.right; dim: 13px; name: @tr("Replace too"); clicked => { Code.replacing = !Code.replacing; } }
+                    what := Box { layout-order: Theme.at(1); hint: @tr("Find in this file"); text <=> Code.find; typed(t) => { Code.typed("find", t); } enter(back) => { Code.act(back ? "find-back" : "find-next"); } leave => { Code.act("find-shut"); } }
+                    if !bar.small: Sign { layout-order: Theme.at(2); sign: "Aa"; name: @tr("Small and large letters are not the same"); picked: Code.case; clicked => { Code.act("find-case"); } }
+                    if !bar.small: Sign { layout-order: Theme.at(3); sign: "ab|"; name: @tr("The whole word"); picked: Code.word; clicked => { Code.act("find-word"); } }
+                    if !bar.small: Sign { layout-order: Theme.at(4); sign: ".*"; name: @tr("A pattern"); picked: Code.pattern; clicked => { Code.act("find-pattern"); } }
+                    IconButton { layout-order: Theme.at(5); width: 26px; icon: Icons.up; dim: 14px; name: @tr("The one before"); clicked => { Code.act("find-back"); } }
+                    IconButton { layout-order: Theme.at(6); width: 26px; icon: Icons.down; dim: 14px; name: @tr("The next one"); clicked => { Code.act("find-next"); } }
+                    IconButton { layout-order: Theme.at(7); width: 26px; icon: Icons.x; dim: 14px; name: @tr("Close the search"); clicked => { Code.act("find-shut"); } }
+                }
+                if Code.replacing: HorizontalLayout {
+                    spacing: 6px; cross-axis-alignment: center;
+                    padding-left: Theme.rtl ? 0px : 28px; padding-right: Theme.rtl ? 28px : 0px;
+                    Box { layout-order: Theme.at(0); hint: @tr("Replace with"); text <=> Code.with; typed(t) => { Code.typed("with", t); } enter => { Code.act("find-put"); } leave => { Code.act("find-shut"); } }
+                    Button { layout-order: Theme.at(1); height: 28px; name: @tr("Replace"); clicked => { Code.act("find-put"); } }
+                    Button { layout-order: Theme.at(2); height: 28px; name: @tr("All of them"); clicked => { Code.act("find-put-all"); } }
+                }
+                if Code.found != "": Words { text: Code.found; font-size: Theme.tiny; color: Theme.soft; accessible-role: text; accessible-label: self.text; }
+            }
+        }
+    }
+}
+
+/// A word of the bottom line, which is pressed when it does something.
+component Small inherits Press {
+    in property <Act> a;
+    name: a.name; height: 22px; border-radius: 5px; enabled: true; horizontal-stretch: 0;
+    clicked => { if (root.a.id != "") { Code.act(root.a.id); } }
+    HorizontalLayout { padding-left: 8px; padding-right: 8px; spacing: 5px; cross-axis-alignment: center;
+        if root.a.icon != "": Icon { layout-order: Theme.at(0); d: root.a.icon == "branch" ? Icons.branch : Signs.of(root.a.icon); dim: 12px; ink: word.color; }
+        word := Words { layout-order: Theme.at(1); text: root.a.name; font-size: Theme.tiny; color: root.a.tone == "bad" ? Theme.bad : root.a.tone == "you" ? Theme.warn : root.a.tone == "on" ? Theme.accent : Theme.soft; }
+    }
+}
+/// What he asks the assistant, how, and what goes with it.
+component Ask inherits Rectangle {
+    height: self.preferred-height;
+    preferred-height: col.preferred-height;
+    property <int> took: Code.take-aide;
+    property <bool> resting; // a second press right after the first is the same press
+    changed took => { if (Code.to-aide) { input.focus(); } }
+    init => { if (Code.to-aide) { input.focus(); } }
+    Timer { interval: 700ms; running: root.resting; triggered => { root.resting = false; } }
+    function go() { if (!root.resting) { root.resting = true; Code.act("aide-send\u{1f}" + input.text); } }
+    Rectangle { y: 0px; height: 1px; background: Theme.line; }
+    col := VerticalLayout {
+        padding: 10px; padding-left: 12px; padding-right: 12px; spacing: 7px;
+        if Code.aide-with.length > 0: FlexboxLayout {
+            spacing: 5px; flex-direction: Theme.rtl ? row-reverse : row;
+            for a in Code.aide-with: Press {
+                name: a.icon == "x" ? @tr("Take {} away from the question", a.name) : a.icon == "plus" ? @tr("Send {} too", a.name) : a.name;
+                height: round(25 * Theme.scale) * 1px; border-radius: 7px; border-width: 1px; border-color: a.tone == "you" ? Theme.warn : Theme.line;
+                clicked => { if (a.id != "") { Code.act(a.id); } }
+                HorizontalLayout {
+                    padding-left: 8px; padding-right: 7px; spacing: 5px; cross-axis-alignment: center;
+                    Words { layout-order: Theme.at(0); text: a.name; font-size: Theme.tiny; color: a.icon == "plus" ? Theme.soft : a.tone == "you" ? Theme.warn : Theme.ink; }
+                    Icon { layout-order: Theme.at(1); d: Signs.of(a.icon); dim: 11px; ink: a.tone == "you" ? Theme.warn : Theme.soft; }
+                }
+            }
+        }
+        Rectangle {
+            height: min(150px, max(round(54 * Theme.scale) * 1px, input.preferred-height + 18px)); border-radius: 10px; background: Theme.raised; border-width: 1px; border-color: input.has-focus ? Theme.accent : Theme.line; clip: true;
+            view := Flickable {
+                x: 10px; y: 9px; width: parent.width - 20px; height: parent.height - 18px; content-width: self.width; content-height: max(self.height, input.preferred-height); interactive: input.preferred-height > self.height;
+                input := TextInput {
+                    width: view.width; height: view.content-height; single-line: false; wrap: word-wrap; font-size: Theme.ui; color: Theme.ink; text <=> Code.aide-text;
+                    selection-background-color: Theme.accent; selection-foreground-color: Theme.on-accent;
+                    horizontal-alignment: Side.right(self.text, Theme.rtl) ? right : left;
+                    accessible-role: text-input; accessible-label: @tr("Ask the assistant");
+                    edited => { Code.typed("aide", self.text); }
+                    key-pressed(e) => {
+                        if (e.text == Key.Return && !e.modifiers.shift) { if (!e.repeat) { root.go(); } return accept; }
+                        if (e.text == Key.Escape) { Code.act("write"); return accept; }
+                        return reject;
+                    }
+                    cursor-position-changed(p) => {
+                        if (p.y + view.content-y < 0px) { view.content-y = -p.y; }
+                        if (p.y + 20px + view.content-y > view.height) { view.content-y = view.height - p.y - 20px; }
+                    }
+                }
+            }
+            if input.text == "" && input.preedit-text == "": Words { x: 10px; y: 9px; width: parent.width - 20px; text: @tr("Ask, or say what you want changed"); font-size: Theme.ui; color: Theme.faint; vertical-alignment: top; overflow: elide; }
+        }
+        HorizontalLayout {
+            spacing: 2px; cross-axis-alignment: center;
+            for t[i] in [Code.aide-mode, Code.aide-by]: Press {
+                layout-order: Theme.at(i); name: (i == 0 ? @tr("How he answers") : @tr("Who answers")) + ": " + t; height: Theme.control; horizontal-stretch: 0;
+                clicked => { Code.act(i == 0 ? "aide-modes" : "aide-who"); }
+                HorizontalLayout { padding-left: 8px; padding-right: 6px; spacing: 4px; cross-axis-alignment: center; Words { layout-order: Theme.at(0); text: t; font-size: Theme.small; max-width: 110px; overflow: elide; } Icon { layout-order: Theme.at(1); d: Icons.down; dim: 11px; ink: Theme.soft; } }
+            }
+            Rectangle { layout-order: Theme.at(2); horizontal-stretch: 1; }
+            Button { layout-order: Theme.at(3); main: !Side.blank(input.text); name: @tr("Send"); clicked => { root.go(); } }
+        }
+        Words { text: Code.aide-says; font-size: Theme.tiny; color: Code.aide-writes ? Theme.warn : Theme.soft; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
+    }
+}
+/// Between the council and the editor of the same project.
+export component Ways inherits Rectangle {
+    in property <bool> wide;
+    in property <int> now;
+    width: root.wide ? names.preferred-width : Nav.network ? 90px : 60px;
+    height: 30px;
+    names := Segments { visible: root.wide; height: 30px; width: self.preferred-width; names: Nav.network ? [@tr("Council"), @tr("Editor"), @tr("Studio"), @tr("Network")] : [@tr("Council"), @tr("Editor"), @tr("Studio")]; now: root.now; pick(i) => { Hand.act("space\u{1f}\{i}"); } }
+    // where there is little room: the two he is not in
+    if !root.wide: HorizontalLayout {
+        for i in (Nav.network ? 4 : 3): Rectangle { layout-order: Theme.at(i); width: i == root.now ? 0px : 30px; if i != root.now: IconButton { icon: i == 0 ? Icons.talk : i == 1 ? Icons.code : i == 2 ? Icons.image : Icons.branch; name: i == 0 ? @tr("Council") : i == 1 ? @tr("Editor") : i == 2 ? @tr("Studio") : @tr("Network"); clicked => { Hand.act("space\u{1f}\{i}"); } } }
+    }
+}
+
+export component CodePage inherits Rectangle {
+    background: Theme.page;
+    property <length> rail: 46px;
+    // where there is little room the list opens over the code, and goes when he chose
+    property <bool> tight: root.width < 620px;
+    property <bool> showing: Code.side && !Nav.focus;
+    property <bool> asks: Code.part == 4; // what is said needs more room than names of files
+    property <length> side-w: root.tight ? min(root.asks ? 360px : 290px, root.width - 90px) : root.asks ? clamp(Code.aide-width, 260px, max(260px, root.width * 0.6)) : clamp(Code.side-width, 200px, max(200px, root.width * 0.5));
+    property <int> took: Code.take;
+    property <int> took-find: Code.take-find;
+    property <int> took-low: Code.take-low;
+    property <string> kind: Code.panes[Code.now].kind;
+    callback nobody; // there is no text to write in, so the window keeps the keys
+    function aim() { if (root.kind != "text") { root.nobody(); } else if (Code.now == 0) { one.take(); } else { two.take(); } }
+    init => { root.aim(); }
+    changed kind => { if (!Code.choosing && !Code.to-aide) { root.aim(); } }
+    changed took => { if (!Code.choosing && !Code.to-aide) { root.aim(); } }
+    changed took-find => { if (Code.now == 0) { one.take-find(); } else { two.take-find(); } }
+    changed took-low => { screen.take(); }
+    bar := Toolbar {
+        y: 0px; width: 100%; line: true; title: Code.title;
+        Ways { layout-order: Theme.at(0); wide: root.width > 560px; now: 1; }
+        IconButton { layout-order: Theme.at(1); icon: Icons.play; name: @tr("Run or test"); clicked => { Code.act("run"); } }
+        IconButton { layout-order: Theme.at(2); icon: Icons.below; picked: Code.low; name: Code.low ? @tr("Hide the terminal and the rest") : @tr("Show the terminal and the rest"); clicked => { Code.act("low"); } }
+        More { layout-order: Theme.at(3); list: Code.menu; name: @tr("Options of the editor"); }
+    }
+    body := Rectangle {
+        y: bar.height; width: 100%; height: root.height - bar.height - foot.height; clip: true;
+        middle := Rectangle {
+            property <length> taken: (Nav.focus ? 0px : root.rail) + (root.showing && !root.tight ? root.side-w : 0px);
+            x: Theme.rtl ? 0px : self.taken; width: parent.width - self.taken; height: 100%; clip: true;
+            up := Rectangle {
+                y: 0px; width: 100%; height: parent.height - low.height; clip: true;
+                property <bool> both: Code.panes.length > 1;
+                property <length> cut: (Code.down ? self.height : self.width) * clamp(Code.share, 0.2, 0.8);
+                one := Place { x: 0px; y: 0px; at: 0; p: Code.panes[0]; live: Code.now == 0; width: up.both && !Code.down ? up.cut : parent.width; height: up.both && Code.down ? up.cut : parent.height; }
+                two := Place { at: 1; visible: up.both; p: Code.panes[1]; live: Code.now == 1; x: Code.down ? 0px : up.cut + 1px; y: Code.down ? up.cut + 1px : 0px; width: !up.both ? 0px : Code.down ? parent.width : parent.width - self.x; height: !up.both ? 0px : Code.down ? parent.height - self.y : parent.height; }
+                if up.both: Rectangle {
+                    x: Code.down ? 0px : up.cut; y: Code.down ? up.cut : 0px; width: Code.down ? up.width : 1px; height: Code.down ? 1px : up.height; background: Theme.line;
+                    TouchArea {
+                        x: Code.down ? 0px : -3px; y: Code.down ? -3px : 0px; width: Code.down ? parent.width : 7px; height: Code.down ? 7px : parent.height;
+                        mouse-cursor: Code.down ? ns-resize : ew-resize;
+                        moved => { if (self.pressed) { Code.share = clamp(Code.down ? (self.absolute-position.y + self.mouse-y - up.absolute-position.y) / up.height : (self.absolute-position.x + self.mouse-x - up.absolute-position.x) / up.width, 0.2, 0.8); } }
+                        double-clicked => { Code.share = 0.5; }
+                        Rectangle { background: parent.has-hover || parent.pressed ? Theme.accent.with-alpha(50%) : transparent; }
+                    }
+                }
+            }
+            low := Rectangle {
+                y: parent.height - self.height; width: 100%; height: Code.low && !Nav.focus ? clamp(Code.low-height, 110px, max(110px, parent.height - 130px)) : 0px; clip: true;
+                visible: self.height > 0px;
+                Rectangle { y: 0px; height: 1px; background: Theme.line; }
+                HorizontalLayout {
+                    y: 1px; height: 36px; padding-left: 10px; padding-right: 10px; spacing: 4px; cross-axis-alignment: center;
+                    for n[i] in [@tr("Terminal"), Code.faults.length > 0 ? @tr("Problems ({})", Code.faults.length) : @tr("Problems"), @tr("Output")]: Press {
+                        layout-order: Theme.at(i); name: n; height: 28px; accessible-role: tab; accessible-item-selected: i == Code.low-part; picked: i == Code.low-part;
+                        clicked => { Code.act("low-part\u{1f}\{i}"); }
+                        HorizontalLayout { padding-left: 10px; padding-right: 10px; Words { text: n; font-size: Theme.small; font-weight: i == Code.low-part ? 600 : 400; color: i == Code.low-part ? Theme.ink : Theme.soft; } }
+                    }
+                    Rectangle { layout-order: Theme.at(3); horizontal-stretch: 1; }
+                    if Code.low-part != 1 && Code.screens.length > 1: Rectangle {
+                        layout-order: Theme.at(4); width: min(230px, low.width * 0.36); height: 28px;
+                        names := Press {
+                            name: Code.screens[Code.screen-now].name; clicked => { pick.show(); }
+                            HorizontalLayout { padding-left: 10px; padding-right: 10px; spacing: 6px; cross-axis-alignment: center; Words { layout-order: Theme.at(0); text: Code.screens[Code.screen-now].name; horizontal-stretch: 1; font-size: Theme.small; overflow: elide; } Icon { layout-order: Theme.at(1); d: Icons.down; dim: 13px; } }
+                        }
+                        pick := PopupWindow {
+                            y: -self.height - 4px; width: max(230px, parent.width); height: Code.screens.length * 32px + 10px; x: Theme.rtl ? 0px : parent.width - self.width;
+                            Rectangle {
+                                border-radius: 10px; background: Theme.raised; border-width: 1px; border-color: Theme.line;
+                                for t[i] in Code.screens: Press { x: 5px; y: 5px + i * 32px; width: parent.width - 10px; height: 32px; name: t.name; picked: i == Code.screen-now; clicked => { Code.act("screen\u{1f}\{i}"); } Words { x: 10px; width: parent.width - 20px; height: 100%; text: t.name; font-size: Theme.small; overflow: elide; } }
+                            }
+                        }
+                    }
+                    for a[i] in Code.low-acts: IconButton { layout-order: Theme.at(5 + i); width: 28px; height: 28px; dim: 15px; icon: Signs.of(a.icon); name: a.name; clicked => { Code.act(a.id); } }
+                    IconButton { layout-order: Theme.at(12); width: 28px; height: 28px; dim: 14px; icon: Icons.down; name: @tr("Hide the terminal and the rest"); clicked => { Code.act("low"); } }
+                }
+                screen := Sheet {
+                    y: 37px; width: 100%; height: max(0px, parent.height - self.y - (ask.visible ? 38px : 0px)); at: 8;
+                    visible: Code.low-part != 1 && Code.screen-says == "";
+                    picture: Code.screen; cx: Code.sx; cy: Code.sy; ch: Code.sh; name: Code.low-part == 0 ? @tr("Terminal") : @tr("Output"); value: Code.screen-text;
+                }
+                ask := Rectangle {
+                    visible: Code.low-part == 2 && Code.asks; y: parent.height - 38px; height: 38px;
+                    changed visible => { if (!self.visible && !Code.choosing) { root.aim(); } }
+                    Box { x: 10px; width: parent.width - 20px; hint: @tr("A value, or what is to be worked out"); enter => { Code.typed("value", self.text); self.text = ""; } leave => { Code.act("write"); } }
+                }
+                if Code.low-part != 1 && Code.screen-says != "": Words { y: 37px; x: 16px; width: parent.width - 32px; height: 40px; text: Code.screen-says; font-size: Theme.small; color: Theme.soft; wrap: word-wrap; }
+                if Code.low-part == 1 && Code.faults.length > 0: Rows { y: 37px; width: 100%; height: parent.height - self.y; rows: Code.faults; name: @tr("Problems"); }
+                if Code.low-part == 1 && Code.faults.length == 0: Words { y: 37px; x: 16px; width: parent.width - 32px; height: 40px; text: @tr("Nothing is wrong in the open files, as far as the language's tool says."); font-size: Theme.small; color: Theme.soft; wrap: word-wrap; }
+                TouchArea {
+                    y: 0px; height: 5px; mouse-cursor: ns-resize;
+                    property <length> was;
+                    property <length> from;
+                    pointer-event(e) => { if (e.kind == PointerEventKind.down) { self.was = low.height; self.from = self.absolute-position.y + self.mouse-y; } }
+                    moved => { if (self.pressed) { Code.low-height = clamp(self.was - (self.absolute-position.y + self.mouse-y - self.from), 110px, max(110px, middle.height - 130px)); } }
+                }
+            }
+        }
+        if root.showing && root.tight: Rectangle { background: Theme.veil; TouchArea { clicked => { Code.side = false; } scroll-event(e) => { return accept; } } }
+        aside := Rectangle {
+            visible: root.showing; x: Theme.rtl ? parent.width - root.rail - self.width : root.rail; width: root.showing ? root.side-w : 0px; height: 100%; clip: true; background: Theme.page;
+            VerticalLayout {
+                HorizontalLayout {
+                    height: 40px; padding-left: 14px; padding-right: 14px; spacing: 2px; cross-axis-alignment: center;
+                    Words { layout-order: Theme.at(0); horizontal-stretch: 1; text: Code.head; font-size: Theme.small; font-weight: 600; overflow: elide; accessible-role: text; accessible-label: self.text; }
+                    for a[i] in Code.head-acts: IconButton { layout-order: Theme.at(1 + i); width: 27px; height: 27px; dim: 15px; icon: Signs.of(a.icon); name: a.name; clicked => { Code.act(a.id); } }
+                }
+                if Code.part == 1: VerticalLayout {
+                    padding-left: 12px; padding-right: 12px; padding-bottom: 8px; spacing: 6px;
+                    seek := Box { hint: @tr("Find in the project"); text <=> Code.look; typed(t) => { Code.typed("look", t); } enter => { Code.act("look"); } leave => { Code.act("write"); } init => { self.take(); } }
+                    Box { hint: @tr("Replace with"); text <=> Code.look-with; typed(t) => { Code.typed("look-with", t); } enter => { Code.act("look"); } leave => { Code.act("write"); } }
+                    HorizontalLayout {
+                        spacing: 4px; cross-axis-alignment: center;
+                        Sign { layout-order: Theme.at(0); sign: "Aa"; name: @tr("Small and large letters are not the same"); picked: Code.case; clicked => { Code.act("find-case"); } }
+                        Sign { layout-order: Theme.at(1); sign: "ab|"; name: @tr("The whole word"); picked: Code.word; clicked => { Code.act("find-word"); } }
+                        Sign { layout-order: Theme.at(2); sign: ".*"; name: @tr("A pattern"); picked: Code.pattern; clicked => { Code.act("find-pattern"); } }
+                        Words { layout-order: Theme.at(3); horizontal-stretch: 1; text: Code.looked; font-size: Theme.tiny; color: Theme.soft; overflow: elide; accessible-role: text; accessible-label: self.text; }
+                    }
+                    if Code.look-yes != "": Button { main: true; name: Code.look-yes; clicked => { Code.act("look-put"); } }
+                }
+                if Code.part == 2 && Code.commit != "": VerticalLayout {
+                    padding-left: 12px; padding-right: 12px; padding-bottom: 8px; spacing: 6px;
+                    Box { hint: @tr("What did you do?"); text <=> Code.did; typed(t) => { Code.typed("did", t); } enter => { Code.act("commit"); } leave => { Code.act("write"); } }
+                    Button { main: true; name: Code.commit; clicked => { Code.act("commit"); } }
+                }
+                if Code.part == 3 && Code.steps.length > 0: HorizontalLayout {
+                    padding-left: 12px; padding-right: 12px; padding-bottom: 8px; spacing: 4px; alignment: start;
+                    for a[i] in Code.steps: IconButton { layout-order: Theme.at(i); width: 34px; icon: a.icon == "over" ? "M4 15a8 8 0 0 1 14-5M18 5v5h-5M11 18a1.500 1.500 0 1 0 3 0 1.500 1.500 0 1 0-3 0" : a.icon == "into" ? "M12 4v10M7.500 10l4.500 4.500 4.500-4.500M10.500 19a1.500 1.500 0 1 0 3 0 1.500 1.500 0 1 0-3 0" : a.icon == "outof" ? "M12 14.500V4M7.500 8.500L12 4l4.500 4.500M10.500 19a1.500 1.500 0 1 0 3 0 1.500 1.500 0 1 0-3 0" : Signs.of(a.icon); name: a.name; clicked => { Code.act(a.id); } }
+                }
+                if Code.part == 4: talk := Blocks {
+                    vertical-stretch: 1; min-height: 60px; list: Code.aide; follows: true; wide: 900px; edge: 12px; body: Theme.ui;
+                    property <int> end: Code.aide-end;
+                    changed end => { self.to-end(); }
+                    init => { self.to-end(); }
+                }
+                if Code.part == 4: Ask { }
+                if Code.part != 4: Rows { vertical-stretch: 1; rows: Code.rows; mark: Code.row-mark; name: Code.head; }
+            }
+            Rectangle { x: Theme.rtl ? 0px : parent.width - 1px; width: 1px; background: Theme.line; }
+            if !root.tight: TouchArea {
+                x: Theme.rtl ? 0px : parent.width - self.width; width: 6px; mouse-cursor: ew-resize;
+                property <length> was;
+                property <length> from;
+                pointer-event(e) => { if (e.kind == PointerEventKind.down) { self.was = root.side-w; self.from = self.absolute-position.x + self.mouse-x; } }
+                moved => {
+                    if (self.pressed) {
+                        if (root.asks) { Code.aide-width = clamp(self.was + (Theme.rtl ? -1 : 1) * (self.absolute-position.x + self.mouse-x - self.from), 260px, max(260px, root.width * 0.6)); }
+                        else { Code.side-width = clamp(self.was + (Theme.rtl ? -1 : 1) * (self.absolute-position.x + self.mouse-x - self.from), 200px, max(200px, root.width * 0.5)); }
+                    }
+                }
+                double-clicked => { if (root.asks) { Code.aide-width = 344px; } else { Code.side-width = 262px; } }
+            }
+        }
+        if !Nav.focus: Rectangle {
+            x: Theme.rtl ? parent.width - self.width : 0px; width: root.rail; background: Theme.page;
+            VerticalLayout {
+                padding: 7px; spacing: 4px; alignment: start;
+                for n[i] in [@tr("Files"), @tr("Find in the project"), "Git", @tr("Run and stop at a line"), @tr("Assistant")]: IconButton {
+                    width: 32px; height: 32px; name: n; icon: i == 0 ? Icons.folder : i == 1 ? Icons.find : i == 2 ? Icons.branch : i == 3 ? Icons.bug : Icons.talk;
+                    picked: root.showing && Code.part == i;
+                    clicked => { Code.act("part\u{1f}\{i}"); }
+                }
+            }
+            Rectangle { x: Theme.rtl ? 0px : parent.width - 1px; width: 1px; background: Theme.line; }
+        }
+    }
+    foot := Rectangle {
+        y: root.height - self.height; height: 27px; background: Theme.page; clip: true;
+        Rectangle { y: 0px; height: 1px; background: Theme.line; }
+        HorizontalLayout {
+            y: 1px; height: 26px; padding-left: 8px; padding-right: 8px; cross-axis-alignment: center;
+            for a[i] in Code.state: Small { layout-order: Theme.at(i); a: a; }
+            Rectangle { layout-order: Theme.at(20); horizontal-stretch: 1; }
+            for a[i] in Code.state-end: Small { layout-order: Theme.at(21 + i); a: a; }
+        }
+    }
+    if Code.choosing: Rectangle {
+        TouchArea { clicked => { Code.act("choose-shut"); } scroll-event(e) => { return accept; } }
+        Rectangle {
+            y: 46px; width: min(560px, root.width - 40px); height: list.preferred-height; border-radius: 13px; background: Theme.raised; border-width: 1px; border-color: Theme.line; drop-shadow-blur: 44px; drop-shadow-offset-y: 14px; drop-shadow-color: Theme.shade;
+            TouchArea { }
+            list := VerticalLayout {
+                padding: 8px; spacing: 6px;
+                box := Box { height: 40px; border-width: 0px; background: transparent; hint: Code.choose-hint; text <=> Code.choose-text; init => { self.take(); } typed(t) => { Code.typed("choose", t); } enter => { Code.act("choose-take"); } leave => { Code.act("choose-shut"); } move(n) => { Code.act(n > 0 ? "choose-down" : "choose-up"); } }
+                Line { }
+                if Code.choose-note != "": Words { text: Code.choose-note; font-size: Theme.small; color: Theme.soft; wrap: word-wrap; }
+                if Code.choices.length > 0: Rectangle {
+                    property <length> tall: 34px * Theme.scale;
+                    property <int> fit: max(3, floor(root.height * 0.55 / tall));
+                    property <int> first: clamp(Code.choice - fit + 1, 0, max(0, Code.choices.length - fit));
+                    height: min(fit, Code.choices.length) * tall;
+                    for k in min(fit, Code.choices.length): Press {
+                        property <Leaf> c: Code.choices[first + k];
+                        y: k * tall; height: tall - 1px; name: c.name; picked: first + k == Code.choice; clicked => { Code.act("choose-this\u{1f}\{first + k}"); }
+                        HorizontalLayout { padding-left: 10px; padding-right: 10px; spacing: 10px; cross-axis-alignment: center; Rectangle { layout-order: Theme.at(0); width: 20px; height: 20px; property <bool> face: c.icon == "claude" || c.icon == "chatgpt" || c.icon == "gemini"; if self.face: Face { who: c.icon; mood: "idle"; dim: 20px; } if !self.face: Icon { d: Signs.of(c.icon); dim: 15px; } } Words { layout-order: Theme.at(1); text: c.name; horizontal-stretch: 1; font-size: Theme.ui; overflow: elide; } Words { layout-order: Theme.at(2); max-width: 260px; text: c.note; font-size: Theme.tiny; color: Theme.faint; overflow: elide; } }
+                    }
+                }
+            }
+        }
+    }
+}

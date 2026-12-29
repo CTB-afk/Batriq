@@ -1,0 +1,19 @@
+{
+  "members": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "role": "التخطيط والكتابة ومراجعة التصميم"
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "role": "البرمجة والصور والرأي الثاني"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "role": "البحث وإنشاء الصور"
+    }
+  ]
+}

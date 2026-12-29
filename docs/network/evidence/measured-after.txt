@@ -1,0 +1,51 @@
+
+running 1 test
+RUN Page 0 [1.54, 1.90, 2.73, 22.00, 94048.00, 3239.00, 10192.00, 2.00, 2.00, 4.00] Done 
+RUN Page 1 [1.34, 1.70, 2.52, 21.00, 87618.00, 3212.00, 10192.00, 2.00, 2.00, 4.00] Done 
+RUN Page 2 [1.36, 1.72, 2.54, 21.00, 87618.00, 3212.00, 10192.00, 2.00, 2.00, 4.00] Done 
+RUN Page 3 [1.36, 1.72, 2.54, 21.00, 87618.00, 3212.00, 10192.00, 2.00, 2.00, 4.00] Done 
+RUN Page 4 [1.36, 1.72, 2.54, 21.00, 87618.00, 3212.00, 10192.00, 2.00, 2.00, 4.00] Done 
+MEASURED Page planned s: median 1.36 worst 1.54
+MEASURED Page first file s: median 1.72 worst 1.90
+MEASURED Page whole s: median 2.54 worst 2.73
+MEASURED Page requests: median 21.00 worst 22.00
+MEASURED Page sent letters: median 87618.00 worst 94048.00
+MEASURED Page written letters: median 3212.00 worst 3239.00
+MEASURED Page longest request: median 10192.00 worst 10192.00
+MEASURED Page proved: median 2.00 worst 2.00
+MEASURED Page asked for: median 2.00 worst 2.00
+MEASURED Page files: median 4.00 worst 4.00
+RUN Colour 0 [0.30, 0.49, 0.73, 3.00, 24046.00, 638.00, 10438.00, 1.00, 1.00, 1.00] Done 
+RUN Colour 1 [0.29, 0.48, 0.73, 3.00, 24046.00, 638.00, 10438.00, 1.00, 1.00, 1.00] Done 
+RUN Colour 2 [0.30, 0.49, 0.74, 3.00, 24046.00, 638.00, 10438.00, 1.00, 1.00, 1.00] Done 
+RUN Colour 3 [0.30, 0.49, 0.73, 3.00, 24046.00, 638.00, 10438.00, 1.00, 1.00, 1.00] Done 
+RUN Colour 4 [0.30, 0.49, 0.73, 3.00, 24046.00, 638.00, 10438.00, 1.00, 1.00, 1.00] Done 
+MEASURED Colour planned s: median 0.30 worst 0.30
+MEASURED Colour first file s: median 0.49 worst 0.49
+MEASURED Colour whole s: median 0.73 worst 0.74
+MEASURED Colour requests: median 3.00 worst 3.00
+MEASURED Colour sent letters: median 24046.00 worst 24046.00
+MEASURED Colour written letters: median 638.00 worst 638.00
+MEASURED Colour longest request: median 10438.00 worst 10438.00
+MEASURED Colour proved: median 1.00 worst 1.00
+MEASURED Colour asked for: median 1.00 worst 1.00
+MEASURED Colour files: median 1.00 worst 1.00
+RUN Objected 0 [3.46, 0.00, 3.46, 14.00, 61375.00, 8532.00, 10718.00, 0.00, 2.00, 0.00] Running يحفظ مرة واحدة في الجزء 7 مع كل حالات الخطأ
+RUN Objected 1 [3.45, 0.00, 3.45, 14.00, 61375.00, 8532.00, 10718.00, 0.00, 2.00, 0.00] Running يحفظ مرة واحدة في الجزء 7 مع كل حالات الخطأ
+RUN Objected 2 [3.43, 0.00, 3.43, 14.00, 61375.00, 8532.00, 10718.00, 0.00, 2.00, 0.00] Running يحفظ مرة واحدة في الجزء 7 مع كل حالات الخطأ
+RUN Objected 3 [3.43, 0.00, 3.43, 14.00, 61375.00, 8532.00, 10718.00, 0.00, 2.00, 0.00] Running يحفظ مرة واحدة في الجزء 7 مع كل حالات الخطأ
+RUN Objected 4 [3.46, 0.00, 3.46, 14.00, 61375.00, 8532.00, 10718.00, 0.00, 2.00, 0.00] Running يحفظ مرة واحدة في الجزء 7 مع كل حالات الخطأ
+MEASURED Objected planned s: median 3.45 worst 3.46
+MEASURED Objected first file s: median 0.00 worst 0.00
+MEASURED Objected whole s: median 3.45 worst 3.46
+MEASURED Objected requests: median 14.00 worst 14.00
+MEASURED Objected sent letters: median 61375.00 worst 61375.00
+MEASURED Objected written letters: median 8532.00 worst 8532.00
+MEASURED Objected longest request: median 10718.00 worst 10718.00
+MEASURED Objected proved: median 0.00 worst 0.00
+MEASURED Objected asked for: median 2.00 worst 2.00
+MEASURED Objected files: median 0.00 worst 0.00
+test the_same_work_five_times ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.45s
+

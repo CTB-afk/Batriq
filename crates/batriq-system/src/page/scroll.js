@@ -1,0 +1,1 @@
+(async () => { for (let y = 0, n = 0; y < document.documentElement.scrollHeight && n < 12; y += innerHeight, n++) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 70)); } scrollTo({ top: 0, behavior: "instant" }); await new Promise((r) => setTimeout(r, 250)); })()

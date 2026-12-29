@@ -1,0 +1,363 @@
+{
+ "sites": [
+  {
+   "name": "commands",
+   "files": {
+    "index.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><p>x</p></body></html>",
+    "package.json": "{\"scripts\":{\"build\":\"x\"}}"
+   },
+   "pages": [
+    "index.html"
+   ],
+   "out": {
+    "skipped": "هذا المشروع يحتاج تشغيل أوامر، وبطريق لا يشغّل أوامر. جرّبه بنفسك.",
+    "shots": [],
+    "marks": {}
+   }
+  },
+  {
+   "name": "empty",
+   "files": {
+    "index.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"></head><body></body></html>"
+   },
+   "pages": [
+    "index.html"
+   ],
+   "out": {
+    "faults": [
+     {
+      "page": "index.html",
+      "text": "الصفحة تفتح فارغة.",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     }
+    ],
+    "doubts": [],
+    "pressed": 0,
+    "pages": 1,
+    "shots": [
+     "desktop",
+     "phone"
+    ],
+    "marks": {
+     "desktop": {
+      "width": 1366,
+      "n": 0
+     },
+     "phone": {
+      "width": 390,
+      "n": 0
+     }
+    },
+    "offline": false,
+    "unfinished": false
+   }
+  },
+  {
+   "name": "faults",
+   "files": {
+    "index.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"stylesheet\" href=\"style.css\"></head><body><h1>صفحة</h1><div style=\"width:900px;height:20px;background:#ccc\" class=\"wide\">عريض</div><button>لا يعمل</button><button onclick=\"missing()\">يخطئ</button><img src=\"none.png\"><img src=\"soon.png\"><script src=\"gone.js\"></script><a href=\"two.html\">x</a><button onclick=\"location.href='two.html'\">انتقل</button><div style=\"position:relative\"><button style=\"width:120px;height:40px\">مغطى</button><div style=\"position:absolute;inset:0;background:#fff\">فوق</div></div></body></html>",
+    "style.css": "h1{color:red}",
+    "two.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><script>let a = ;</script></body></html>"
+   },
+   "pages": [
+    "index.html",
+    "two.html"
+   ],
+   "out": {
+    "faults": [
+     {
+      "page": "index.html",
+      "text": "ملف غير موجود: none.png",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     },
+     {
+      "page": "index.html",
+      "text": "ملف غير موجود: gone.js",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     },
+     {
+      "page": "index.html",
+      "text": "خطأ في الكود بعد الضغط على «يخطئ»: ReferenceError: missing is not defined (سطر 1)",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     },
+     {
+      "page": "index.html",
+      "text": "خطأ في الكود بعد الضغط على «انتقل»: SyntaxError: Unexpected token ';' (سطر 1)",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     },
+     {
+      "page": "two.html",
+      "text": "خطأ في الكود عند فتح الصفحة: SyntaxError: Unexpected token ';' (سطر 1)",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     },
+     {
+      "page": "two.html",
+      "text": "الصفحة تفتح فارغة.",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     },
+     {
+      "page": "index.html",
+      "text": "الصفحة أعرض من شاشة الجوال بـ 518 بكسل، بسبب div.wide.",
+      "on": [
+       "phone"
+      ]
+     }
+    ],
+    "doubts": [
+     {
+      "page": "index.html",
+      "text": "زر «لا يعمل» لم يتغير شيء بعد الضغط عليه.",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     },
+     {
+      "page": "index.html",
+      "text": "زر «مغطى» مغطى بشيء آخر، فلا يصل إليه الضغط.",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     }
+    ],
+    "pressed": 6,
+    "pages": 2,
+    "shots": [
+     "desktop",
+     "phone"
+    ],
+    "marks": {
+     "desktop": {
+      "width": 1366,
+      "n": 11
+     },
+     "phone": {
+      "width": 908,
+      "n": 11
+     }
+    },
+    "offline": false,
+    "unfinished": false
+   }
+  },
+  {
+   "name": "freeze",
+   "files": {
+    "index.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><button onclick=\"while(true){}\">جمّد</button></body></html>"
+   },
+   "pages": [
+    "index.html"
+   ],
+   "out": {
+    "faults": [
+     {
+      "page": "index.html",
+      "text": "الصفحة تتجمد بعد الضغط على «جمّد».",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     }
+    ],
+    "doubts": [],
+    "pressed": 0,
+    "pages": 1,
+    "shots": [
+     "desktop",
+     "phone"
+    ],
+    "marks": {
+     "desktop": {
+      "width": 1366,
+      "n": 1
+     },
+     "phone": {
+      "width": 390,
+      "n": 1
+     }
+    },
+    "offline": false,
+    "unfinished": false
+   }
+  },
+  {
+   "name": "good",
+   "files": {
+    "index.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>متجر</h1><button onclick=\"document.getElementById('x').textContent='تم'\">أضف</button><p id=\"x\">فارغ</p><a href=\"#end\">إلى الأسفل</a><p id=\"end\">نهاية</p><img src=\"assets/a.png\" width=\"40\" height=\"40\"></body></html>",
+    "assets/a.png": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+   },
+   "pages": [
+    "index.html"
+   ],
+   "out": {
+    "faults": [],
+    "doubts": [],
+    "pressed": 4,
+    "pages": 1,
+    "shots": [
+     "desktop",
+     "phone"
+    ],
+    "marks": {
+     "desktop": {
+      "width": 1366,
+      "n": 6
+     },
+     "phone": {
+      "width": 390,
+      "n": 6
+     }
+    },
+    "offline": false,
+    "unfinished": false
+   }
+  },
+  {
+   "name": "module",
+   "files": {
+    "index.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><p>x</p><script type=\"module\" src=\"app.js\"></script></body></html>",
+    "app.js": "document.body.append('y')"
+   },
+   "pages": [
+    "index.html"
+   ],
+   "out": {
+    "faults": [
+     {
+      "page": "index.html",
+      "text": "app.js لا يعمل عند فتح الصفحة مباشرة من الجهاز. ضع الكود في script عادي بدل module، والبيانات داخل الملف بدل fetch.",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     }
+    ],
+    "doubts": [],
+    "pressed": 0,
+    "pages": 1,
+    "shots": [
+     "desktop",
+     "phone"
+    ],
+    "marks": {
+     "desktop": {
+      "width": 1366,
+      "n": 1
+     },
+     "phone": {
+      "width": 390,
+      "n": 1
+     }
+    },
+    "offline": false,
+    "unfinished": false
+   }
+  },
+  {
+   "name": "outside",
+   "files": {
+    "index.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><p>نص</p><script src=\"https://cdn.example.com/lib.js\"></script><script>lib.start()</script><button onclick=\"fetch('https://api.example.com/x')\">اطلب</button><button onclick=\"alert(1)\">نبّه</button></body></html>",
+    ".env": "SECRET=1"
+   },
+   "pages": [
+    "index.html"
+   ],
+   "out": {
+    "faults": [],
+    "doubts": [
+     {
+      "page": "index.html",
+      "text": "خطأ في الكود عند فتح الصفحة: ReferenceError: lib is not defined (سطر 1)",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     },
+     {
+      "page": "index.html",
+      "text": "خطأ في الكود بعد الضغط على «اطلب»: TypeError: Failed to fetch (سطر 1)",
+      "on": [
+       "desktop",
+       "phone"
+      ]
+     }
+    ],
+    "pressed": 4,
+    "pages": 1,
+    "shots": [
+     "desktop",
+     "phone"
+    ],
+    "marks": {
+     "desktop": {
+      "width": 1366,
+      "n": 3
+     },
+     "phone": {
+      "width": 390,
+      "n": 3
+     }
+    },
+    "offline": true,
+    "unfinished": false
+   }
+  }
+ ],
+ "sums": [
+  {
+   "code": "return inputs['a.csv'].split('\\n').map((x) => x * 2).join()",
+   "inputs": {
+    "a.csv": "1\n2\n3"
+   },
+   "out": "2,4,6"
+  },
+  {
+   "code": "return 5",
+   "inputs": {},
+   "out": {
+    "bad": "الكود لم يرجع نصاً (return)"
+   }
+  },
+  {
+   "code": "return ''",
+   "inputs": {},
+   "out": {
+    "bad": "الكود رجع نصاً فارغاً"
+   }
+  },
+  {
+   "code": "throw new Error('خطأ هنا')",
+   "inputs": {},
+   "out": {
+    "bad": "Error: خطأ هنا     at <anonymous>:2:7"
+   }
+  },
+  {
+   "code": "const r = await fetch('https://example.com').then(() => 'opened', () => 'closed'); return r",
+   "inputs": {},
+   "out": "closed"
+  }
+ ]
+}

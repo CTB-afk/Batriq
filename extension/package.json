@@ -1,0 +1,14 @@
+{
+  "name": "batriq-extension",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node build.mjs && node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,63 @@
+import { Palette } from "std-widgets.slint";
+
+export enum Look { system, light, dark }
+
+/// Every colour, size and direction in one place. Nothing else in the app names a colour.
+/// Which side what he writes begins from: its own letters say it, and the window when it has none yet.
+export global Side {
+    pure callback matches(string, string) -> bool;
+    pure callback right(string, bool) -> bool;
+    pure callback blank(string) -> bool; // nothing but spaces
+}
+export global Theme {
+    in-out property <Look> look: Look.system;
+    in-out property <bool> rtl: false;
+    in-out property <bool> calm: false; // the owner asked for no motion
+    in-out property <bool> still: false; // the members change their poses without moving
+    in-out property <float> scale: 1; // how big the words are
+    in-out property <bool> dense; // the rows are closer
+    in-out property <bool> faces: true; // the members are drawn
+    in-out property <string> font: "IBM Plex Sans Arabic";
+    in-out property <string> hue; // his colour for what is picked; empty is blue
+    out property <bool> dark: look == Look.dark || (look == Look.system && Palette.color-scheme == ColorScheme.dark);
+
+    out property <color> page: dark ? #1e1e20 : #ffffff;
+    out property <color> side: dark ? #28282b : #f4f3f1;
+    out property <color> raised: dark ? #2c2c2f : #ffffff;
+    out property <color> well: dark ? #29292c : #f6f5f4;
+    out property <color> line: dark ? #ffffff1a : #0000001a;
+    out property <color> ink: dark ? #f2f2f4 : #1d1d1f;
+    out property <color> soft: dark ? #b9b9bf : #5a5a60;
+    out property <color> faint: dark ? #a5a5ab : #66666c;
+    out property <color> hover: dark ? #ffffff12 : #0000000c;
+    out property <color> press: dark ? #ffffff1f : #00000017;
+    out property <color> pick: dark ? #ffffff1c : #00000014;
+    pure public function hued(name: string) -> color {
+        return name == "violet" ? (dark ? #b79bff : #6b46c8) : name == "teal" ? (dark ? #63cbd0 : #0b6f78) : name == "rose" ? (dark ? #ff9dbb : #b0305f) : name == "graphite" ? (dark ? #c3c8d0 : #4a4f58) : (dark ? #7fb0ff : #1a66dd);
+    }
+    out property <color> accent: hued(hue);
+    out property <color> on-accent: dark ? #1d1d1f : #ffffff;
+    out property <color> good: dark ? #6fd19a : #1a7043;
+    out property <color> warn: dark ? #f0b35c : #8a5000;
+    out property <color> bad: dark ? #ff9087 : #b92a20;
+    out property <color> veil: dark ? #00000080 : #00000038;
+    out property <color> shade: dark ? #00000090 : #00000030;
+
+    out property <length> tiny: 12px * scale; // hours and counts only
+    out property <length> small: 13px * scale;
+    out property <length> ui: 14px * scale; // buttons, fields and lists
+    out property <length> body: 15px * scale; // what is read
+    out property <length> large: 16px * scale;
+    out property <length> title: 22px * scale;
+    out property <length> hero: 30px * scale;
+    out property <length> control: round(34 * scale) * 1px; // a button, a choice, a list
+    out property <length> row: round((dense ? 30 : 34) * scale) * 1px;
+    out property <duration> quick: calm ? 0ms : 140ms;
+    out property <duration> slow: calm ? 0ms : 240ms;
+
+    /// The place of a thing in a row, counted from the side the language starts at.
+    pure public function at(place: int) -> int { return rtl ? -place : place; }
+    pure public function member(who: string) -> color {
+        return who == "claude" ? (dark ? #e79a7c : #a94a27) : who == "chatgpt" ? (dark ? #b4bfcd : #44505f) : who == "gemini" ? (dark ? #8fb1ff : #2a59c8) : ink;
+    }
+}

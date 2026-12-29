@@ -1,0 +1,269 @@
+{
+  "task": {
+    "id": "e7065dc7-2957-4d25-9b5f-32edb7b3693b",
+    "text": "شعار & شعار السعر %} 😀 صور محلياً emoji",
+    "image": null,
+    "preview": false,
+    "contest": true,
+    "solo": true,
+    "at": "2026-12-24T16:42:57.874Z",
+    "status": "running",
+    "why": "",
+    "resumeAt": null,
+    "summary": "",
+    "report": "",
+    "notes": [
+      "الخطة لا تغيّر هذه الملفات لأن صاحب المشروع منعها: about.html"
+    ],
+    "opinions": [
+      {
+        "member": "chatgpt",
+        "text": "#1a2b3c موقع عربي page والمصادر تغيّروا تغيّروا أبداً سريع لا"
+      }
+    ],
+    "heard": [
+      "chatgpt"
+    ],
+    "debate": [],
+    "said": [],
+    "reviews": [],
+    "reviewed": [],
+    "planOk": true,
+    "goals": [],
+    "round": 0,
+    "turns": 5,
+    "cap": 40,
+    "errors": 2,
+    "ended": null,
+    "base": 0,
+    "began": "2026-12-24T16:42:57.880Z",
+    "past": [],
+    "spent": {
+      "chatgpt": {
+        "turns": 4,
+        "in": 5610,
+        "out": 565,
+        "models": [
+          "a"
+        ]
+      }
+    },
+    "needs": [
+      "checkout page",
+      "rtl layout"
+    ],
+    "size": "medium",
+    "small": true,
+    "lifted": [],
+    "skills": [
+      {
+        "id": "base-research-sources",
+        "v": 1,
+        "name": "بحث موثّق بالمصادر",
+        "area": "research",
+        "when": "طلب فيه جمع معلومات أو مقارنة منتجات أو أرقام أو حقائق",
+        "steps": [
+          "اكتب السؤال الذي يجب أن يجيب عنه البحث قبل أن تبدأ",
+          "ابدأ بالمصدر الأصلي: موقع الجهة أو الوثيقة الرسمية، ثم غيره",
+          "اكتب مع كل معلومة مصدرها وتاريخها",
+          "افصل بين ما وجدته في مصدر وما استنتجته أنت",
+          "اذكر ما لم تستطع التأكد منه بوضوح"
+        ],
+        "avoid": [
+          "اختراع رقم أو مصدر أو رابط",
+          "الاعتماد على مصدر واحد في معلومة مهمة"
+        ],
+        "from": "base",
+        "found": null,
+        "at": null,
+        "why": "total كمبيوتر"
+      },
+      {
+        "id": "base-research-compare",
+        "v": 1,
+        "name": "دراسة المنافسين",
+        "area": "research",
+        "when": "مشروع جديد له منافسون أو بدائل موجودة",
+        "steps": [
+          "حدد 3 إلى 5 بدائل قريبة من فكرة المشروع",
+          "قارنها بالمعايير نفسها: لمن، وماذا تقدم، والسعر إن كان معلناً، ونقطة الضعف",
+          "اكتب ما يأخذه المشروع منها وما يتجنبه، مع السبب",
+          "اختم بما يميز المشروع في جملة واحدة"
+        ],
+        "avoid": [
+          "نسخ نصوص المنافس أو تصميمه",
+          "الحكم على منتج لم تطّلع عليه دون ذكر ذلك"
+        ],
+        "from": "base",
+        "found": null,
+        "at": null,
+        "why": "محلياً عربي button"
+      }
+    ],
+    "kit": {
+      "by": null,
+      "out": [],
+      "saw": [],
+      "from": "chatgpt",
+      "done": true
+    },
+    "decisions": [
+      "موقع والمصادر المراجع README raw كلمة",
+      "#1a2b3c 1500 %} items"
+    ],
+    "reqs": [
+      {
+        "id": 1,
+        "text": "سريع جدول واضح سريع التحميل جديد <b>tag</b>",
+        "from": "user",
+        "ok": null,
+        "file": null,
+        "note": ""
+      },
+      {
+        "id": 2,
+        "text": "المتجر page {% موقع جوال والدفع",
+        "from": "user",
+        "ok": null,
+        "file": null,
+        "note": ""
+      },
+      {
+        "id": 3,
+        "text": "%} 😀 صور محلياً emoji",
+        "from": "user",
+        "ok": null,
+        "file": null,
+        "note": ""
+      }
+    ],
+    "agreed": [],
+    "disputes": [],
+    "look": [],
+    "clock": [
+      {
+        "k": "opinion",
+        "m": "chatgpt",
+        "at": "2026-12-24T16:42:57.885Z",
+        "ms": 14,
+        "ok": true,
+        "size": 9962
+      },
+      {
+        "k": "plan",
+        "m": "chatgpt",
+        "at": "2026-12-24T16:42:57.907Z",
+        "ms": 6,
+        "ok": false,
+        "why": "لا أحد في الفريق ينشئ صوراً.",
+        "size": 6498
+      },
+      {
+        "k": "plan",
+        "m": "chatgpt",
+        "at": "2026-12-24T16:42:57.922Z",
+        "ms": 7,
+        "ok": true,
+        "size": 6598
+      },
+      {
+        "k": "plan",
+        "m": "chatgpt",
+        "at": "2026-12-24T16:42:57.937Z",
+        "ms": 6,
+        "ok": false,
+        "why": "الخطة لا تحتوي على أهداف.",
+        "size": 6705
+      }
+    ],
+    "led": {
+      "member": "chatgpt"
+    },
+    "wrong": {
+      "kind": "plan",
+      "why": "الخطة لا تحتوي على أهداف.",
+      "reply": "{,\"summary\":\"الأقساط button كلمة حفظ & رسالة 1500\",\"goals\":[{\"member\":\"chatgpt\",\"title\":\"بالريال سلة\",\"type\":\"file\",\"file\":\"index.html\",\"reads\":[\"data.json\"],\"covers\":[1,2,3],\"needs\":[],\"check\":[\"function جوال\",\"هادئة function const جدول الدقة v1.2\",\"خطأ %} {{x}} سلة {%\"],\"level\":\"light\",\"why\":\"layout قائمة\"},{\"member\":\"chatgpt\",\"title\":\"شعار أبداً لا جديد\",\"type\":\"file\",\"file\":\"app.js\",\"reads\":[\"app.js\"],\"covers\":[1,3],\"needs\":[1],\"check\":[\"كلمة شعار\",\"README accessibility price رسالة README\"],\"why\":\"&\",\"skills\":[\"S1\"]},{\"member\":\"chatgpt\",\"title\":\"items page const\",\"type\":\"file\",\"file\":\"data.json\",\"reads\":[],\"covers\":[1,3],\"needs\":[],\"check\":[\"😀 عربي README جديد زر\",\"تغيّروا سريع جديد raw صور\",\"الطلب جوال والمصادر\"],\"level\":\"light\",\"why\":\"خطأ accessibility\"}],\"answers\":[]}",
+      "by": "chatgpt"
+    },
+    "locked": true
+  },
+  "messages": [
+    {
+      "id": "ac463b6a-6d1c-4ef3-8172-cf6668f49b2a",
+      "from": "user",
+      "text": "شعار & شعار السعر %} 😀 صور محلياً emoji",
+      "at": "2026-12-24T16:42:57.875Z",
+      "image": null,
+      "task": "e7065dc7-2957-4d25-9b5f-32edb7b3693b"
+    },
+    {
+      "id": "4886f9e1-7a07-4dae-b691-f9b06acd51b1",
+      "from": "chatgpt",
+      "text": "#1a2b3c موقع عربي page والمصادر تغيّروا تغيّروا أبداً سريع لا",
+      "at": "2026-12-24T16:42:57.891Z",
+      "task": "e7065dc7-2957-4d25-9b5f-32edb7b3693b"
+    },
+    {
+      "id": "c3562b4b-eb46-4582-add6-0306514b9bb7",
+      "from": "app",
+      "text": "طلب واضح: يبدؤون التنفيذ مباشرة، كل واحد في جزئه، ثم يدققه من لم يكتبه.",
+      "at": "2026-12-24T16:42:57.892Z",
+      "task": "e7065dc7-2957-4d25-9b5f-32edb7b3693b"
+    },
+    {
+      "id": "f912cdc7-3965-4afc-a986-dae76a99a0b5",
+      "from": "app",
+      "text": "منعته في هذه المهمة فقط، وينتهي معها:\n- صور رسالة والمصادر سلة checkout (about.html)",
+      "at": "2026-12-24T16:42:57.894Z",
+      "task": "e7065dc7-2957-4d25-9b5f-32edb7b3693b"
+    },
+    {
+      "id": "6c56f090-0ce1-4d29-84b2-ee048a4167bd",
+      "from": "app",
+      "text": "المهارات في هذه المهمة:\n- بحث موثّق بالمصادر (الإصدار 1): total كمبيوتر\n- دراسة المنافسين (الإصدار 1): محلياً عربي button",
+      "at": "2026-12-24T16:42:57.895Z",
+      "task": "e7065dc7-2957-4d25-9b5f-32edb7b3693b",
+      "learned": true
+    },
+    {
+      "id": "be8c1e75-d2a3-4d3d-8b9a-c67d32319db3",
+      "from": "chatgpt",
+      "text": "سجلت 3 من تفاصيل طلبك. لن أعتبره مكتملاً حتى يثبت كل واحد منها.\n\nقررت بدل أن أسألك:\n- موقع والمصادر المراجع README raw كلمة\n- #1a2b3c 1500 %} items",
+      "at": "2026-12-24T16:42:57.898Z",
+      "task": "e7065dc7-2957-4d25-9b5f-32edb7b3693b",
+      "reqs": [
+        {
+          "text": "سريع جدول واضح سريع التحميل جديد <b>tag</b>",
+          "from": "user"
+        },
+        {
+          "text": "المتجر page {% موقع جوال والدفع",
+          "from": "user"
+        },
+        {
+          "text": "%} 😀 صور محلياً emoji",
+          "from": "user"
+        }
+      ],
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 12,
+        "steps": []
+      }
+    },
+    {
+      "id": "5f76c2df-061d-431b-a691-d4376067f017",
+      "from": "app",
+      "text": "الخطة لمست ملفات منعتها أنت (about.html)، فأعدتها ليغيّروها.",
+      "at": "2026-12-24T16:42:57.928Z",
+      "task": "e7065dc7-2957-4d25-9b5f-32edb7b3693b",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 5,
+        "steps": []
+      }
+    }
+  ]
+}

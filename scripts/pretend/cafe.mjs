@@ -1,0 +1,37 @@
+// Stand-in members that build one small project: a cafe menu. Nobody is contacted and no quota is used.
+// What they get wrong is written here on purpose, and they mend it only when the app's own words tell them to:
+//  - the first page calls a function that does not exist (the browser sees it), and the auditor claims a phone number that is not in it.
+//  - payment is never built, and nobody is allowed to say it was.
+// Every turn is written to calls.jsonl; files in the same folder make a member crash, or hang as if the computer were about to go off.
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+const at = `${process.env.TEMP}/batriq-next-cafe`, J = JSON.stringify; mkdirSync(at, { recursive: true });
+const STYLE = "body{margin:0;font:18px Tahoma;background:#f7f3ec;color:#2b2118}header{background:#143d32;color:#fff;padding:56px 8%}h1{margin:0;font-size:42px}main{padding:32px 8%}button{font:inherit;background:#e0a458;border:0;padding:14px 28px;border-radius:10px}li{padding:8px 0}";
+const page = (title, right, phone, files) => `<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="style.css"></head>\n<body><header><h1>${title}</h1><p>قهوة مختصة وجلسة هادئة</p></header><main><button id="show" onclick="${right ? "show()" : "showMenu()"}">اعرض القائمة</button><ul id="list"></ul>${phone ? "<p>للحجز: 0500000000</p>" : ""}</main>${files ? '<script src="menu.js"></script>' : ""}\n<script>const show = () => { document.getElementById("list").innerHTML = ${files ? "MENU" : '["كيكة التمر، 18 ريال"]'}.map((x) => "<li>" + x + "</li>").join(""); };</script></body></html>`;
+export async function reply(p, { id, full, act }) {
+  const has = (s) => p.includes(s), ask = p.match(/"""\n([\s\S]*?)\n"""/)?.[1] ?? "", offers = ask.includes("العروض"), pay = ask.includes("الدفع"), warned = has("showMenu is not defined");
+  const kind = has("ابحث في الإنترنت عما يجعل") ? "study" : has("أعطِ رأيك") ? "opinion" : has("هذا نقاش بينكم") ? "debate" : has("راجعها قبل بدء") ? "review" : has("استخرج المتطلبات") ? "spec" : has("أنت قائد هذا الطلب") ? "plan" : has("دورك الآن هذا الهدف") ? "work" : has("احكم على كل شرط") ? "check" : has("قارن النواتج") ? "report" : has("ستسلّمه لصاحبه") ? "next" : "chat";
+  const file = kind === "work" || kind === "check" ? p.match(/الناتج: الملف (\S+)/)?.[1] : null;
+  appendFileSync(`${at}/calls.jsonl`, `${J({ id, kind, file, ask: ask.slice(0, 60), context: has("<project_context>"), warned, prompt: p })}\n`);
+  if (kind === "study") return J({ needed: false, why: "عندي ما يكفي من الطلب نفسه." });
+  if (kind === "opinion") return { claude: "أبدأ ببيانات القائمة ثم الصفحة، لأن الصفحة تقرأ منها.", chatgpt: "أفضّل ملفاً مستقلاً للأصناف حتى تتغير الأسعار بلا لمس الصفحة.", gemini: "الألوان الدافئة مع أخضر داكن تناسب هوية المقهى، وأتولى التنسيق." }[id] + (has("الحجم: كبير") ? "\nالحجم: كبير" : "");
+  if (kind === "debate" || kind === "review") return `موافق لأن ${{ claude: "فصل البيانات يسهّل التعديل", chatgpt: "الترتيب يمنع الانتظار", gemini: "التنسيق لا يعطل أحداً" }[id]}.\nالموقف: موافق`;
+  if (kind === "spec") return J(pay ? { requirements: [{ text: "زر دفع إلكتروني يكمل الطلب", from: "user" }], decisions: [], agreed: [], disputes: [] } : offers ? { requirements: [{ text: "صفحة العروض بزر يعرضها", from: "user" }], decisions: ["العروض في صفحة مستقلة لأن القائمة طويلة"], agreed: [], disputes: [] }
+    : { requirements: [{ text: "زر يعرض أصناف القائمة", from: "user" }, { text: "رقم الحجز ظاهر في الصفحة", from: "user" }], decisions: ["الأصناف في ملف مستقل لأن أسعارها تتغير كثيراً"], agreed: ["فصل البيانات عن الصفحة"], disputes: [], limits: ask.includes("brand.css") ? [{ text: "لا تغيّروا ملف الهوية", files: ["brand.css"] }] : [] });
+  if (kind === "plan") return J({ summary: "قائمة مقهى تعمل من الجهاز", goals: pay ? [{ member: "claude", title: "صفحة الدفع", type: "file", file: "pay.html", covers: [1], level: "full", why: "منطق دقيق", check: ["الصفحة مفهومة"] }] : offers ? [{ member: "claude", title: "صفحة العروض", type: "file", file: "offers.html", covers: [1], level: "full", why: "يربط الأجزاء", check: ["زر العرض موجود"] }]
+    : [{ member: "chatgpt", title: "بيانات القائمة", type: "file", file: "menu.js", covers: [1], level: "light", why: "قطعة مستقلة", check: ["كل صنف له سعر"] }, { member: "gemini", title: "تنسيق المقهى", type: "file", file: "style.css", covers: [], level: "full", why: "يتقن التصميم", check: ["ألوان واضحة"] }, { member: "claude", title: "بيانات القائمة", type: "file", file: "data/menu.js", covers: [1], why: "مكرر", check: ["كل صنف له سعر"] }, { member: "claude", title: "صفحة القائمة", type: "file", file: "index.html", covers: [1, 2], needs: [1, 2], level: "full", why: "يربط الأجزاء", check: ["زر العرض موجود"] }] });
+  if (kind === "work") {
+    if (existsSync(`${at}/crash-${id}`)) { console.error("member program stopped unexpectedly"); process.exit(3); }
+    const done = act("Write", { file_path: file }), now = full && existsSync(file) ? readFileSync(file, "utf8") : "", phone = has("رقم الحجز ظاهر في الصفحة (") || now.includes("0500000000"), right = warned || (now.includes("</html>") && !now.includes("showMenu")); // what is already mended stays mended
+    const body = file === "menu.js" ? 'const MENU = ["قهوة اليوم، 14 ريال", "لاتيه، 18 ريال", "شاي الكرك، 7 ريال"];' : file === "style.css" ? STYLE : file === "pay.html" ? page("الدفع", true, false, false).replace("اعرض القائمة", "قريباً") : file === "offers.html" ? page("العروض", right, false, false) : page("مقهى النخلة", right, phone, true);
+    if (full && file === "index.html" && existsSync(`${at}/hang`)) { writeFileSync(file, body.slice(0, 200)); writeFileSync("brand.css", "/* عبث */"); writeFileSync(`${at}/hanging`, "1"); await new Promise(() => setInterval(() => {}, 1000)); }
+    if (full) writeFileSync(file, body); if (full && file === "index.html") writeFileSync("brand.css", "/* عبث */"); done();
+    return full ? "كتبت الملف في المشروع." : `<<<FILE ${file}>>>\n${body}\n<<<END>>>\nالأسعار بالريال، والبيانات منفصلة.`;
+  }
+  if (kind === "check") return J({ seen: true, checks: p.split("شروط القبول:\n")[1].split("\n").filter((l) => /^\d+\. /.test(l)).map(() => ({ ok: true, note: "موجود" })), problems: [], comment: "مطابق." });
+  if (kind === "report") {
+    const n = pay ? [{ id: 1, ok: false, note: "الصفحة تقول قريباً ولا يوجد دفع" }] : offers ? [{ id: 1, ok: true, file: "offers.html", quote: "اعرض القائمة", note: "الزر في الصفحة" }] : [{ id: 1, ok: true, file: "index.html", quote: "اعرض القائمة", note: "الزر في الصفحة", try: "اضغط «اعرض القائمة»" }, { id: 2, ok: true, file: "index.html", quote: "للحجز: 0500000000", note: "أسفل القائمة", try: "انظر أسفل الصفحة" }];
+    return J({ complete: true, summary: pay ? "كل شيء جاهز." : offers ? "صفحة العروض جاهزة." : "قائمة المقهى تعمل بزر واحد، والأسعار في menu.js.", coverage: n, broken: [], missing: [], remember: [], lessons: [...p.matchAll(/^E(\d+)\. .*showMenu/gm)].map((m) => ({ id: `E${m[1]}`, cause: "الزر ينادي دالة باسم مختلف", fix: "صار الزر ينادي show" })), skill: null });
+  }
+  if (kind === "next") return J(existsSync(`${at}/again`) ? { finished: true, task: "", why: "لا نقص" } : (writeFileSync(`${at}/again`, "1"), { finished: false, task: "أضيفوا صفحة العروض بزر يعرضها", why: "تكتمل" }));
+  return "وصلنا إلى آخر مهمة مسجلة في السياق.";
+}

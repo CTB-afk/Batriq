@@ -1,0 +1,1 @@
+try { const did = async () => { document.dispatchEvent(new Event("batriq-copied")); }; Object.defineProperty(navigator, "clipboard", { value: { writeText: did, write: did, readText: async () => "", read: async () => [] } }); const run = document.execCommand.bind(document); document.execCommand = (c, ...a) => (/^(copy|cut)$/i.test(c) ? (did(), true) : run(c, ...a)); } catch {}

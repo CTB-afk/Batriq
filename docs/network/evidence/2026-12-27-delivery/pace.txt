@@ -1,0 +1,6 @@
+1 members 60 things (1240, 640) x1: step 0.0/0.0 ms, draw 2.6/3.2 ms, names 6 in 0.0 ms, drawn 60
+3 members 60 things (1240, 640) x1: step 0.0/0.0 ms, draw 3.3/3.9 ms, names 18 in 0.0 ms, drawn 60
+3 members 1000 things (1440, 760) x1: step 0.0/0.0 ms, draw 10.0/11.0 ms, names 18 in 0.0 ms, drawn 999
+3 members 10000 things (1440, 760) x1: step 0.1/0.1 ms, draw 11.6/12.5 ms, names 18 in 0.0 ms, drawn 1260
+3 members 10000 things (1440, 760) x3: step 0.2/0.2 ms, draw 17.3/28.0 ms, names 5 in 0.1 ms, drawn 4500
+10 members 10000 things (1920, 940) x1: step 0.1/0.2 ms, draw 12.0/13.1 ms, names 59 in 0.2 ms, drawn 1530

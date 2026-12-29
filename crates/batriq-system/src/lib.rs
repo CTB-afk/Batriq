@@ -1,0 +1,36 @@
+//! What touches the computer: the members' own programs, the hidden browser, the internet, and Windows itself. The engine only knows what comes back.
+#![deny(unsafe_code)]
+pub mod addon;
+pub mod api;
+pub mod awake;
+pub mod browser;
+pub mod cli;
+pub mod connect;
+pub mod dev;
+pub mod ear;
+pub mod files;
+pub mod inbox;
+pub mod keyed;
+pub mod load;
+pub mod mcp;
+pub mod mouth;
+pub mod office;
+pub mod parcel;
+pub mod picture;
+pub mod programs;
+pub mod quiz;
+pub mod reckon;
+pub mod run;
+pub mod setup;
+pub mod shell;
+pub mod ship;
+pub mod shut;
+pub mod signin;
+pub mod suites;
+pub mod trial;
+pub mod update;
+pub mod usage;
+pub mod vault;
+pub mod web;
+pub mod win;
+pub use win::online;

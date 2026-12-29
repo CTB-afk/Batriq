@@ -1,0 +1,45 @@
+{
+  "v": 2,
+  "id": "f03276bc-1a46-4f48-9603-48111a2c0d1b",
+  "title": "مشروع · شات 2",
+  "folder": "C:\\Users\\ctbafk\\AppData\\Local\\Temp\\mjl-YO9AQo\\project",
+  "team": [
+    "claude",
+    "chatgpt",
+    "gemini"
+  ],
+  "created": "2026-12-24T16:42:59.985Z",
+  "updated": "2026-12-24T16:43:00.014Z",
+  "messages": [
+    {
+      "id": "cffd4127-4575-40a4-8413-a9034094836d",
+      "from": "app",
+      "text": "استلم الفريق المشروع: يقررون ويكملون وحدهم. ما أوقفته أنت يبقى متوقفاً.",
+      "at": "2026-12-24T16:42:59.993Z"
+    },
+    {
+      "id": "657a03de-14fc-4889-9e3b-a61e68134629",
+      "from": "app",
+      "text": "أوقفتهم، ورجع القرار لك.",
+      "at": "2026-12-24T16:43:00.012Z",
+      "work": {
+        "by": "claude",
+        "n": 0,
+        "ms": 4,
+        "steps": []
+      }
+    }
+  ],
+  "chat": [],
+  "turn": null,
+  "side": [],
+  "waiting": [],
+  "tasks": [],
+  "made": [],
+  "pictures": 0,
+  "dev": null,
+  "awaySince": "2026-12-24T16:42:59.992Z",
+  "auto": false,
+  "rounds": 0,
+  "slips": 1
+}

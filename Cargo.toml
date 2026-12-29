@@ -1,0 +1,22 @@
+[workspace]
+resolver = "3"
+members = ["desktop", "crates/*"]
+
+[workspace.package]
+version = "3.0.0"
+edition = "2024"
+publish = false
+
+[profile.dev]
+opt-level = 1
+# enough to name the line of a fault, and the tests are linked much sooner
+debug = "line-tables-only"
+# the screens are generated code, and nothing in it is worth waiting for while building
+[profile.dev.package.batriq-desktop]
+opt-level = 0
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+[profile.release]
+lto = "thin"
+strip = true

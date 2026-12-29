@@ -1,0 +1,1485 @@
+{
+  "v": 2,
+  "id": "17d88333-dc34-4267-9ac3-583f648b7012",
+  "title": "مشروع",
+  "folder": "C:\\Users\\ctbafk\\AppData\\Local\\Temp\\mjl-kIcF35\\project",
+  "team": [
+    "chatgpt"
+  ],
+  "created": "2026-12-24T16:42:57.870Z",
+  "updated": "2026-12-24T16:42:58.973Z",
+  "messages": [
+    {
+      "id": "baa786d9-21eb-429b-8150-b2de0b41c7b1",
+      "from": "app",
+      "text": "تعثّر دور ChatGPT: لا أحد في الفريق ينشئ صوراً.",
+      "at": "2026-12-24T16:42:57.914Z",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 5,
+        "steps": []
+      }
+    },
+    {
+      "id": "c58beefe-2964-4b5a-964e-fdea09a81ea9",
+      "from": "app",
+      "text": "تعثّر دور ChatGPT: الخطة لا تحتوي على أهداف.",
+      "at": "2026-12-24T16:42:57.944Z",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 5,
+        "steps": []
+      }
+    },
+    {
+      "id": "3d0fee99-e392-4316-b50f-b699e0d4777e",
+      "from": "app",
+      "text": "تعثّر دور ChatGPT: تأخر",
+      "at": "2026-12-24T16:42:58.007Z",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 7,
+        "steps": []
+      }
+    },
+    {
+      "id": "c15ccd97-a032-4b01-8eeb-09ac8cb54ce0",
+      "from": "app",
+      "text": "تعثّر دور ChatGPT: لا أحد في الفريق ينشئ صوراً.",
+      "at": "2026-12-24T16:42:58.042Z",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 5,
+        "steps": []
+      }
+    },
+    {
+      "id": "10cbc513-c649-4ef3-995c-5e57fcef0012",
+      "from": "chatgpt",
+      "text": "1500 layout خط",
+      "at": "2026-12-24T16:42:58.104Z",
+      "checks": [
+        {
+          "need": "قائمة \"quoted\" المنتجات layout #1a2b3c الأقساط",
+          "ok": true,
+          "note": "المنتجات الشراء color button"
+        },
+        {
+          "need": "كلمة {% الدقة خطأ البيانات items",
+          "ok": false,
+          "note": "1500 index.html ألوان"
+        }
+      ]
+    },
+    {
+      "id": "e8d7a845-4106-4d40-a058-6c186bedf091",
+      "from": "app",
+      "text": "تعثّر دور ChatGPT: انقطع الاتصال",
+      "at": "2026-12-24T16:42:58.185Z",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 5,
+        "steps": []
+      }
+    },
+    {
+      "id": "45f31bb1-732c-442a-bd07-abfc1a6af12d",
+      "from": "user",
+      "text": "{{x}} المنتجات الأقساط والمصادر لا خط مفهومة زر <b>tag</b>",
+      "at": "2026-12-24T16:42:58.241Z",
+      "image": null,
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94"
+    },
+    {
+      "id": "f2413335-ecc0-40da-826c-e92f6785e2a1",
+      "from": "chatgpt",
+      "text": "تغيّروا السعر 1500 والمصادر ألوان السعر هادئة",
+      "at": "2026-12-24T16:42:58.261Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 5,
+        "steps": []
+      }
+    },
+    {
+      "id": "17eee128-95f1-4fb4-aca7-3cbe3b62ad07",
+      "from": "chatgpt",
+      "text": "بحثت ورجعت بهذه المعلومات:\n- جوال واضح مفهومة 😀 %} (open.example.io)\n\n😀 header.js emoji صفحة جدول خط",
+      "at": "2026-12-24T16:42:58.286Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "study": true,
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 13,
+        "steps": []
+      }
+    },
+    {
+      "id": "e7af7704-e92d-4de8-be0b-58021dd9531d",
+      "from": "app",
+      "text": "جمعوا 1 معلومات من 1 مواقع. فتحنا المصادر وتأكدنا: 0 وجدنا نصها في الصفحة، و1 انفتحت وما لقينا النص حرفياً. شلنا 1 لأن رابطها ما يعمل أو نصها ما يصلح.",
+      "at": "2026-12-24T16:42:58.297Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "study": true,
+      "learned": false
+    },
+    {
+      "id": "b6483f13-c3b5-4e2f-b4ca-fa345915d020",
+      "from": "app",
+      "text": "منعته في هذه المهمة فقط، وينتهي معها:\n- #1a2b3c سلة v1.2 صفحة {{x}}",
+      "at": "2026-12-24T16:42:58.317Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94"
+    },
+    {
+      "id": "2304eed0-1593-4a54-a2a5-c08e0ca587b0",
+      "from": "app",
+      "text": "المهارات في هذه المهمة:\n- صفحة عربية واضحة (الإصدار 1): price قائمة",
+      "at": "2026-12-24T16:42:58.318Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "learned": true
+    },
+    {
+      "id": "95d25289-3c9d-4738-826a-2fbef9d6127a",
+      "from": "chatgpt",
+      "text": "سجلت 2 من تفاصيل طلبك، وأضفت 2 يحتاجها المشروع ليكتمل. لن أعتبره مكتملاً حتى يثبت كل واحد منها.",
+      "at": "2026-12-24T16:42:58.319Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "reqs": [
+        {
+          "text": "كمبيوتر عربي أبداً صفحة",
+          "from": "team"
+        },
+        {
+          "text": "accessibility الطلب",
+          "from": "team"
+        },
+        {
+          "text": "header.js {% %} الأقساط",
+          "from": "user"
+        },
+        {
+          "text": "مفهومة زر <b>tag</b>",
+          "from": "user"
+        }
+      ],
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 12,
+        "steps": []
+      }
+    },
+    {
+      "id": "1b3bb567-a98d-4d8c-ae04-0d8dcb0af1b7",
+      "from": "chatgpt",
+      "text": "items محلياً قائمة المراجع 😀",
+      "at": "2026-12-24T16:42:58.335Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "plan": [
+        {
+          "member": "chatgpt",
+          "title": "الدقة البيانات واضح مفهومة"
+        },
+        {
+          "member": "chatgpt",
+          "title": "بالريال حفظ"
+        },
+        {
+          "member": "chatgpt",
+          "title": "{{x}} الأقساط \"quoted\" items"
+        }
+      ],
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 5,
+        "steps": []
+      }
+    },
+    {
+      "id": "3e4bb536-23e0-472a-a88b-8902a59d8a9a",
+      "from": "app",
+      "text": "استلم الفريق المشروع: يقررون ويكملون وحدهم. ما أوقفته أنت يبقى متوقفاً.",
+      "at": "2026-12-24T16:42:58.355Z"
+    },
+    {
+      "id": "8bfce9df-c5e9-4092-823a-f3b9c44eff52",
+      "from": "chatgpt",
+      "text": "جديد #1a2b3c هادئة سلة 2026 جوال total التحميل",
+      "at": "2026-12-24T16:42:58.389Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "file": "drafts/74608f61-v1-about.html",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 18,
+        "steps": []
+      }
+    },
+    {
+      "id": "fb3a3743-809a-451c-9a84-792d54438528",
+      "from": "chatgpt",
+      "text": "قبلت «الدقة البيانات واضح مفهومة». خطأ عربي 1500 والدفع لا",
+      "at": "2026-12-24T16:42:58.418Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "checks": [
+        {
+          "need": "المنتجات ألوان",
+          "ok": true,
+          "note": "السعر"
+        },
+        {
+          "need": "زر سريع color المراجع checkout",
+          "ok": true,
+          "note": "index.html حفظ حفظ شعار"
+        }
+      ],
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 12,
+        "steps": []
+      }
+    },
+    {
+      "id": "19aa970b-9bdb-41d0-8027-3f9ae0221e18",
+      "from": "chatgpt",
+      "text": "color raw المنتجات items والمصادر أبداً",
+      "at": "2026-12-24T16:42:58.461Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "file": "drafts/93bf0d73-v1-docs__report.md",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 22,
+        "steps": []
+      }
+    },
+    {
+      "id": "2e637cad-8f07-4cdd-b684-4cba5d3c1873",
+      "from": "chatgpt",
+      "text": "قبلت «بالريال حفظ». والدفع v1.2 \"quoted\" raw أبداً <b>tag</b>",
+      "at": "2026-12-24T16:42:58.494Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "checks": [
+        {
+          "need": "checkout ألوان function & عالية",
+          "ok": true,
+          "note": "رسالة"
+        },
+        {
+          "need": "accessibility سريع responsive responsive",
+          "ok": true,
+          "note": ""
+        },
+        {
+          "need": "accessibility index.html هادئة v1.2 بالريال الشراء",
+          "ok": true,
+          "note": "accessibility"
+        }
+      ],
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 11,
+        "steps": []
+      }
+    },
+    {
+      "id": "0d667945-87f5-4cd3-9923-fe075e335023",
+      "from": "app",
+      "text": "وصل إلى الحد",
+      "at": "2026-12-24T16:42:58.539Z",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 20,
+        "steps": []
+      }
+    },
+    {
+      "id": "073be46f-6132-4afd-a255-22a8a02a798a",
+      "from": "app",
+      "text": "نكمل من آخر نقطة محفوظة: خلص 2 من 3، وما ينعاد منها شيء.\nفحصنا ملفات المشروع قبل ما نكمل، وكلها موجودة.",
+      "at": "2026-12-24T16:42:58.572Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "resumed": true
+    },
+    {
+      "id": "3526960c-b6fd-454f-bd5d-9550f3ddde3c",
+      "from": "chatgpt",
+      "text": "البيانات صور التحميل page",
+      "at": "2026-12-24T16:42:58.613Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "file": "drafts/0f58c2fe-v1-data.json",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 22,
+        "steps": []
+      }
+    },
+    {
+      "id": "64777505-85aa-47f2-a0ec-e1096e4a8f82",
+      "from": "chatgpt",
+      "text": "قبلت «{{x}} الأقساط \"quoted\" items». خط accessibility شعار",
+      "at": "2026-12-24T16:42:58.647Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "checks": [
+        {
+          "need": "const checkout كمبيوتر",
+          "ok": true,
+          "note": "زر"
+        }
+      ],
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 13,
+        "steps": []
+      }
+    },
+    {
+      "id": "8d63d73d-392f-494f-916d-00703588c31a",
+      "from": "app",
+      "text": "النسخة الأولى جاهزة، وتقدر تفتحها الآن. التدقيق مستمر، وإن طلع عيب يصلحونه.",
+      "at": "2026-12-24T16:42:58.662Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "usable": true
+    },
+    {
+      "id": "c29709b4-37d6-4bea-bda0-94cf8501fab0",
+      "from": "chatgpt",
+      "text": "المتجر items جديد %} header.js layout خطأ emoji صور emoji {%",
+      "at": "2026-12-24T16:42:58.688Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "report": true,
+      "coverage": [
+        {
+          "id": 1,
+          "text": "كمبيوتر عربي أبداً صفحة",
+          "from": "team",
+          "ok": true,
+          "file": "docs/report.md",
+          "note": "emoji",
+          "try": "color",
+          "quote": "# هادئة والمصادر"
+        },
+        {
+          "id": 2,
+          "text": "accessibility الطلب",
+          "from": "team",
+          "ok": true,
+          "file": "data.json",
+          "note": "بالريال شعار كمبيوتر كلمة",
+          "try": "2026 سريع",
+          "quote": "{\"a\":\"جديد button حفظ المنتجات خطأ الأقساط total items funct"
+        },
+        {
+          "id": 3,
+          "text": "header.js {% %} الأقساط",
+          "from": "user",
+          "ok": true,
+          "file": "about.html",
+          "note": "header.js عالية {{x}}",
+          "try": "",
+          "quote": "موقع واضح  tag  2026 المتجر البيانات والدفع README index.htm"
+        },
+        {
+          "id": 4,
+          "text": "مفهومة زر <b>tag</b>",
+          "from": "user",
+          "ok": true,
+          "file": "data.json",
+          "note": "جديد total &",
+          "try": "واضح أبداً header.js موقع",
+          "quote": "{\"a\":\"جديد button حفظ المنتجات خطأ الأقساط total items funct"
+        }
+      ],
+      "files": [
+        "about.html",
+        "docs/report.md",
+        "data.json"
+      ],
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 14,
+        "steps": []
+      }
+    },
+    {
+      "id": "20906b85-2637-4a28-a203-6c991e5c83f4",
+      "from": "app",
+      "text": "ما سلّمناه كمشروع جاهز. الذي منع التسليم:\n- تحقق 4 من 4 متطلباً: المدقق يقول إن العمل ما اكتمل.\n- الممنوعات ما انمسّت (#1a2b3c سلة v1.2 صفحة {{x}})",
+      "at": "2026-12-24T16:42:58.718Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "gate": true
+    },
+    {
+      "id": "398b4281-0e98-42ae-b384-248abba06e61",
+      "from": "chatgpt",
+      "text": "قائمة الشراء والمصادر بالريال\n\nالسبب: عالية زر raw والدفع page التحميل",
+      "at": "2026-12-24T16:42:58.740Z",
+      "image": null,
+      "task": "8ca585c6-e560-4486-bfaa-516811b544a2",
+      "chosen": true
+    },
+    {
+      "id": "e9e3632c-2b7e-4fc7-89ba-f0efd8b28a98",
+      "from": "app",
+      "text": "رجعنا لخبراتنا قبل ما نبدأ، ولقينا ما يفيد في: «مشروع».",
+      "at": "2026-12-24T16:42:58.753Z",
+      "task": "8ca585c6-e560-4486-bfaa-516811b544a2",
+      "learned": true,
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 27,
+        "steps": []
+      }
+    },
+    {
+      "id": "a32fc681-d4cf-43a4-80fd-d6f31f846a89",
+      "from": "chatgpt",
+      "text": "<b>tag</b> المراجع والدفع المنتجات ألوان <b>tag</b> عربي كلمة جديد index.html const",
+      "at": "2026-12-24T16:42:58.770Z",
+      "task": "8ca585c6-e560-4486-bfaa-516811b544a2"
+    },
+    {
+      "id": "f4a0a2f8-61de-4694-954b-92f864e27c6b",
+      "from": "app",
+      "text": "طلب صغير: ينفذه واحد ويراجعه غيره، بدون نقاش طويل.",
+      "at": "2026-12-24T16:42:58.771Z",
+      "task": "8ca585c6-e560-4486-bfaa-516811b544a2"
+    },
+    {
+      "id": "88c0a787-edc3-4680-978c-751ded4557d1",
+      "from": "app",
+      "text": "المهارات في هذه المهمة:\n- بحث موثّق بالمصادر (الإصدار 1): أقرب المهارات لكلمات الطلب",
+      "at": "2026-12-24T16:42:58.772Z",
+      "task": "8ca585c6-e560-4486-bfaa-516811b544a2",
+      "learned": true
+    },
+    {
+      "id": "8bc835cc-4590-4c14-9e52-8212342d2ccc",
+      "from": "chatgpt",
+      "text": "سجلت 1 من تفاصيل طلبك. لن أعتبره مكتملاً حتى يثبت كل واحد منها.",
+      "at": "2026-12-24T16:42:58.773Z",
+      "task": "8ca585c6-e560-4486-bfaa-516811b544a2",
+      "reqs": [
+        {
+          "text": "قائمة الشراء والمصادر بالريال",
+          "from": "user"
+        }
+      ]
+    },
+    {
+      "id": "9472c7f3-99e8-49d3-bd61-49e741ab2e17",
+      "from": "chatgpt",
+      "text": "سلة والدفع price price emoji لا موقع",
+      "at": "2026-12-24T16:42:58.774Z",
+      "task": "8ca585c6-e560-4486-bfaa-516811b544a2",
+      "plan": [
+        {
+          "member": "chatgpt",
+          "title": "color الدقة قائمة"
+        },
+        {
+          "member": "chatgpt",
+          "title": "كمبيوتر <b>tag</b> زر موقع"
+        },
+        {
+          "member": "chatgpt",
+          "title": "%} README accessibility color مفهومة"
+        }
+      ],
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 16,
+        "steps": []
+      }
+    },
+    {
+      "id": "4539723d-3190-40a1-921e-d8fc7b99b6da",
+      "from": "app",
+      "text": "تعثّر دور ChatGPT: لم يكتب app.js في المشروع.",
+      "at": "2026-12-24T16:42:58.825Z",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 30,
+        "steps": []
+      }
+    },
+    {
+      "id": "886892c6-ab12-4cde-aff0-66e710cd6898",
+      "from": "chatgpt",
+      "text": "items #1a2b3c",
+      "at": "2026-12-24T16:42:58.869Z",
+      "task": "8ca585c6-e560-4486-bfaa-516811b544a2",
+      "file": "drafts/97900848-v1-app.js",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 21,
+        "steps": []
+      }
+    },
+    {
+      "id": "d370e9fd-710d-4d2a-8705-443a5e6a3267",
+      "from": "chatgpt",
+      "text": "أبداً README",
+      "at": "2026-12-24T16:42:58.921Z",
+      "task": "8ca585c6-e560-4486-bfaa-516811b544a2",
+      "file": "drafts/1290f010-v1-about.html",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 25,
+        "steps": []
+      }
+    }
+  ],
+  "chat": [],
+  "turn": null,
+  "side": [],
+  "waiting": [],
+  "tasks": [
+    {
+      "id": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "text": "{{x}} المنتجات الأقساط والمصادر لا خط مفهومة زر <b>tag</b>",
+      "image": null,
+      "preview": true,
+      "solo": true,
+      "at": "2026-12-24T16:42:58.240Z",
+      "status": "attention",
+      "why": "",
+      "resumeAt": null,
+      "summary": "items محلياً قائمة المراجع 😀",
+      "report": "المتجر items جديد %} header.js layout خطأ emoji صور emoji {%",
+      "notes": [],
+      "opinions": [
+        {
+          "member": "chatgpt",
+          "text": "تغيّروا السعر 1500 والمصادر ألوان السعر هادئة"
+        }
+      ],
+      "heard": [
+        "chatgpt"
+      ],
+      "debate": [],
+      "said": [],
+      "reviews": [],
+      "reviewed": [],
+      "planOk": true,
+      "goals": [
+        {
+          "id": "74608f61-2275-463f-a95d-f1f0f677d3ef",
+          "member": "chatgpt",
+          "covers": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "light": false,
+          "why": "صفحة",
+          "title": "الدقة البيانات واضح مفهومة",
+          "type": "file",
+          "file": "about.html",
+          "reads": [],
+          "needs": [],
+          "check": [
+            "المنتجات ألوان",
+            "زر سريع color المراجع checkout"
+          ],
+          "by": "chatgpt",
+          "status": "done",
+          "tries": 0,
+          "errors": 0,
+          "problems": [],
+          "draft": "drafts/74608f61-v1-about.html",
+          "checks": [
+            {
+              "need": "المنتجات ألوان",
+              "ok": true,
+              "note": "السعر"
+            },
+            {
+              "need": "زر سريع color المراجع checkout",
+              "ok": true,
+              "note": "index.html حفظ حفظ شعار"
+            }
+          ],
+          "checkedBy": "chatgpt",
+          "how": {
+            "member": "chatgpt",
+            "left": null,
+            "effort": null,
+            "model": null,
+            "why": "صفحة"
+          },
+          "also": [],
+          "note": "جديد #1a2b3c هادئة سلة 2026 جوال total التحميل",
+          "kept": []
+        },
+        {
+          "id": "93bf0d73-8011-453e-b6e2-e36fb720e3cc",
+          "member": "chatgpt",
+          "covers": [
+            1
+          ],
+          "light": false,
+          "why": "",
+          "title": "بالريال حفظ",
+          "type": "file",
+          "file": "docs/report.md",
+          "reads": [
+            "about.html"
+          ],
+          "needs": [
+            "74608f61-2275-463f-a95d-f1f0f677d3ef"
+          ],
+          "check": [
+            "checkout ألوان function & عالية",
+            "accessibility سريع responsive responsive",
+            "accessibility index.html هادئة v1.2 بالريال الشراء"
+          ],
+          "by": "chatgpt",
+          "status": "done",
+          "tries": 0,
+          "errors": 0,
+          "problems": [],
+          "draft": "drafts/93bf0d73-v1-docs__report.md",
+          "checks": [
+            {
+              "need": "checkout ألوان function & عالية",
+              "ok": true,
+              "note": "رسالة"
+            },
+            {
+              "need": "accessibility سريع responsive responsive",
+              "ok": true,
+              "note": ""
+            },
+            {
+              "need": "accessibility index.html هادئة v1.2 بالريال الشراء",
+              "ok": true,
+              "note": "accessibility"
+            }
+          ],
+          "checkedBy": "chatgpt",
+          "how": {
+            "member": "chatgpt",
+            "left": null,
+            "effort": null,
+            "model": null,
+            "why": ""
+          },
+          "also": [],
+          "note": "color raw المنتجات items والمصادر أبداً",
+          "kept": [
+            {
+              "id": "S1",
+              "ok": true,
+              "note": "<b>tag</b> عربي"
+            }
+          ]
+        },
+        {
+          "id": "0f58c2fe-b7d4-4a2d-8021-f3564bc8209c",
+          "member": "chatgpt",
+          "covers": [
+            1,
+            3
+          ],
+          "light": true,
+          "why": "items المراجع",
+          "title": "{{x}} الأقساط \"quoted\" items",
+          "type": "file",
+          "file": "data.json",
+          "reads": [],
+          "needs": [
+            "93bf0d73-8011-453e-b6e2-e36fb720e3cc"
+          ],
+          "check": [
+            "const checkout كمبيوتر"
+          ],
+          "by": "chatgpt",
+          "status": "done",
+          "tries": 0,
+          "errors": 0,
+          "problems": [],
+          "draft": "drafts/0f58c2fe-v1-data.json",
+          "checks": [
+            {
+              "need": "const checkout كمبيوتر",
+              "ok": true,
+              "note": "زر"
+            }
+          ],
+          "checkedBy": "chatgpt",
+          "how": {
+            "member": "chatgpt",
+            "left": null,
+            "effort": "low",
+            "model": null,
+            "why": "items المراجع"
+          },
+          "also": [],
+          "note": "البيانات صور التحميل page",
+          "kept": []
+        }
+      ],
+      "round": 0,
+      "turns": 12,
+      "cap": 40,
+      "errors": 0,
+      "ended": "2026-12-24T16:42:58.717Z",
+      "base": 2,
+      "began": "2026-12-24T16:42:58.245Z",
+      "past": [],
+      "spent": {
+        "chatgpt": {
+          "turns": 11,
+          "in": 10728,
+          "out": 847,
+          "models": [
+            "b"
+          ]
+        }
+      },
+      "needs": [
+        "checkout page",
+        "rtl layout"
+      ],
+      "size": "large",
+      "clock": [
+        {
+          "k": "opinion",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.255Z",
+          "ms": 7,
+          "ok": true,
+          "size": 9726
+        },
+        {
+          "k": "study",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.272Z",
+          "ms": 15,
+          "ok": true,
+          "size": 3343
+        },
+        {
+          "k": "spec",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.304Z",
+          "ms": 16,
+          "ok": true,
+          "size": 6125
+        },
+        {
+          "k": "plan",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.329Z",
+          "ms": 7,
+          "ok": true,
+          "size": 6154
+        },
+        {
+          "k": "work",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.367Z",
+          "ms": 23,
+          "ok": true,
+          "g": "74608f61-2275-463f-a95d-f1f0f677d3ef",
+          "size": 4457
+        },
+        {
+          "k": "check",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.403Z",
+          "ms": 16,
+          "ok": true,
+          "g": "74608f61-2275-463f-a95d-f1f0f677d3ef",
+          "size": 4179
+        },
+        {
+          "k": "work",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.436Z",
+          "ms": 26,
+          "ok": true,
+          "g": "93bf0d73-8011-453e-b6e2-e36fb720e3cc",
+          "size": 4866
+        },
+        {
+          "k": "check",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.480Z",
+          "ms": 15,
+          "ok": true,
+          "g": "93bf0d73-8011-453e-b6e2-e36fb720e3cc",
+          "size": 4625
+        },
+        {
+          "k": "work",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.515Z",
+          "ms": 22,
+          "ok": false,
+          "g": "0f58c2fe-b7d4-4a2d-8021-f3564bc8209c",
+          "why": "وصل إلى الحد",
+          "size": 5086
+        },
+        {
+          "k": "work",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.588Z",
+          "ms": 26,
+          "ok": true,
+          "g": "0f58c2fe-b7d4-4a2d-8021-f3564bc8209c",
+          "size": 5086
+        },
+        {
+          "k": "check",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.631Z",
+          "ms": 17,
+          "ok": true,
+          "g": "0f58c2fe-b7d4-4a2d-8021-f3564bc8209c",
+          "size": 4712
+        },
+        {
+          "k": "report",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.671Z",
+          "ms": 18,
+          "ok": true,
+          "size": 8971
+        }
+      ],
+      "study": {
+        "heard": [
+          "chatgpt"
+        ],
+        "found": [
+          {
+            "text": "جوال واضح مفهومة 😀 %}",
+            "url": "https://open.example.io/e",
+            "state": "open",
+            "at": "2026-12-24T16:42:58.281Z",
+            "title": "صفحة 25",
+            "site": "open.example.io",
+            "by": "chatgpt"
+          }
+        ],
+        "advice": [
+          {
+            "by": "chatgpt",
+            "text": "😀 header.js emoji صفحة جدول خط"
+          }
+        ],
+        "unknown": [],
+        "lost": 1,
+        "dead": 0,
+        "share": {
+          "chatgpt": [
+            "الأساس العلمي والمعايير الرسمية: ما تقوله الجهات الرسمية والمراجع والأبحاث في هذا المجال، والأنظمة التي تنطبق",
+            "أفضل الأمثلة الموجودة: منتجات أو مشاريع مشابهة ناجحة، وكيف يعمل بها المحترفون الآن، وما الذي يجعلها جيدة",
+            "ما يفشل وما ينساه الناس: أخطاء شائعة، وشكاوى مستخدمين، ومخاطر وأمان، وما يحتاجه المستخدم الحقيقي"
+          ]
+        }
+      },
+      "studied": true,
+      "led": {
+        "member": "chatgpt"
+      },
+      "lifted": [],
+      "skills": [
+        {
+          "id": "base-design-page",
+          "v": 1,
+          "name": "صفحة عربية واضحة",
+          "area": "design",
+          "when": "تصميم صفحة ويب أو شاشة تطبيق يستخدمها الناس بالعربية",
+          "steps": [
+            "اجعل الاتجاه من اليمين لليسار في html نفسه، والأرقام واللاتيني في مكانها الصحيح",
+            "عنوان واحد يقول ما هذه الصفحة، وزر رئيسي واحد لأهم فعل",
+            "صمم للجوال أولاً: عرض 390 بلا تمرير أفقي، وأزرار لا تقل عن 44 بكسل",
+            "تباين النص مع خلفيته 4.5 إلى 1 على الأقل",
+            "صمم الحالات كلها: فارغة، وتحميل، وخطأ، ونجاح"
+          ],
+          "avoid": [
+            "أكثر من زر رئيسي في الشاشة الواحدة",
+            "نص فوق صورة بلا خلفية تجعله مقروءاً"
+          ],
+          "from": "base",
+          "found": null,
+          "at": null,
+          "why": "price قائمة"
+        }
+      ],
+      "kit": {
+        "by": null,
+        "out": [],
+        "saw": [],
+        "from": "chatgpt",
+        "done": true
+      },
+      "decisions": [],
+      "reqs": [
+        {
+          "id": 1,
+          "text": "كمبيوتر عربي أبداً صفحة",
+          "from": "team",
+          "ok": true,
+          "file": "docs/report.md",
+          "note": "emoji",
+          "try": "color",
+          "quote": "# هادئة والمصادر"
+        },
+        {
+          "id": 2,
+          "text": "accessibility الطلب",
+          "from": "team",
+          "ok": true,
+          "file": "data.json",
+          "note": "بالريال شعار كمبيوتر كلمة",
+          "try": "2026 سريع",
+          "quote": "{\"a\":\"جديد button حفظ المنتجات خطأ الأقساط total items funct"
+        },
+        {
+          "id": 3,
+          "text": "header.js {% %} الأقساط",
+          "from": "user",
+          "ok": true,
+          "file": "about.html",
+          "note": "header.js عالية {{x}}",
+          "try": "",
+          "quote": "موقع واضح  tag  2026 المتجر البيانات والدفع README index.htm"
+        },
+        {
+          "id": 4,
+          "text": "مفهومة زر <b>tag</b>",
+          "from": "user",
+          "ok": true,
+          "file": "data.json",
+          "note": "جديد total &",
+          "try": "واضح أبداً header.js موقع",
+          "quote": "{\"a\":\"جديد button حفظ المنتجات خطأ الأقساط total items funct"
+        }
+      ],
+      "agreed": [],
+      "disputes": [],
+      "planner": "chatgpt",
+      "holds": [
+        {
+          "at": "2026-12-24T16:42:58.343Z",
+          "why": "تنتظر موافقتك على الخطة.",
+          "ms": 17
+        },
+        {
+          "at": "2026-12-24T16:42:58.561Z",
+          "why": "وصل إلى الحد يكملون وحدهم الخميس 8:12 م إن بقي التطبيق مفتوحاً.",
+          "ms": 12
+        }
+      ],
+      "usable": "2026-12-24T16:42:58.661Z",
+      "self": [
+        "docs/report.md",
+        "data.json",
+        "about.html"
+      ],
+      "helper": null,
+      "auditor": "chatgpt",
+      "broken": [
+        "#1a2b3c سلة v1.2 صفحة {{x}}"
+      ],
+      "ran": [],
+      "missed": {},
+      "complete": false,
+      "gate": {
+        "pass": false,
+        "at": "2026-12-24T16:42:58.716Z",
+        "auditor": "chatgpt",
+        "helper": null,
+        "items": [
+          {
+            "key": "reqs",
+            "ok": false,
+            "text": "تحقق 4 من 4 متطلباً",
+            "note": "المدقق يقول إن العمل ما اكتمل.",
+            "list": []
+          },
+          {
+            "key": "files",
+            "ok": true,
+            "text": "الملفات المسلّمة موجودة وسليمة",
+            "note": "",
+            "list": []
+          },
+          {
+            "key": "other",
+            "ok": null,
+            "text": "راجع العمل غير كاتبه",
+            "note": "ما في الفريق عضو آخر يعمل وحده، فالكاتب راجع نفسه.",
+            "list": [
+              "الدقة البيانات واضح مفهومة",
+              "بالريال حفظ",
+              "{{x}} الأقساط \"quoted\" items"
+            ]
+          },
+          {
+            "key": "trial",
+            "ok": null,
+            "text": "تجربة الصفحات مقفلة في هذا التشغيل",
+            "note": "",
+            "list": []
+          },
+          {
+            "key": "limits",
+            "ok": false,
+            "text": "الممنوعات ما انمسّت",
+            "note": "",
+            "list": [
+              "#1a2b3c سلة v1.2 صفحة {{x}}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "8ca585c6-e560-4486-bfaa-516811b544a2",
+      "text": "قائمة الشراء والمصادر بالريال",
+      "image": null,
+      "from": "chatgpt",
+      "preview": false,
+      "solo": true,
+      "at": "2026-12-24T16:42:58.739Z",
+      "status": "running",
+      "why": "",
+      "resumeAt": null,
+      "summary": "سلة والدفع price price emoji لا موقع",
+      "report": "",
+      "notes": [],
+      "opinions": [
+        {
+          "member": "chatgpt",
+          "text": "<b>tag</b> المراجع والدفع المنتجات ألوان <b>tag</b> عربي كلمة جديد index.html const"
+        }
+      ],
+      "heard": [
+        "chatgpt"
+      ],
+      "debate": [],
+      "said": [],
+      "reviews": [],
+      "reviewed": [],
+      "planOk": true,
+      "goals": [
+        {
+          "id": "97900848-7018-4fda-9057-c04e1496867f",
+          "member": "chatgpt",
+          "covers": [
+            1
+          ],
+          "light": false,
+          "skills": [
+            "S1"
+          ],
+          "why": "الطلب 1500 items \"quoted\"",
+          "title": "color الدقة قائمة",
+          "type": "file",
+          "file": "app.js",
+          "reads": [],
+          "needs": [],
+          "check": [
+            "page جديد لا price"
+          ],
+          "by": "chatgpt",
+          "status": "done",
+          "tries": 0,
+          "errors": 1,
+          "problems": [],
+          "draft": "drafts/97900848-v1-app.js",
+          "checks": [],
+          "checkedBy": null,
+          "how": {
+            "member": "chatgpt",
+            "left": null,
+            "effort": null,
+            "model": null,
+            "why": "الطلب 1500 items \"quoted\""
+          },
+          "also": [],
+          "note": "items #1a2b3c",
+          "unseen": true
+        },
+        {
+          "id": "1290f010-f35a-48be-900d-55b992260b2d",
+          "member": "chatgpt",
+          "covers": [
+            1
+          ],
+          "light": false,
+          "why": "layout price البيانات",
+          "title": "كمبيوتر <b>tag</b> زر موقع",
+          "type": "file",
+          "file": "about.html",
+          "reads": [],
+          "needs": [],
+          "check": [
+            "الأقساط header.js السعر",
+            "المنتجات جدول items",
+            "2026 المراجع محلياً بالريال layout صفحة"
+          ],
+          "by": "chatgpt",
+          "status": "done",
+          "tries": 0,
+          "errors": 0,
+          "problems": [],
+          "draft": "drafts/1290f010-v1-about.html",
+          "checks": [],
+          "checkedBy": null,
+          "how": {
+            "member": "chatgpt",
+            "left": null,
+            "effort": null,
+            "model": null,
+            "why": "layout price البيانات"
+          },
+          "also": [],
+          "note": "أبداً README",
+          "unseen": true
+        },
+        {
+          "id": "1d6cbaf5-7c08-4a3b-ac3d-39d2eaca5edc",
+          "member": "chatgpt",
+          "covers": [
+            1
+          ],
+          "light": false,
+          "why": "الدقة الأقساط",
+          "title": "%} README accessibility color مفهومة",
+          "type": "file",
+          "file": "style.css",
+          "reads": [],
+          "needs": [],
+          "check": [
+            "الشعار صور صفحة &",
+            "خطأ %} v1.2 والمصادر"
+          ],
+          "by": null,
+          "status": "todo",
+          "tries": 0,
+          "errors": 0,
+          "problems": [],
+          "draft": null,
+          "checks": [],
+          "checkedBy": null,
+          "how": {
+            "member": "chatgpt",
+            "left": null,
+            "effort": null,
+            "model": null,
+            "why": "الدقة الأقساط"
+          },
+          "also": []
+        }
+      ],
+      "round": 0,
+      "turns": 5,
+      "cap": 40,
+      "errors": 0,
+      "ended": null,
+      "base": 5,
+      "began": "2026-12-24T16:42:58.743Z",
+      "past": [
+        {
+          "id": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+          "title": "مشروع",
+          "mine": true,
+          "text": "{{x}} المنتجات الأقساط والمصادر لا خط مفهومة زر <b>tag</b>",
+          "decisions": [],
+          "errors": [],
+          "result": {
+            "done": false,
+            "goals": [
+              3,
+              3
+            ],
+            "first": 3,
+            "reqs": [
+              4,
+              4
+            ],
+            "tried": false,
+            "faults": 0,
+            "pressed": 0,
+            "slips": 0
+          }
+        }
+      ],
+      "spent": {
+        "chatgpt": {
+          "turns": 4,
+          "in": null,
+          "out": null,
+          "models": []
+        }
+      },
+      "size": "small",
+      "small": true,
+      "lifted": [],
+      "skills": [
+        {
+          "id": "base-research-sources",
+          "v": 1,
+          "name": "بحث موثّق بالمصادر",
+          "area": "research",
+          "when": "طلب فيه جمع معلومات أو مقارنة منتجات أو أرقام أو حقائق",
+          "steps": [
+            "اكتب السؤال الذي يجب أن يجيب عنه البحث قبل أن تبدأ",
+            "ابدأ بالمصدر الأصلي: موقع الجهة أو الوثيقة الرسمية، ثم غيره",
+            "اكتب مع كل معلومة مصدرها وتاريخها",
+            "افصل بين ما وجدته في مصدر وما استنتجته أنت",
+            "اذكر ما لم تستطع التأكد منه بوضوح"
+          ],
+          "avoid": [
+            "اختراع رقم أو مصدر أو رابط",
+            "الاعتماد على مصدر واحد في معلومة مهمة"
+          ],
+          "from": "base",
+          "found": null,
+          "at": null,
+          "why": "أقرب المهارات لكلمات الطلب"
+        }
+      ],
+      "kit": {
+        "by": null,
+        "out": [],
+        "saw": [],
+        "from": "chatgpt",
+        "done": true
+      },
+      "decisions": [],
+      "reqs": [
+        {
+          "id": 1,
+          "text": "قائمة الشراء والمصادر بالريال",
+          "from": "user",
+          "ok": null,
+          "file": null,
+          "note": ""
+        }
+      ],
+      "agreed": [],
+      "disputes": [],
+      "look": [
+        "v1.2 مفهومة"
+      ],
+      "planner": "chatgpt",
+      "direct": true,
+      "clock": [
+        {
+          "k": "opinion",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.757Z",
+          "ms": 18,
+          "ok": true,
+          "size": 11024
+        },
+        {
+          "k": "work",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.792Z",
+          "ms": 32,
+          "ok": false,
+          "g": "97900848-7018-4fda-9057-c04e1496867f",
+          "why": "لم يكتب app.js في المشروع.",
+          "size": 4309
+        },
+        {
+          "k": "work",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.845Z",
+          "ms": 26,
+          "ok": true,
+          "g": "97900848-7018-4fda-9057-c04e1496867f",
+          "size": 4668
+        },
+        {
+          "k": "work",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.895Z",
+          "ms": 29,
+          "ok": true,
+          "g": "1290f010-f35a-48be-900d-55b992260b2d",
+          "size": 4726
+        },
+        {
+          "k": "work",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:42:58.951Z",
+          "ms": 21,
+          "ok": false,
+          "g": "1d6cbaf5-7c08-4a3b-ac3d-39d2eaca5edc",
+          "why": "أوقفته أنت.",
+          "size": 4971
+        }
+      ]
+    }
+  ],
+  "made": [
+    {
+      "file": "data.json",
+      "draft": "drafts/kept/7072847c489be2aa89094f8919134b9e.json",
+      "backup": null,
+      "by": "chatgpt",
+      "title": "الطلب بالريال {%",
+      "at": "2026-12-24T16:42:58.078Z"
+    },
+    {
+      "file": "data.json",
+      "draft": "drafts/kept/4113d95a5a12ccd916ad4ed59eaa6704.json",
+      "backup": "drafts/kept/7072847c489be2aa89094f8919134b9e.json",
+      "by": "chatgpt",
+      "title": "الطلب بالريال {%",
+      "at": "2026-12-24T16:42:58.137Z"
+    },
+    {
+      "file": "about.html",
+      "draft": "drafts/kept/8e92667e9335fb8c19407a477bbd61ff.html",
+      "backup": null,
+      "by": "chatgpt",
+      "title": "الدقة البيانات واضح مفهومة",
+      "at": "2026-12-24T16:42:58.385Z"
+    },
+    {
+      "file": "docs/report.md",
+      "draft": "drafts/kept/671cc6cf853cbe3d67a3e3c04f3204c9.md",
+      "backup": null,
+      "by": "chatgpt",
+      "title": "بالريال حفظ",
+      "at": "2026-12-24T16:42:58.456Z"
+    },
+    {
+      "file": "data.json",
+      "draft": "drafts/kept/d9bb45d462dcec50595f5de44984a31a.json",
+      "backup": "drafts/kept/4113d95a5a12ccd916ad4ed59eaa6704.json",
+      "by": "chatgpt",
+      "title": "{{x}} الأقساط \"quoted\" items",
+      "at": "2026-12-24T16:42:58.610Z"
+    },
+    {
+      "file": "app.js",
+      "draft": "drafts/kept/a40ad265b9f2c18af5c40bb050736bb0.js",
+      "backup": null,
+      "by": "chatgpt",
+      "title": "color الدقة قائمة",
+      "at": "2026-12-24T16:42:58.867Z"
+    },
+    {
+      "file": "about.html",
+      "draft": "drafts/kept/9c000a329f0a1f10164a14ef8242787f.html",
+      "backup": "drafts/kept/8e92667e9335fb8c19407a477bbd61ff.html",
+      "by": "chatgpt",
+      "title": "كمبيوتر <b>tag</b> زر موقع",
+      "at": "2026-12-24T16:42:58.917Z"
+    }
+  ],
+  "pictures": 0,
+  "rounds": 1,
+  "good": {
+    "made": 2,
+    "at": "2026-12-24T16:42:58.221Z",
+    "kind": "gate"
+  },
+  "limits": [
+    {
+      "id": "6e8e69b0-3b4d-4f50-b8d0-14750d720d22",
+      "text": "\"quoted\" سريع هادئة 😀 1500",
+      "files": [],
+      "at": "2026-12-24T16:42:58.021Z",
+      "task": "e7065dc7-2957-4d25-9b5f-32edb7b3693b",
+      "only": "e7065dc7-2957-4d25-9b5f-32edb7b3693b"
+    },
+    {
+      "id": "c0dc3e4c-728b-4081-b208-8f65c0863f1b",
+      "text": "#1a2b3c سلة v1.2 صفحة {{x}}",
+      "files": [],
+      "at": "2026-12-24T16:42:58.316Z",
+      "task": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+      "only": "55dfbc61-69c3-492a-bbf2-28d8a587ec94"
+    },
+    {
+      "id": "84b9af6b-2a82-481f-b111-058c0b64eb79",
+      "text": "جدول سريع price index.html button",
+      "files": [
+        "data.json"
+      ],
+      "at": "2026-12-24T16:42:58.811Z"
+    }
+  ],
+  "kit": {
+    "list": [
+      {
+        "id": "base-research-sources",
+        "name": "بحث موثّق بالمصادر",
+        "from": "base",
+        "why": "أقرب المهارات لكلمات الطلب",
+        "at": "2026-12-24T16:42:57.896Z",
+        "by": null
+      },
+      {
+        "id": "base-research-compare",
+        "name": "دراسة المنافسين",
+        "from": "base",
+        "why": "محلياً عربي button",
+        "at": "2026-12-24T16:42:57.897Z",
+        "by": null
+      },
+      {
+        "id": "base-design-page",
+        "name": "صفحة عربية واضحة",
+        "from": "base",
+        "why": "price قائمة",
+        "at": "2026-12-24T16:42:58.031Z",
+        "by": null
+      },
+      {
+        "id": "base-code-build",
+        "name": "كود يعمل من أول فتح",
+        "from": "base",
+        "why": "</material>",
+        "at": "2026-12-24T16:42:58.032Z",
+        "by": null
+      }
+    ],
+    "out": []
+  },
+  "awaySince": "2026-12-24T16:42:58.354Z",
+  "awayTask": "55dfbc61-69c3-492a-bbf2-28d8a587ec94",
+  "auto": true,
+  "slips": 0,
+  "hints": [
+    {
+      "id": "342f0bd2-0442-49f5-8da3-8c005e50acdb",
+      "text": "v1.2 مفهومة كمبيوتر الأقساط الطلب المنتجات",
+      "all": false,
+      "by": "chatgpt"
+    }
+  ]
+}

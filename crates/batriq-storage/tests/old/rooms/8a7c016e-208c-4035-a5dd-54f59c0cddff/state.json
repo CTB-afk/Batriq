@@ -1,0 +1,878 @@
+{
+  "v": 2,
+  "id": "8a7c016e-208c-4035-a5dd-54f59c0cddff",
+  "title": "مشروع",
+  "folder": "C:\\Users\\ctbafk\\AppData\\Local\\Temp\\mjl-fAwhpV\\project",
+  "team": [
+    "chatgpt",
+    "gemini"
+  ],
+  "created": "2026-12-24T16:43:02.801Z",
+  "updated": "2026-12-24T16:43:03.309Z",
+  "messages": [
+    {
+      "id": "f2444835-5a96-48e1-81b9-8bb28a1e6ace",
+      "from": "user",
+      "text": "2026 البيانات جوال <b>tag</b> responsive لا",
+      "at": "2026-12-24T16:43:02.806Z",
+      "image": null,
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f"
+    },
+    {
+      "id": "ab3c09f3-d2c7-43a7-a336-2523406a4310",
+      "from": "chatgpt",
+      "text": "خطأ والدفع صور جدول والدفع سريع الأقساط هادئة 😀 function المنتجات {% const <b>tag</b> مفهومة موقع total page زر الأقساط",
+      "at": "2026-12-24T16:43:02.833Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f"
+    },
+    {
+      "id": "019834d5-02c8-4e2f-a111-d67df48aa12d",
+      "from": "app",
+      "text": "طلب صغير: ينفذه واحد ويراجعه غيره، بدون نقاش طويل.",
+      "at": "2026-12-24T16:43:02.834Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f"
+    },
+    {
+      "id": "33dc7d0d-5ecd-4e4f-bd08-463fa1747749",
+      "from": "app",
+      "text": "المهارات في هذه المهمة:\n- بيانات المستخدم والأمان (الإصدار 1): أقرب المهارات لكلمات الطلب\n- خصوصية وحقوق المحتوى (الإصدار 1): أقرب المهارات لكلمات الطلب",
+      "at": "2026-12-24T16:43:02.835Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "learned": true
+    },
+    {
+      "id": "6e70c69f-8fe9-4bef-801f-784bf428de42",
+      "from": "chatgpt",
+      "text": "سجلت 1 من تفاصيل طلبك، وأضفت 1 يحتاجها المشروع ليكتمل. لن أعتبره مكتملاً حتى يثبت كل واحد منها.\n\nقررت بدل أن أسألك:\n- responsive تغيّروا style.css checkout & رسالة\n- %} button الطلب قائمة",
+      "at": "2026-12-24T16:43:02.838Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "reqs": [
+        {
+          "text": "2026 البيانات جوال <b>tag</b> responsive لا",
+          "from": "user"
+        },
+        {
+          "text": "جوال <b>tag</b> responsive لا",
+          "from": "team"
+        }
+      ]
+    },
+    {
+      "id": "a969c3ab-2762-4508-8383-20b8d981ef31",
+      "from": "app",
+      "text": "شلنا من الخطة عملاً مكرراً: «البيانات emoji».",
+      "at": "2026-12-24T16:43:02.839Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f"
+    },
+    {
+      "id": "94dc1140-1f3d-4cd0-9ca6-7637edf5ad1b",
+      "from": "chatgpt",
+      "text": "حفظ عربي",
+      "at": "2026-12-24T16:43:02.840Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "plan": [
+        {
+          "member": "chatgpt",
+          "title": "البيانات emoji"
+        },
+        {
+          "member": "gemini",
+          "title": "😀 الطلب الشراء ألوان color"
+        }
+      ]
+    },
+    {
+      "id": "4598fe83-debf-4a43-a5c1-b9d4e539face",
+      "from": "app",
+      "text": "كل واحد عرف شغله:\n- ChatGPT: about.html\n- Gemini: 😀 الطلب الشراء ألوان color",
+      "at": "2026-12-24T16:43:02.841Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "shares": true,
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 15,
+        "steps": []
+      }
+    },
+    {
+      "id": "286c975e-a4a0-4024-9599-0db7b750f490",
+      "from": "chatgpt",
+      "text": "ألوان <b>tag</b> responsive الطلب حفظ",
+      "at": "2026-12-24T16:43:02.884Z",
+      "re": [
+        "gemini"
+      ],
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 6,
+        "steps": []
+      }
+    },
+    {
+      "id": "43d189c8-bde8-4535-a608-d057f0cd4a83",
+      "from": "user",
+      "text": "المراجع والدفع",
+      "at": "2026-12-24T16:43:02.890Z",
+      "to": [
+        "chatgpt",
+        "gemini"
+      ],
+      "image": null
+    },
+    {
+      "id": "8ceba677-3887-4cec-9fdb-55f8a5eb6de1",
+      "from": "chatgpt",
+      "text": "تغيّروا 1500 كلمة accessibility color",
+      "at": "2026-12-24T16:43:02.901Z",
+      "about": null,
+      "ask": "43d189c8-bde8-4535-a608-d057f0cd4a83",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 6,
+        "steps": []
+      }
+    },
+    {
+      "id": "d9cd8660-49df-494f-9e40-fdf5538ede98",
+      "from": "gemini",
+      "text": "2026 موقع color سلة خطأ المتجر تغيّروا صور",
+      "at": "2026-12-24T16:43:02.912Z",
+      "about": null,
+      "ask": "43d189c8-bde8-4535-a608-d057f0cd4a83",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 6,
+        "steps": []
+      }
+    },
+    {
+      "id": "21359f90-acdf-4f8f-b3d1-04b4c98ca8d1",
+      "from": "chatgpt",
+      "text": "جدول color ألوان حفظ",
+      "at": "2026-12-24T16:43:02.959Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "file": "drafts/5142973c-v1-about.html"
+    },
+    {
+      "id": "aa2a160d-b324-4251-a831-0e8b6d5f7898",
+      "from": "app",
+      "text": "«البيانات emoji» يحتاج تعديلاً.\n- الصفحة تشير إلى ملف غير موجود: style.css",
+      "at": "2026-12-24T16:43:02.961Z",
+      "checks": [],
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 19,
+        "steps": []
+      }
+    },
+    {
+      "id": "abfaaf84-8ea3-462f-a1b3-cd6ed9cd4e1c",
+      "from": "app",
+      "text": "تعثّر دور Gemini: تعذر",
+      "at": "2026-12-24T16:43:02.988Z",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 35,
+        "steps": []
+      }
+    },
+    {
+      "id": "650c31b6-720b-4693-8b85-89ceee0fe67e",
+      "from": "gemini",
+      "text": "أنشأت «😀 الطلب الشراء ألوان color».",
+      "at": "2026-12-24T16:43:03.002Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "image": "drafts/8e50fa5b-v1.png",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 7,
+        "steps": []
+      }
+    },
+    {
+      "id": "9a8f5154-c279-4781-b309-c97b06adfa73",
+      "from": "app",
+      "text": "تعثّر دور ChatGPT: انقطع التعديل قبل نهايته.",
+      "at": "2026-12-24T16:43:03.014Z",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 35,
+        "steps": []
+      }
+    },
+    {
+      "id": "938b9c06-d996-4efc-99f2-e835db3d654e",
+      "from": "chatgpt",
+      "text": "ألوان خطأ responsive index.html emoji items",
+      "at": "2026-12-24T16:43:03.043Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "file": "drafts/5142973c-v2-about.html",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 14,
+        "steps": []
+      }
+    },
+    {
+      "id": "f0decf9e-2a66-4554-891d-b60ee86b3cbb",
+      "from": "chatgpt",
+      "text": "قبلت «😀 الطلب الشراء ألوان color». كمبيوتر كلمة 1500 color",
+      "at": "2026-12-24T16:43:03.064Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "checks": [
+        {
+          "need": "\"quoted\" function الطلب emoji والمصادر",
+          "ok": true,
+          "note": ""
+        },
+        {
+          "need": "التحميل \"quoted\" كلمة والدفع كلمة",
+          "ok": true,
+          "note": "v1.2 emoji"
+        }
+      ],
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 10,
+        "steps": []
+      }
+    },
+    {
+      "id": "d8029f86-b4b2-4d91-ac26-e2f3dd2d557b",
+      "from": "app",
+      "text": "لم تُجرَّب الصفحة: تعثّرت التجربة قبل أن تكتمل. افتح الصفحة وجرّبها بنفسك.",
+      "at": "2026-12-24T16:43:03.075Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "trial": true,
+      "shots": {}
+    },
+    {
+      "id": "11ba2927-798c-41ba-b111-9b3576ce15f9",
+      "from": "app",
+      "text": "النسخة الأولى جاهزة، وتقدر تفتحها الآن. التدقيق مستمر، وإن طلع عيب يصلحونه.",
+      "at": "2026-12-24T16:43:03.079Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "usable": true
+    },
+    {
+      "id": "1c5f4631-03b5-4964-a572-a4bce3d97ea3",
+      "from": "chatgpt",
+      "text": "دققت ما كتبه Gemini، لأنه لا يكفي أن يدقق شغله بنفسه: تحقق 1 من 1.",
+      "at": "2026-12-24T16:43:03.126Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f"
+    },
+    {
+      "id": "7fc98a51-fc0e-42a3-9ba3-1183c689ece4",
+      "from": "app",
+      "text": "اقترح Gemini مهارة جديدة، ولم أعرضه عليك: المهارة تحتاج اسماً ومجالاً ومتى تُستخدم وخطوة واحدة على الأقل..",
+      "at": "2026-12-24T16:43:03.127Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "learned": true,
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 9,
+        "steps": []
+      }
+    },
+    {
+      "id": "dd7b39c7-61e3-46ad-a8f2-9538c4fc48b6",
+      "from": "gemini",
+      "text": "بالريال <b>tag</b> خطأ 😀 مفهومة المنتجات items جدول",
+      "at": "2026-12-24T16:43:03.128Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "report": true,
+      "coverage": [
+        {
+          "id": 1,
+          "text": "2026 البيانات جوال <b>tag</b> responsive لا",
+          "from": "user",
+          "ok": true,
+          "file": "about.html",
+          "note": "التحميل أبداً",
+          "try": "سلة كمبيوتر v1.2 خطأ",
+          "quote": "const responsive style.css responsive جدول عربي style.css st"
+        },
+        {
+          "id": 2,
+          "text": "جوال <b>tag</b> responsive لا",
+          "from": "team",
+          "ok": true,
+          "file": "about.html",
+          "note": "😀 كلمة </material>",
+          "try": "الشعار شعار جدول",
+          "quote": "const responsive style.css responsive جدول عربي style.css st"
+        }
+      ],
+      "files": [
+        "about.html",
+        "icons/cart.png"
+      ]
+    },
+    {
+      "id": "0ed984da-4d24-4449-8a1a-68e0edb2546f",
+      "from": "app",
+      "text": "ما سلّمناه كمشروع جاهز. الذي منع التسليم:\n- ما انجرّب بالتشغيل: تعثّرت التجربة قبل أن تكتمل. افتح الصفحة وجرّبها بنفسك.",
+      "at": "2026-12-24T16:43:03.135Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "gate": true
+    },
+    {
+      "id": "3dd93383-c62b-476b-8998-3f05799f1061",
+      "from": "app",
+      "text": "أزلت about.html من المشروع، ونسخته محفوظة في ملفات المجلس.",
+      "at": "2026-12-24T16:43:03.139Z"
+    },
+    {
+      "id": "6e3e1dcf-37e1-4322-9d76-47935f386d90",
+      "from": "app",
+      "text": "ألغيت المهمة. ما خلص منها باقٍ في المشروع (2 من 2).",
+      "at": "2026-12-24T16:43:03.143Z",
+      "task": "2dd160cc-2f51-4c35-a48e-743144ddd92f"
+    },
+    {
+      "id": "4985e240-157e-4fff-b8cd-847982eb17be",
+      "from": "user",
+      "text": "{% emoji price عربي ألوان",
+      "at": "2026-12-24T16:43:03.146Z",
+      "to": [
+        "chatgpt",
+        "gemini"
+      ],
+      "image": null
+    },
+    {
+      "id": "71e9f7cd-eddd-4f3a-b18b-dce61b94e4da",
+      "from": "chatgpt",
+      "text": "v1.2 خطأ جوال v1.2 شعار responsive جديد والدفع README &",
+      "at": "2026-12-24T16:43:03.157Z",
+      "about": null,
+      "ask": "4985e240-157e-4fff-b8cd-847982eb17be",
+      "work": {
+        "by": "chatgpt",
+        "n": 0,
+        "ms": 6,
+        "steps": []
+      }
+    },
+    {
+      "id": "a8c49cbd-93ea-4a33-bdc4-44ac804dbf40",
+      "from": "gemini",
+      "text": "items color المراجع قائمة {{x}} v1.2\n<<<FILE x.md>>>\ntotal <b>tag</b> ألوان المتجر emoji %} items style.css جوال زر عالية\nخطأ كمبيوتر شعار الأقساط عربي التحميل السعر موقع\nv1.2 محلياً {{x}} محلياً\nالمراجع موقع layout جديد والمصادر price accessibility & \"quoted\" كلمة layout </material>\nأبداً layout شعار header.js زر\nعربي كلمة تغيّروا والمصادر عربي 1500 قائمة v1.2 صور\nهادئة رسالة محلياً \"quoted\" checkout التحميل page المنتجات الطلب حفظ & الشراء {%\nالأقساط سلة 2026\nREADME items والمصادر كلمة emoji & التحميل زر محلياً const لا\n& 😀 README 1500 خط محلياً color button header.js\n& صور المنتجات 2026 جدول\nالمنتجات 😀 layout & موقع واضح صفحة رسالة\n<b>tag</b> التحميل style.css قائمة color والدفع صفحة raw total خط بالريال واضح عالية الشعار\nواضح عربي responsive README color style.css ألوان style.css\nصور 😀 المنتجات حفظ صور const سريع\n#1a2b3c كمبيوتر جدول\nraw عالية responsive مفهومة هادئة v1.2 السعر emoji ألوان\ncheckout الشعار تغيّروا خطأ لا السعر سلة البيانات README المنتجات {%\nكلمة السعر 2026 خطأ %} الشراء التحميل كمبيوتر جديد\nheader.js README المنتجات كلمة لا color\nبالريال index.html README raw خطأ\nكلمة محلياً صفحة </material> عربي خطأ كمبيوتر لا صفحة page التحميل الشراء محلياً صفحة\nfunction واضح كمبيوتر الدقة الأقساط البيانات زر محلياً layout\nكمبيوتر والدفع header.js {% حفظ زر الشعار README page\nشعار سلة سريع عالية\nصور شعار README كمبيوتر 1500\nالمنتجات <b>tag</b> سلة كلمة صفحة style.css\nهادئة محلياً layout أبداً price سريع </material> function\nخطأ function هادئة\nالدقة الطلب سلة 2026 تغيّروا checkout color #1a2b3c شعار واضح accessibility سريع\nالشعار style.css items index.html ألوان index.html checkout المتجر\nكمبيوتر الطلب & لا {% 1500 accessibility 1500 index.html\nجوال %} مفهومة جديد {% v1.2 </material>\nالمراجع عالية جوال لا </material> </material> التحميل const\nجوال %} جديد\nالشعار والمصادر عالية خط\nألوان <b>tag</b> {{x}} زر const رسالة زر التحميل items 1500 خطأ صفحة صور\nزر الدقة مفهومة\nألوان أبداً جدول #1a2b3c والدفع جوال index.html والمصادر\naccessibility الشراء هادئة 1500\nمحلياً تغيّروا سلة page button 😀 مفهومة\ncheckout والمصادر 2026 الطلب \"quoted\" سريع قائمة خطأ accessibility <b>tag</b> button سريع\ncolor المراجع header.js عربي 😀 v1.2 price v1.2\nالشراء صفحة المراجع\n& index.html صفحة زر الطلب total raw header.js خطأ المتجر حفظ ألوان\nالتحميل الدقة \"quoted\" style.css سلة responsive 😀 2026 const items كلمة accessibility\nالسعر كلمة </material> كلمة صور checkout المتجر عربي accessibility v1.2 واضح موقع v1.2 {%\nزر تغيّروا محلياً\nألوان لا #1a2b3c accessibility price واضح {% %}\nخط سلة {% خط <b>tag</b> \"quoted\" موقع المراجع total\nالمنتجات التحميل total لا لا كمبيوتر\n<b>tag</b> <b>tag</b> responsive checkout <b>tag</b> function index.html واضح {{x}} موقع\n😀 function total أبداً ألوان تغيّروا محلياً جديد {{x}} header.js المتجر checkout الطلب عالية\nبالريال كمبيوتر 1500 page هادئة </material> accessibility {{x}} سلة\n{% header.js بالريال تغيّروا \"quoted\" جدول\nالسعر function تغيّروا جديد موقع checkout raw\nحفظ {{x}} \"quoted\" #1a2b3c صفحة جديد خط\nالشعار %} خطأ README رسالة index.html كلمة index.html لا والدفع ألوان والمصادر لا\nv1.2 function عالية\n%} style.css \"quoted\" color {{x}} price جدول\nخطأ جديد emoji {% سريع كمبيوتر {% مفهومة المتجر %} شعار والمصادر الشراء checkout\nلا 1500 😀 جديد const صفحة خط README 1500 page total\nمحلياً عالية موقع مفهومة README رسالة أبداً هادئة سريع كمبيوتر\nraw جدول والدفع شعار %} const عالية\nالشراء {% README\nindex.html رسالة خط accessibility البيانات 2026 price شعار\nهادئة </material> 2026 جديد موقع function لا total color\n</material> page جدول محلياً واضح button %} خط بالريال accessibility عالية README total layout\nraw كمبيوتر أبداً المتجر\n%} README const \"quoted\"\nREADME سلة التحميل 2026\nسريع سلة layout function صفحة \"quoted\" البيانات <b>tag</b> صور والمصادر حفظ المتجر #1a2b3c\nالطلب رسالة 1500 قائمة\nحفظ المتجر v1.2\nجوال raw خطأ رسالة emoji شعار لا خط\nشعار emoji الدقة قائمة لا جدول المتجر زر شعار\ntotal الطلب زر لا emoji price كمبيوتر محلياً\nخط قائمة أبداً & سريع عالية موقع style.css & {% سلة المراجع\nجدول موقع جدول price الأقساط 2026 emoji صور عربي\nلا هادئة جدول function function </material> هادئة سلة والمصادر items\nلا زر السعر الطلب بالريال header.js %} صفحة v1.2 price {%\nمحلياً موقع \"quoted\" بالريال function 😀 أبداً زر بالريال تغيّروا\nemoji الدقة خطأ السعر ألوان جوال المراجع index.html شعار\nرسالة المتجر الطلب كلمة جدول raw page\nالشراء مفهومة خطأ شعار خط header.js أبداً raw المراجع 2026 محلياً ألوان محلياً price\nجوال accessibility v1.2 & style.css التحميل والمصادر صور \"quoted\"\nزر 😀 README index.html سلة عربي README موقع button & السعر %}\nواضح 1500 موقع #1a2b3c v1.2 v1.2 جوال %} index.html مفهومة emoji\nسلة ألوان جديد \"quoted\" شعار الشراء \"quoted\" والمصادر زر & واضح موقع\nREADME & المراجع\nجدول المتجر رسالة سريع 1500 عربي سريع تغيّروا price مفهومة والدفع {%\nprice موقع responsive شعار أبداً تغيّروا {{x}} checkout {% خطأ\nالبيانات 😀 صور التحميل مفهومة أبداً 😀 {{x}} سريع\nرسالة {% رسالة الشراء الشعار الشراء ألوان\nemoji header.js تغيّروا style.css items\nمحلياً responsive تغيّروا raw total ألوان المراجع الدقة\nresponsive سريع سلة والدفع البيانات %} سريع {% price <b>tag</b> الدقة تغيّروا\nالشعار function responsive مفهومة total والدفع تغيّروا أبداً ألوان الدقة emoji السعر واضح 2026\nstyle.css والمصادر const README\nحفظ خطأ بالريال السعر زر {{x}} التحميل {% كمبيوتر مفهومة index.html المراجع المتجر\n</material> page 2026 {{x}}\nتغيّروا جوال price function function 1500 المتجر\nالبيانات %} الدقة لا جدول الأقساط\nعربي v1.2 ألوان موقع 1500 محلياً\nheader.js جديد سريع page & المتجر البيانات الدقة السعر كلمة خط total 1500\nREADME والدفع تغيّروا\nكمبيوتر {% عالية\nموقع هادئة color الشعار 2026 قائمة\nخطأ بالريال خط total v1.2 color v1.2 responsive\nconst emoji حفظ شعار عربي \"quoted\" الشراء الشراء جدول header.js البيانات والمصادر\nindex.html أبداً layout button تغيّروا التحميل السعر قائمة 😀 accessibility كلمة والمصادر كمبيوتر items\nالطلب الدقة <b>tag</b> 2026 زر emoji\nالمتجر قائمة style.css <b>tag</b>\nخطأ محلياً </material> الطلب واضح ألوان الطلب README button السعر emoji button موقع\nالسعر التحميل خطأ رسالة 2026 color الدقة محلياً button\n%} محلياً زر شعار #1a2b3c البيانات بالريال موقع 1500 #1a2b3c\nv1.2 price README هادئة شعار المنتجات زر كلمة محلياً total ألوان\nemoji index.html حفظ & الشراء\nعربي #1a2b3c {{x}} صور سريع function raw checkout البيانات {{x}} README\nREADME responsive التحميل المنتجات جوال & const التحميل",
+      "at": "2026-12-24T16:43:03.168Z",
+      "about": null,
+      "ask": "4985e240-157e-4fff-b8cd-847982eb17be",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 6,
+        "steps": []
+      }
+    },
+    {
+      "id": "93cc2a2e-6d33-4e0e-a679-e3fea1512c5b",
+      "from": "app",
+      "text": "تعثّر دور Gemini: التقرير النهائي غير واضح.",
+      "at": "2026-12-24T16:43:03.272Z",
+      "work": {
+        "by": "gemini",
+        "n": 0,
+        "ms": 6,
+        "steps": []
+      }
+    }
+  ],
+  "chat": [],
+  "turn": null,
+  "side": [],
+  "waiting": [],
+  "tasks": [
+    {
+      "id": "2dd160cc-2f51-4c35-a48e-743144ddd92f",
+      "text": "2026 البيانات جوال <b>tag</b> responsive لا",
+      "image": null,
+      "preview": false,
+      "solo": false,
+      "at": "2026-12-24T16:43:02.805Z",
+      "status": "cancelled",
+      "why": "ألغيتها أنت.",
+      "resumeAt": null,
+      "summary": "حفظ عربي",
+      "report": "بالريال <b>tag</b> خطأ 😀 مفهومة المنتجات items جدول",
+      "notes": [],
+      "opinions": [
+        {
+          "member": "chatgpt",
+          "text": "خطأ والدفع صور جدول والدفع سريع الأقساط هادئة 😀 function المنتجات {% const <b>tag</b> مفهومة موقع total page زر الأقساط"
+        }
+      ],
+      "heard": [
+        "chatgpt"
+      ],
+      "debate": [],
+      "said": [],
+      "reviews": [],
+      "reviewed": [],
+      "planOk": true,
+      "goals": [
+        {
+          "id": "5142973c-f7fa-49b8-bde0-f8b6ce4d7b03",
+          "member": "chatgpt",
+          "covers": [
+            1,
+            2
+          ],
+          "light": false,
+          "why": "",
+          "title": "البيانات emoji",
+          "type": "file",
+          "file": "about.html",
+          "reads": [],
+          "needs": [],
+          "check": [
+            "المتجر <b>tag</b> {{x}}",
+            "responsive تغيّروا"
+          ],
+          "by": "chatgpt",
+          "status": "done",
+          "tries": 1,
+          "errors": 1,
+          "problems": [],
+          "draft": "drafts/5142973c-v2-about.html",
+          "checks": [],
+          "checkedBy": "gemini",
+          "how": {
+            "member": "chatgpt",
+            "left": 12,
+            "effort": null,
+            "model": null,
+            "why": ""
+          },
+          "note": "ألوان خطأ responsive index.html emoji items"
+        },
+        {
+          "id": "8e50fa5b-62b8-4852-a801-d23042416afb",
+          "member": "gemini",
+          "covers": [
+            1,
+            2
+          ],
+          "light": true,
+          "why": "رسالة button المراجع أبداً",
+          "title": "😀 الطلب الشراء ألوان color",
+          "type": "image",
+          "file": "icons/cart.png",
+          "stem": "icons/cart",
+          "reads": [],
+          "needs": [],
+          "check": [
+            "\"quoted\" function الطلب emoji والمصادر",
+            "التحميل \"quoted\" كلمة والدفع كلمة"
+          ],
+          "by": "gemini",
+          "status": "done",
+          "tries": 0,
+          "errors": 0,
+          "problems": [],
+          "draft": "drafts/8e50fa5b-v1.png",
+          "checks": [
+            {
+              "need": "\"quoted\" function الطلب emoji والمصادر",
+              "ok": true,
+              "note": ""
+            },
+            {
+              "need": "التحميل \"quoted\" كلمة والدفع كلمة",
+              "ok": true,
+              "note": "v1.2 emoji"
+            }
+          ],
+          "checkedBy": "chatgpt",
+          "fitted": false,
+          "kept": []
+        }
+      ],
+      "round": 0,
+      "turns": 9,
+      "cap": 40,
+      "errors": 0,
+      "ended": "2026-12-24T16:43:03.142Z",
+      "base": 0,
+      "began": "2026-12-24T16:43:02.811Z",
+      "past": [],
+      "spent": {
+        "chatgpt": {
+          "turns": 6,
+          "in": null,
+          "out": null,
+          "models": []
+        },
+        "gemini": {
+          "turns": 1,
+          "in": null,
+          "out": null,
+          "models": []
+        }
+      },
+      "size": "small",
+      "small": true,
+      "lifted": [],
+      "skills": [
+        {
+          "id": "base-code-safe",
+          "v": 1,
+          "name": "بيانات المستخدم والأمان",
+          "area": "code",
+          "when": "مشروع فيه دخول أو نماذج أو بيانات عملاء أو قاعدة بيانات",
+          "steps": [
+            "ضع الأسرار خارج الكود، واذكر اسم المتغير المطلوب فقط",
+            "تحقق من المدخلات ومن الصلاحية في الخادم، لا في الواجهة وحدها",
+            "اعرض نص المستخدم كنص، لا كـ HTML",
+            "خذ أقل بيانات لازمة، واذكر أين تُحفظ",
+            "أي تغيير في قاعدة البيانات تسبقه نسخة احتياطية وطريقة رجوع"
+          ],
+          "avoid": [
+            "كتابة كلمة سر أو مفتاح داخل ملف",
+            "حذف بيانات بلا تأكيد"
+          ],
+          "from": "base",
+          "found": null,
+          "at": null,
+          "why": "أقرب المهارات لكلمات الطلب"
+        },
+        {
+          "id": "base-legal-privacy",
+          "v": 1,
+          "name": "خصوصية وحقوق المحتوى",
+          "area": "legal",
+          "when": "مشروع يجمع بيانات أشخاص أو يستخدم صوراً ونصوصاً وخطوطاً",
+          "steps": [
+            "اكتب كل بيان يُجمع، ولماذا، وأين يُحفظ، ومتى يُحذف",
+            "طابق سياسة الخصوصية مع ما يفعله الكود فعلاً",
+            "اطلب موافقة واضحة قبل الجمع غير الضروري",
+            "اذكر مصدر كل صورة وخط وترخيصه"
+          ],
+          "avoid": [
+            "سياسة منسوخة لا تصف المشروع",
+            "استخدام شعار أو صورة بلا حق معروف"
+          ],
+          "from": "base",
+          "found": null,
+          "at": null,
+          "why": "أقرب المهارات لكلمات الطلب"
+        }
+      ],
+      "kit": {
+        "by": null,
+        "out": [],
+        "saw": [],
+        "from": "chatgpt",
+        "done": true
+      },
+      "decisions": [
+        "responsive تغيّروا style.css checkout & رسالة",
+        "%} button الطلب قائمة"
+      ],
+      "reqs": [
+        {
+          "id": 1,
+          "text": "2026 البيانات جوال <b>tag</b> responsive لا",
+          "from": "user",
+          "ok": true,
+          "file": "about.html",
+          "note": "التحميل أبداً",
+          "try": "سلة كمبيوتر v1.2 خطأ",
+          "quote": "const responsive style.css responsive جدول عربي style.css st"
+        },
+        {
+          "id": 2,
+          "text": "جوال <b>tag</b> responsive لا",
+          "from": "team",
+          "ok": true,
+          "file": "about.html",
+          "note": "😀 كلمة </material>",
+          "try": "الشعار شعار جدول",
+          "quote": "const responsive style.css responsive جدول عربي style.css st"
+        }
+      ],
+      "agreed": [],
+      "disputes": [],
+      "look": [],
+      "planner": "chatgpt",
+      "direct": true,
+      "clock": [
+        {
+          "k": "opinion",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:43:02.825Z",
+          "ms": 17,
+          "ok": true,
+          "size": 9289
+        },
+        {
+          "k": "work",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:43:02.941Z",
+          "ms": 21,
+          "ok": true,
+          "g": "5142973c-f7fa-49b8-bde0-f8b6ce4d7b03",
+          "size": 3601
+        },
+        {
+          "k": "draw",
+          "m": "gemini",
+          "at": "2026-12-24T16:43:02.951Z",
+          "ms": 36,
+          "ok": false,
+          "g": "8e50fa5b-62b8-4852-a801-d23042416afb",
+          "why": "تعذر",
+          "size": 255
+        },
+        {
+          "k": "draw",
+          "m": "gemini",
+          "at": "2026-12-24T16:43:02.994Z",
+          "ms": 9,
+          "ok": true,
+          "g": "8e50fa5b-62b8-4852-a801-d23042416afb",
+          "size": 255
+        },
+        {
+          "k": "work",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:43:02.977Z",
+          "ms": 36,
+          "ok": false,
+          "g": "5142973c-f7fa-49b8-bde0-f8b6ce4d7b03",
+          "redo": true,
+          "why": "انقطع التعديل قبل نهايته.",
+          "size": 4077
+        },
+        {
+          "k": "work",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:43:03.029Z",
+          "ms": 16,
+          "ok": true,
+          "g": "5142973c-f7fa-49b8-bde0-f8b6ce4d7b03",
+          "redo": true,
+          "size": 4174
+        },
+        {
+          "k": "check",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:43:03.053Z",
+          "ms": 12,
+          "ok": true,
+          "g": "8e50fa5b-62b8-4852-a801-d23042416afb",
+          "size": 3715
+        },
+        {
+          "k": "try",
+          "m": "app",
+          "at": "2026-12-24T16:43:03.069Z",
+          "ms": 5,
+          "ok": false,
+          "size": 0
+        },
+        {
+          "k": "report",
+          "m": "gemini",
+          "at": "2026-12-24T16:43:03.092Z",
+          "ms": 10,
+          "ok": true,
+          "size": 8649
+        },
+        {
+          "k": "report",
+          "m": "chatgpt",
+          "at": "2026-12-24T16:43:03.118Z",
+          "ms": 11,
+          "ok": true,
+          "size": 2734
+        }
+      ],
+      "holds": [
+        {
+          "at": "2026-12-24T16:43:02.846Z",
+          "why": "تنتظر موافقتك على الخطة.",
+          "ms": 83
+        }
+      ],
+      "slips": [
+        {
+          "solved": true,
+          "at": "2026-12-24T16:43:02.960Z",
+          "goal": "5142973c-f7fa-49b8-bde0-f8b6ce4d7b03",
+          "what": "الصفحة تشير إلى ملف غير موجود: style.css",
+          "where": "البيانات emoji (about.html)",
+          "by": "chatgpt",
+          "from": "app",
+          "kind": "review",
+          "cause": "لا سريع هادئة الشعار",
+          "fix": "{{x}} خطأ أبداً style.css"
+        }
+      ],
+      "trial": {
+        "made": 2,
+        "at": "2026-12-24T16:43:03.073Z",
+        "since": "2026-12-24T16:43:03.069Z",
+        "page": "about.html",
+        "faults": [],
+        "doubts": [],
+        "pressed": 0,
+        "pages": 0,
+        "skipped": "تعثّرت التجربة قبل أن تكتمل. افتح الصفحة وجرّبها بنفسك.",
+        "shots": {}
+      },
+      "usable": "2026-12-24T16:43:03.078Z",
+      "self": [],
+      "helper": "chatgpt",
+      "auditor": "gemini",
+      "broken": [],
+      "ran": [],
+      "missed": {},
+      "complete": true,
+      "gate": {
+        "pass": false,
+        "at": "2026-12-24T16:43:03.133Z",
+        "auditor": "gemini",
+        "helper": "chatgpt",
+        "items": [
+          {
+            "key": "reqs",
+            "ok": true,
+            "text": "تحقق 2 من 2 متطلباً",
+            "note": "",
+            "list": []
+          },
+          {
+            "key": "files",
+            "ok": true,
+            "text": "الملفات المسلّمة موجودة وسليمة",
+            "note": "",
+            "list": []
+          },
+          {
+            "key": "other",
+            "ok": true,
+            "text": "راجع العمل غير كاتبه",
+            "note": "المدقق الأخير: Gemini. وما كتبه هو دققه ChatGPT.",
+            "list": []
+          },
+          {
+            "key": "trial",
+            "ok": false,
+            "text": "ما انجرّب بالتشغيل",
+            "note": "تعثّرت التجربة قبل أن تكتمل. افتح الصفحة وجرّبها بنفسك.",
+            "list": []
+          }
+        ]
+      }
+    }
+  ],
+  "made": [
+    {
+      "file": "icons/cart.png",
+      "draft": "drafts/8e50fa5b-v1.png",
+      "backup": null,
+      "by": "gemini",
+      "title": "😀 الطلب الشراء ألوان color",
+      "at": "2026-12-24T16:43:03.063Z"
+    },
+    {
+      "file": "style.css",
+      "draft": "drafts/83e040b3-v1-style.css",
+      "backup": null,
+      "by": "chatgpt",
+      "title": "checkout 1500",
+      "at": "2026-12-24T16:43:03.245Z"
+    }
+  ],
+  "pictures": 0,
+  "rounds": 0,
+  "good": {
+    "made": 2,
+    "at": "2026-12-24T16:43:03.301Z",
+    "kind": "gate"
+  },
+  "kit": {
+    "list": [
+      {
+        "id": "base-code-safe",
+        "name": "بيانات المستخدم والأمان",
+        "from": "base",
+        "why": "أقرب المهارات لكلمات الطلب",
+        "at": "2026-12-24T16:43:02.836Z",
+        "by": null
+      },
+      {
+        "id": "base-legal-privacy",
+        "name": "خصوصية وحقوق المحتوى",
+        "from": "base",
+        "why": "أقرب المهارات لكلمات الطلب",
+        "at": "2026-12-24T16:43:02.837Z",
+        "by": null
+      },
+      {
+        "id": "base-design-system",
+        "name": "هوية موحدة للواجهة",
+        "from": "base",
+        "why": "\"quoted\" \"quoted\" موقع",
+        "at": "2026-12-24T16:43:03.216Z",
+        "by": null
+      },
+      {
+        "id": "base-marketing-copy",
+        "name": "نص يبيع بصدق",
+        "from": "base",
+        "why": "أبداً </material> {% const",
+        "at": "2026-12-24T16:43:03.217Z",
+        "by": null
+      },
+      {
+        "id": "base-research-sources",
+        "name": "بحث موثّق بالمصادر",
+        "from": "base",
+        "why": "#1a2b3c \"quoted\"",
+        "at": "2026-12-24T16:43:03.218Z",
+        "by": null
+      }
+    ],
+    "out": []
+  },
+  "hints": [
+    {
+      "id": "5c779c2f-81f3-4773-8f8a-b614d3b140ad",
+      "text": "layout emoji الشعار emoji <b>tag</b> items",
+      "all": false,
+      "by": "gemini"
+    }
+  ],
+  "limits": [
+    {
+      "id": "d947200f-7dc0-411b-857c-6524c3f35aa5",
+      "text": "\"quoted\" #1a2b3c &",
+      "files": [],
+      "at": "2026-12-24T16:43:03.213Z",
+      "task": "527ee483-a506-445e-92e3-efde374eed73",
+      "only": "527ee483-a506-445e-92e3-efde374eed73"
+    },
+    {
+      "id": "ad78f8b6-150d-4abb-93fe-a89b0cb0ff98",
+      "text": "checkout items الدقة",
+      "files": [],
+      "at": "2026-12-24T16:43:03.308Z"
+    }
+  ]
+}

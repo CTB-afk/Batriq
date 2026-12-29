@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "بطريق: ربط المواقع",
+  "version": "2.0.0",
+  "description": "ينقل رسائل بطريق إلى Claude وChatGPT وGemini في مواقعها بحسابك، ويرجع ردودها إلى التطبيق على جهازك فقط.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsPh/Vik439wkK1yCIezXadocv2ocVlJjxD73TesuuesO2DnbfCwquuc0F+nmP7M8mF7mO9oqBiRMAXTT8p/kG9I7BdtwYA5BcL/kmBKW18zhiJ1jyuJoBUEPOSn4zVX0g0KNpvzP2dWpqUYDqj1OSbxBFO66g0IkB4ZsSMRmEBJqYrpi6yZhMlOuF7cQ1126w898wbRs6AvT3igYyW8FwFiKmSmb5E9elDMsvrbny0Ny3ltPZxltcyRap09A8zwYW4cW+yPHdpGwCoZy51c1jiVGd7HO5/xMIyKr+Rn1klH+ouC5XNSaRweZyEt9TDLRDVgad+Gp1vKVao+WfxM7awIDAQAB",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "بطريق: ربط المواقع"
+  },
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "scripting",
+    "storage",
+    "alarms",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*",
+    "https://claude.ai/*",
+    "https://lh3.google.com/*",
+    "https://*.googleusercontent.com/*"
+  ]
+}

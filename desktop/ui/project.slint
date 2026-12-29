@@ -1,0 +1,319 @@
+import { Theme, Side } from "theme.slint";
+import { Icons } from "icons.slint";
+import { Icon, Words, IconButton, Button, Face, Segments, Line } from "kit.slint";
+import { Act, Hand, More } from "menu.slint";
+import { Nav, Toolbar } from "shell.slint";
+import { Compose, Choices, Choice } from "compose.slint";
+import { Block, Blocks, Pile } from "blocks.slint";
+import { Ways } from "code.slint";
+
+export struct Seat { id: string, name: string, mood: string, what: string, say: string, off: bool, live: bool, tone: string, left: string }
+
+/// The three of them, and what each is really doing. Work that changes hands is seen going from one to the other.
+component Council inherits Rectangle {
+    in property <[Seat]> seats;
+    in property <int> from: -1;
+    in property <int> to: -1;
+    in property <int> passes; // one more every time something is handed over
+    in property <bool> brief; // there is little room: only who, and in what state
+    property <bool> flying;
+    property <length> part: self.width / max(1, seats.length);
+    pure function middle(i: int) -> length { return (Theme.rtl ? root.width - (i + 0.5) * root.part : (i + 0.5) * root.part) - 9px; }
+    changed passes => { if (!Theme.still && root.from >= 0) { root.flying = true; } }
+    Timer { interval: 950ms; running: root.flying; triggered => { root.flying = false; } }
+    height: row.preferred-height;
+    row := HorizontalLayout {
+        width: 100%;
+        spacing: 10px;
+        for s[i] in root.seats: Rectangle {
+            layout-order: Theme.at(i);
+            horizontal-stretch: 1;
+            preferred-width: 1px;
+            border-radius: 12px;
+            background: s.live ? Theme.well : transparent;
+            animate background { duration: Theme.slow; }
+            VerticalLayout {
+                padding: root.brief ? 4px : 8px;
+                spacing: 5px;
+                alignment: start;
+                HorizontalLayout {
+                    spacing: 9px;
+                    cross-axis-alignment: center;
+                    Face { layout-order: Theme.at(0); who: s.id; mood: s.mood; off: s.off; dim: root.brief ? 30px : 46px; alive: true; }
+                    VerticalLayout {
+                        layout-order: Theme.at(1);
+                        alignment: center;
+                        horizontal-stretch: 1;
+                        spacing: 1px;
+                        HorizontalLayout {
+                            spacing: 6px;
+                            Words { layout-order: Theme.at(0); text: s.name; font-weight: 600; color: Theme.member(s.id); overflow: elide; horizontal-stretch: 0; }
+                            if root.part > 168px * Theme.scale: Words { layout-order: Theme.at(1); text: s.left; font-size: Theme.small; color: Theme.faint; horizontal-stretch: 1; overflow: elide; horizontal-alignment: Theme.rtl ? right : left; }
+                        }
+                        Words { text: s.what; wrap: word-wrap; font-size: Theme.small; color: s.tone == "you" ? Theme.warn : Theme.soft; overflow: elide; horizontal-alignment: Theme.rtl ? right : left; }
+                    }
+                }
+                if s.say != "" && !root.brief: Rectangle {
+                    height: min(44px, said.preferred-height + 12px);
+                    border-radius: 9px;
+                    background: s.live ? Theme.raised : Theme.well;
+                    clip: true;
+                    said := Words { x: 10px; y: 6px; width: parent.width - 20px; height: parent.height - 10px; text: s.say; font-size: Theme.small; wrap: word-wrap; overflow: elide; vertical-alignment: top; }
+                }
+            }
+        }
+    }
+    if root.flying: Rectangle {
+        property <bool> on;
+        init => { self.on = true; }
+        x: self.on ? root.middle(root.to) : root.middle(root.from);
+        y: 26px;
+        width: 18px;
+        height: 22px;
+        border-radius: 3px;
+        background: Theme.raised;
+        border-width: 1px;
+        border-color: Theme.faint;
+        drop-shadow-blur: 8px;
+        drop-shadow-color: Theme.shade;
+        animate x { duration: 850ms; easing: ease-in-out; }
+        VerticalLayout { padding: 4px; spacing: 3px; alignment: start; for i in 3: Rectangle { height: 1px; background: Theme.faint; } }
+    }
+}
+
+export component ProjectPage inherits Rectangle {
+    in property <string> title;
+    in property <string> note;
+    in property <string> note-tone;
+    in property <[Seat]> seats;
+    in property <int> pass-from;
+    in property <int> pass-to;
+    in property <int> passes;
+    in property <[Block]> talk;
+    in property <[Block]> card;
+    in property <[Block]> options;
+    in property <[Block]> steer;
+    in property <[Block]> aside;
+    in property <[Act]> menu;
+    in property <int> tab;
+    in property <int> waits; // decisions of his in the plan
+    in property <string> word;
+    in property <[Choice]> choices;
+    in property <image> picture;
+    in property <bool> has-picture;
+    in property <string> answers;
+    in property <bool> closed;
+    in property <bool> hears;
+    in property <bool> listening;
+    in-out property <string> draft;
+    in-out property <bool> opened;
+    in-out property <bool> finding;
+    /// Beside the talk while both have room; otherwise the plan opens over the talk and closes again.
+    property <bool> beside: Nav.wide > 1000px && Nav.wide - (Nav.showing-side ? Nav.side-wide : 0px) >= 700px;
+    property <length> plan-limit: max(320px, min(560px, root.width - 380px));
+    property <bool> at-left: Theme.rtl != Nav.panel-near; // where the plan stands
+    property <bool> drawer; // it is open over the talk
+    property <bool> wide-side; // the plan takes the whole page
+    property <bool> showing: root.wide-side || (!Nav.focus && (root.beside ? Nav.panel : root.drawer));
+    property <length> goal: root.wide-side ? root.width : root.beside ? clamp(Nav.panel-width, min(Nav.panel-least, root.plan-limit), root.plan-limit) : min(400px * max(1, Theme.scale), root.width - 56px);
+    out property <bool> low: talk.low;
+    callback send(string, bool);
+    callback attach;
+    callback unattach;
+    callback speak;
+    callback typed(string, int);
+    callback choose(int);
+    callback leave-choices;
+    pure callback take-picture() -> bool;
+    callback pick-tab(int);
+    background: Theme.page;
+    forward-focus: box;
+    public function write() { box.focus(); }
+    public function put(text: string, a: int, b: int) { box.put(text, a, b); }
+    public function to-end() { talk.to-end(); }
+    public function to-row(i: int) { talk.to-row(i); }
+    public function toggle-plan() {
+        if (root.wide-side) { root.wide-side = false; root.drawer = false; }
+        else if (Nav.focus) { Nav.focus = false; Nav.panel = true; root.drawer = true; }
+        else if (root.beside) { Nav.panel = !Nav.panel; }
+        else { root.drawer = !root.drawer; }
+    }
+    /// He asked for the plan or the result from somewhere else.
+    public function show-plan() {
+        if (root.wide-side) { return; }
+        Nav.focus = false;
+        if (root.beside) { Nav.panel = true; } else { root.drawer = true; }
+    }
+    /// Closes the nearest thing that is open. Says whether there was one.
+    public function leave() -> bool {
+        if (root.wide-side) { root.wide-side = false; return true; }
+        if (!root.beside && root.drawer) { root.drawer = false; root.write(); return true; }
+        if (root.finding) { root.stop-finding(); return true; }
+        if (root.opened) { root.opened = false; return true; }
+        return false;
+    }
+    function stop-finding() { Hand.typed("find-talk", ""); root.finding = false; root.write(); }
+    // some of them are about what he wrote until now
+    changed opened => { if (root.opened) { Hand.act("draw"); } }
+    changed title => { root.drawer = false; root.tell-side(); }
+    // what is in sight here is not offered again under the talk
+    changed showing => { root.tell-side(); }
+    function tell-side() { if (root.showing) { Hand.act("side\u{1f}on"); } else { Hand.act("side\u{1f}off"); } }
+    public function side-top() { side.to-top(); }
+    bar := Toolbar {
+        y: 0px;
+        width: 100%;
+        line: true;
+        title: root.title;
+        note: root.note;
+        note-tone: root.note-tone;
+        if root.finding: Rectangle {
+            layout-order: Theme.at(0);
+            width: min(210px, root.width * 0.3); height: 32px; border-radius: 8px; background: Theme.well; border-width: 1px; border-color: find.has-focus ? Theme.accent : Theme.line; clip: true;
+            find := TextInput {
+                x: 10px; width: parent.width - 20px; height: 100%; vertical-alignment: center; color: Theme.ink; font-size: Theme.small;
+                horizontal-alignment: Side.right(self.text, Theme.rtl) ? right : left;
+                accessible-label: @tr("Search in the talk");
+                init => { self.focus(); }
+                edited => { Hand.typed("find-talk", self.text); }
+                key-pressed(e) => { if (e.text == Key.Escape) { root.stop-finding(); return accept; } return reject; }
+            }
+            if find.text == "": Words { x: Theme.rtl ? 5px : 13px; width: parent.width - 20px; height: 100%; text: @tr("Search in the talk"); font-size: Theme.small; color: Theme.faint; overflow: elide; }
+        }
+        if !root.finding && !Nav.focus: Ways { layout-order: Theme.at(0); wide: root.width > 640px; now: 0; }
+        if Nav.focus: Button { layout-order: Theme.at(1); icon: Icons.full; name: @tr("Leave focus"); clicked => { Nav.focus = false; } }
+        IconButton { layout-order: Theme.at(2); icon: Icons.find; picked: root.finding; name: @tr("Search in the talk"); clicked => { if (root.finding) { root.stop-finding(); } else { root.finding = true; } } }
+        if !Nav.focus: IconButton { layout-order: Theme.at(3); icon: Icons.full; name: @tr("Focus on the talk"); clicked => { root.wide-side = false; root.drawer = false; Nav.focus = true; } }
+        More { layout-order: Theme.at(4); list: root.menu; name: @tr("Options of the project"); }
+        IconButton { layout-order: Theme.at(5); icon: root.at-left ? Icons.panel-left : Icons.panel; picked: root.showing; name: root.showing ? @tr("Hide the plan") : @tr("Show the plan"); clicked => { root.toggle-plan(); } }
+    }
+    Rectangle {
+        y: bar.height;
+        width: 100%;
+        height: root.height - bar.height;
+        clip: true;
+        middle := Rectangle {
+            property <length> taken: root.beside && !root.wide-side ? panel.width : 0px;
+            x: root.at-left ? self.taken : 0px;
+            y: 0px;
+            width: max(280px, parent.width - self.taken);
+            height: 100%;
+            visible: !root.wide-side;
+            property <length> wide: min(760px, self.width - 40px);
+            property <bool> low-room: self.height < 560px;
+            // what he opens over the box takes the card's room, never the box's
+            property <bool> over: root.opened || root.choices.length > 0;
+            property <length> card-most: self.over ? self.height * 0.2 : self.height * 0.42;
+            VerticalLayout {
+                x: 0px; y: 0px; width: 100%; height: 100%;
+                HorizontalLayout { alignment: center; padding-top: middle.low-room ? 2px : 6px; Council { width: middle.wide; brief: middle.low-room || middle.wide < 460px; seats: root.seats; from: root.pass-from; to: root.pass-to; passes: root.passes; } }
+                Rectangle {
+                    vertical-stretch: 1;
+                    min-height: 80px;
+                    talk := Blocks { width: 100%; height: 100%; follows: true; list: root.talk; wide: 760px; edge: 20px; }
+                    if !talk.low && root.talk.length > 0: Button {
+                        x: (parent.width - self.width) / 2;
+                        y: parent.height - self.height - 8px;
+                        width: self.preferred-width;
+                        icon: Icons.down;
+                        name: @tr("To the newest");
+                        clicked => { talk.to-end(); }
+                    }
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    VerticalLayout {
+                        width: middle.wide;
+                        spacing: 8px;
+                        padding-top: 6px;
+                        padding-bottom: middle.low-room ? 10px : 16px;
+                        if root.card.length > 0 && !(middle.over && middle.low-room): Pile { list: root.card; most: middle.card-most; }
+                        if root.opened: Rectangle { height: opts.preferred-height + 20px; border-radius: 12px; background: Theme.well; opts := Pile { x: 0px; y: 10px; width: parent.width; edge: 14px; list: root.options; most: max(100px, min(middle.height * 0.42, middle.height - 350px * Theme.scale - (middle.low-room ? 0px : middle.card-most))); } }
+                        // only while he writes: until then it would take room from the talk
+                        if root.steer.length > 0 && !root.opened && root.choices.length == 0 && (root.draft != "" || root.has-picture): Rectangle { height: how.preferred-height + 12px; border-radius: 12px; background: Theme.well; how := Pile { x: 0px; y: 6px; width: parent.width; edge: 14px; list: root.steer; most: max(96px, middle.height * 0.3); } }
+                        if root.choices.length > 0: Choices { list: root.choices; at: box.at; choose(i) => { root.choose(i); } }
+                        box := Compose {
+                            word: root.word;
+                            hint: root.has-picture ? @tr("What do you want done with this picture?") : @tr("Write a change, or ask them something");
+                            text <=> root.draft;
+                            opened <=> root.opened;
+                            closed: root.closed;
+                            hears: root.hears;
+                            listening: root.listening;
+                            choices: root.choices;
+                            picture: root.picture;
+                            has-picture: root.has-picture;
+                            answers: root.answers;
+                            unanswer => { Hand.act("reply-off"); }
+                            send(t, a) => { root.send(t, a); }
+                            attach => { root.attach(); }
+                            unattach => { root.unattach(); }
+                            speak => { root.speak(); }
+                            typed(t, n) => { root.typed(t, n); }
+                            choose(i) => { root.choose(i); }
+                            leave-choices => { root.leave-choices(); }
+                            take-picture => { return root.take-picture(); }
+                        }
+                    }
+                }
+            }
+        }
+        // the talk under an open drawer
+        if root.showing && !root.beside && !root.wide-side: Rectangle { background: Theme.veil; TouchArea { clicked => { root.drawer = false; } scroll-event(e) => { return accept; } } }
+        panel := Rectangle {
+            x: root.at-left ? 0px : parent.width - self.width;
+            y: 0px;
+            height: 100%;
+            width: root.showing ? root.goal : 0px;
+            property <bool> held;
+            animate width { duration: root.wide-side || self.held ? 0ms : Theme.slow; easing: ease-in-out; }
+            visible: self.width > 0px;
+            clip: true;
+            background: Theme.page;
+            // its words keep their places while it opens
+            inner := Rectangle {
+                x: root.at-left ? parent.width - self.width : 0px;
+                width: root.goal;
+                height: 100%;
+                HorizontalLayout {
+                    y: 0px;
+                    height: 57px;
+                    padding-left: 14px; padding-right: 14px;
+                    spacing: 6px;
+                    cross-axis-alignment: center;
+                    Segments {
+                        layout-order: Theme.at(0);
+                        horizontal-stretch: 1;
+                        names: [root.waits > 0 ? @tr("Plan ({})", root.waits) : @tr("Plan"), @tr("Minutes"), @tr("Result"), @tr("Files")];
+                        now: root.tab;
+                        pick(i) => { root.pick-tab(i); }
+                    }
+                    IconButton { layout-order: Theme.at(1); icon: root.wide-side ? Icons.x : Icons.full; name: root.wide-side ? @tr("Back to the talk") : @tr("Give it the whole page"); clicked => { root.wide-side = !root.wide-side; } }
+                    if !root.beside && !root.wide-side: IconButton { layout-order: Theme.at(2); icon: Icons.x; name: @tr("Hide the plan"); clicked => { root.drawer = false; } }
+                }
+                side := Blocks {
+                    y: 57px;
+                    height: parent.height - self.y;
+                    list: root.aside;
+                    alone: root.wide-side || !root.beside;
+                    wide: 800px;
+                    edge: 16px;
+                    body: Theme.ui;
+                }
+            }
+            Rectangle { x: root.at-left ? parent.width - 1px : 0px; width: 1px; height: 100%; background: Theme.line; }
+            if root.beside && !root.wide-side: TouchArea {
+                x: root.at-left ? parent.width - self.width : 0px;
+                width: 7px; height: 100%;
+                mouse-cursor: ew-resize;
+                property <length> at-start;
+                property <length> from;
+                changed pressed => { panel.held = self.pressed; }
+                pointer-event(e) => { if (e.kind == PointerEventKind.down) { self.at-start = root.goal; self.from = self.absolute-position.x + self.mouse-x; } }
+                moved => { if (self.pressed) { Nav.panel-width = clamp(self.at-start + (root.at-left ? 1 : -1) * (self.absolute-position.x + self.mouse-x - self.from), min(Nav.panel-least, root.plan-limit), root.plan-limit); } }
+                double-clicked => { Nav.panel-width = 348px; }
+                Rectangle { x: root.at-left ? parent.width - self.width : 0px; width: 2px; background: parent.has-hover || parent.pressed ? Theme.accent.with-alpha(60%) : transparent; }
+            }
+        }
+    }
+}

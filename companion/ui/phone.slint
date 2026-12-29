@@ -1,0 +1,237 @@
+import "../../desktop/ui/fonts/PlexArabic-Regular.ttf";
+import "../../desktop/ui/fonts/PlexArabic-Medium.ttf";
+import "../../desktop/ui/fonts/PlexArabic-Bold.ttf";
+import { ScrollView, Palette } from "std-widgets.slint";
+
+export struct CardUi { id: string, title: string, note: string, sign: string, part: float }
+export struct WishUi { id: string, title: string, ask: string, what: string, file: string, note: string, left: string, open: bool, busy: bool, over: string }
+export struct QuotaUi { who: string, name: string, left: int, note: string }
+export struct GoalUi { title: string, note: string, sign: string }
+export struct LineUi { name: string, who: string, text: string, at: string, has-picture: bool, picture: image }
+export enum Screen { join, wait, gone, old, main }
+
+/// The colours of the app on the computer, and the sizes of a thumb.
+export global T {
+    in-out property <bool> ar: true;
+    in-out property <bool> dark: Palette.color-scheme == ColorScheme.dark;
+    out property <color> page: dark ? #1e1e20 : #ffffff;
+    out property <color> raised: dark ? #2c2c2f : #ffffff;
+    out property <color> well: dark ? #29292c : #f6f5f4;
+    out property <color> line: dark ? #ffffff1a : #0000001a;
+    out property <color> ink: dark ? #f2f2f4 : #1d1d1f;
+    out property <color> soft: dark ? #b9b9bf : #5a5a60;
+    out property <color> good: dark ? #6fd19a : #1a7043;
+    out property <color> warn: dark ? #f0b35c : #8a5000;
+    out property <color> bad: dark ? #ff9087 : #b92a20;
+    out property <color> accent: dark ? #8ab4ff : #0b5cd6;
+    pure public function at(n: int) -> int { return ar ? -n : n; }
+    pure public function member(who: string) -> color { return who == "claude" ? (dark ? #e79a7c : #a94a27) : who == "chatgpt" ? (dark ? #b4bfcd : #44505f) : who == "gemini" ? (dark ? #8fb1ff : #2a59c8) : ink; }
+    pure public function sign(k: string) -> color { return k == "ok" ? good : k == "you" ? warn : k == "bad" ? bad : k == "on" ? accent : soft; }
+    pure public function draw(k: string) -> string {
+        return k == "ok" ? "M5 12.500l4.500 4.500L19 7.500" : k == "you" ? "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.500v5.500M12 16.200h.01" : k == "bad" ? "M6 6l12 12M18 6L6 18"
+            : k == "on" ? "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.500l3 2" : k == "list" ? "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" : k == "bell" ? "M6 16V11a6 6 0 1 1 12 0v5l1.500 2h-15zM10 20.500h4"
+            : k == "clock" ? "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.500l3 2" : k == "send" ? "M12 19V5M6 11l6-6 6 6" : k == "back" ? "M9 5l7 7-7 7" : k == "fore" ? "M15 5l-7 7 7 7" : k == "file" ? "M7 3h7l5 5v13H7zM14 3v5h5" : "M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14z";
+    }
+}
+component W inherits Text {
+    color: T.ink; font-size: 16px; wrap: word-wrap;
+    horizontal-alignment: T.ar ? right : left;
+    horizontal-stretch: 1;
+}
+component Sign inherits Rectangle {
+    in property <string> k; in property <length> d: 20px; in property <color> ink: T.sign(k);
+    width: d; height: d; horizontal-stretch: 0;
+    Path { width: 100%; height: 100%; viewbox-width: 24; viewbox-height: 24; commands: T.draw(root.k); stroke: root.ink; stroke-width: 1.7px; stroke-line-cap: round; }
+}
+component Wide inherits Rectangle {
+    in property <string> name; in property <bool> main; in property <bool> danger; in property <bool> on: true;
+    callback pressed();
+    height: 50px; border-radius: 14px; horizontal-stretch: 1;
+    background: !on ? T.well : main ? (t.pressed ? T.ink.transparentize(20%) : T.ink) : t.pressed ? T.well : T.raised;
+    border-width: main ? 0px : 1px; border-color: T.line;
+    accessible-role: button; accessible-label: name; accessible-enabled: on; accessible-action-default => { if on { pressed(); } }
+    Text { text: root.name; font-size: 16px; font-weight: 600; color: !root.on ? T.soft : root.main ? T.page : root.danger ? T.bad : T.ink; accessible-role: none; overflow: elide; width: parent.width - 24px; horizontal-alignment: center; }
+    t := TouchArea { enabled: root.on; clicked => { root.pressed(); } }
+}
+component Box inherits VerticalLayout {
+    in property <string> title; in property <string> hint; in-out property <string> text <=> i.text; in property <bool> code;
+    spacing: 6px;
+    W { text: root.title; font-size: 14px; color: T.soft; accessible-role: none; }
+    Rectangle {
+        height: 50px; border-radius: 12px; background: T.well; border-width: i.has-focus ? 2px : 1px; border-color: i.has-focus ? T.accent : T.line;
+        Text { x: 14px; width: parent.width - 28px; visible: i.text == ""; text: root.hint; color: T.soft; font-size: 16px; horizontal-alignment: T.ar && !root.code ? right : left; accessible-role: none; }
+        i := TextInput { x: 14px; width: parent.width - 28px; height: 100%; vertical-alignment: center; single-line: true; font-size: 17px; color: T.ink; horizontal-alignment: T.ar && !root.code ? right : left; accessible-role: text-input; accessible-label: root.title; accessible-value: self.text; }
+    }
+}
+component Item inherits Rectangle {
+    in property <string> title; in property <string> note; in property <string> sign; in property <bool> goes; in property <bool> strong: true;
+    callback pressed();
+    background: t.pressed ? T.well : transparent; border-radius: 12px;
+    accessible-role: list-item; accessible-label: note == "" ? title : title + ". " + note; accessible-action-default => { pressed(); }
+    HorizontalLayout {
+        padding-top: 10px; padding-bottom: 10px; spacing: 12px;
+        VerticalLayout { layout-order: T.at(0); alignment: start; padding-top: 3px; horizontal-stretch: 0; Sign { k: root.sign; } }
+        VerticalLayout { layout-order: T.at(1); spacing: 2px; horizontal-stretch: 1;
+            W { text: root.title; font-weight: root.strong ? 600 : 400; accessible-role: none; }
+            if root.note != "": W { text: root.note; font-size: 14px; color: T.soft; accessible-role: none; }
+        }
+        if root.goes: VerticalLayout { layout-order: T.at(2); alignment: center; horizontal-stretch: 0; Sign { k: T.ar ? "fore" : "back"; ink: T.soft; d: 16px; } }
+    }
+    t := TouchArea { enabled: root.goes; clicked => { root.pressed(); } }
+}
+component Request inherits Rectangle {
+    in property <WishUi> w; in property <bool> may;
+    callback yes(); callback no();
+    border-radius: 16px; border-width: 1px; border-color: T.line; background: T.raised;
+    VerticalLayout {
+        padding: 16px; spacing: 12px;
+        HorizontalLayout { spacing: 10px;
+            VerticalLayout { layout-order: T.at(0); alignment: start; padding-top: 3px; Sign { k: w.open ? "you" : ""; } }
+            VerticalLayout { layout-order: T.at(1); spacing: 2px; W { text: w.title; font-weight: 700; } W { text: w.ask; } }
+        }
+        if w.what != "": W { text: w.what; font-size: 15px; }
+        if w.file != "": HorizontalLayout { spacing: 8px; VerticalLayout { layout-order: T.at(0); alignment: start; padding-top: 2px; Sign { k: "file"; d: 18px; } } W { layout-order: T.at(1); text: w.file; font-size: 14px; color: T.soft; wrap: char-wrap; } }
+        if w.note != "": Rectangle { background: T.well; border-radius: 10px; VerticalLayout { padding: 10px; W { text: w.note; font-size: 14px; } } }
+        W { text: w.over != "" ? w.over : w.left; font-size: 14px; color: w.open ? T.soft : T.warn; }
+        if w.open && may: Wide { name: w.busy ? (T.ar ? "ينرسل…" : "Sending…") : (T.ar ? "اسمح مرة" : "Allow once"); main: true; on: !w.busy; pressed => { root.yes(); } }
+        if w.open && may: Wide { name: T.ar ? "لا" : "No"; on: !w.busy; pressed => { root.no(); } }
+        if w.open && !may: W { text: T.ar ? "هذا الجوال يشوف الطلب فقط. الرد من الكمبيوتر." : "This phone only sees requests. Answer on the computer."; font-size: 14px; color: T.soft; }
+    }
+}
+component Said inherits VerticalLayout {
+    in property <LineUi> l;
+    spacing: 4px; padding-top: 6px; padding-bottom: 6px;
+    HorizontalLayout { spacing: 8px;
+        W { layout-order: T.at(0); horizontal-stretch: 0; text: l.name; font-size: 14px; font-weight: 700; color: T.member(l.who); }
+        W { layout-order: T.at(1); text: l.at; font-size: 13px; color: T.soft; }
+    }
+    if l.text != "": W { text: l.text; }
+    if l.has-picture: Image { source: l.picture; height: min(320px, self.width * (self.source.height / max(1, self.source.width))); image-fit: contain; accessible-role: image; accessible-label: T.ar ? "صورة" : "Picture"; }
+}
+
+export component Phone inherits Window {
+    title: T.ar ? "بطريق" : "Batriq";
+    icon: @image-url("../../assets/icon-256.png");
+    preferred-width: 390px; preferred-height: 844px; min-width: 300px; min-height: 480px;
+    background: T.page; default-font-family: "IBM Plex Sans Arabic"; default-font-size: 16px;
+
+    in-out property <Screen> screen: Screen.join;
+    in-out property <int> tab;
+    in-out property <string> room;
+    in-out property <int> part; // of a project: its steps, or the talk
+    in property <bool> on; in property <string> seen; in property <string> says; in property <bool> says-bad;
+    in property <string> digits; in property <string> old-note; in property <bool> busy;
+    in-out property <string> address <=> g.address; in-out property <string> code <=> g.code; in-out property <string> phone-name <=> g.name;
+    in property <[CardUi]> cards; in property <[WishUi]> wishes; in property <int> waiting; in property <[QuotaUi]> quotas;
+    in property <string> page-title; in property <string> page-note; in property <[GoalUi]> goals; in property <[LineUi]> lines; in property <[image]> shots; in property <bool> running;
+    in property <bool> may-write; in property <bool> may-answer; in property <bool> may-stop;
+    in-out property <string> draft <=> g.draft;
+    in-out property <string> sure; // what waits for a second press: "", "all", "task" or "leave"
+    property <length> top: root.safe-area-insets.top + 20px;
+    property <length> low: root.safe-area-insets.bottom;
+
+    callback pair(); callback cancel(); callback open(string); callback answer(string, bool); callback stop(); callback stop-all(); callback leave(); callback send(); callback refresh(); callback speak(bool); callback again(); callback hush();
+
+    g := Rectangle { visible: false; in-out property <string> address; in-out property <string> code; in-out property <string> name; in-out property <string> draft; }
+
+    if screen == Screen.join: ScrollView {
+        VerticalLayout {
+            padding: 22px; padding-top: root.top + 20px; spacing: 18px; alignment: start;
+            HorizontalLayout { alignment: center; spacing: 10px;
+                Image { source: @image-url("../../desktop/ui/team/claude-listen.webp"); width: 78px; height: 78px; image-fit: contain; }
+                Image { source: @image-url("../../desktop/ui/team/chatgpt-listen.webp"); width: 78px; height: 78px; image-fit: contain; }
+                Image { source: @image-url("../../desktop/ui/team/gemini-listen.webp"); width: 78px; height: 78px; image-fit: contain; }
+            }
+            W { text: T.ar ? "اربط بكمبيوترك" : "Connect to your computer"; font-size: 24px; font-weight: 700; }
+            W { text: T.ar ? "في بطريق على الكمبيوتر افتح: الإعدادات، جوالك، اربط جوالاً. لازم الاثنان على نفس الشبكة." : "In Batriq on the computer open: Settings, Your phone, Pair a phone. Both must be on the same network."; color: T.soft; }
+            Box { title: T.ar ? "العنوان" : "Address"; hint: "192.168.1.20:48900"; code: true; text <=> root.address; }
+            Box { title: T.ar ? "الرمز" : "Code"; hint: "XXXX-XXXX-XXXX-XXXX"; code: true; text <=> root.code; }
+            Box { title: T.ar ? "اسم هذا الجوال" : "This phone’s name"; hint: T.ar ? "مثل: جوال سارة" : "Like: Sara’s phone"; text <=> root.phone-name; }
+            if says != "": W { text: root.says; color: T.bad; accessible-role: text; }
+            Wide { name: root.busy ? (T.ar ? "نتصل…" : "Connecting…") : (T.ar ? "اربط" : "Pair"); main: true; on: !root.busy && root.address != "" && root.code != ""; pressed => { root.pair(); } }
+            Wide { name: T.ar ? "English" : "العربية"; pressed => { root.speak(T.ar); } }
+        }
+    }
+    if screen == Screen.wait: VerticalLayout {
+        padding: 22px; spacing: 18px; alignment: center;
+        Text { text: root.digits; font-size: 46px; font-weight: 700; color: T.ink; horizontal-alignment: center; }
+        W { horizontal-alignment: center; text: T.ar ? "تأكد أن نفس الرقم ظاهر على الكمبيوتر، ثم اقبله هناك. إذا اختلف، ألغِ." : "Check that the computer shows the same number, then accept there. If it differs, cancel."; }
+        Wide { name: T.ar ? "ألغِ" : "Cancel"; pressed => { root.cancel(); } }
+    }
+    if screen == Screen.gone || screen == Screen.old: VerticalLayout {
+        padding: 22px; spacing: 18px; alignment: center;
+        W { horizontal-alignment: center; font-size: 24px; font-weight: 700; text: root.screen == Screen.old ? (T.ar ? "الإصداران غير متوافقين" : "The versions do not fit") : T.ar ? "انلغى وصول هذا الجوال" : "This phone’s access was removed"; }
+        W { horizontal-alignment: center; color: T.soft; text: root.screen == Screen.old ? root.old-note : T.ar ? "ما بقي عليه شيء من مشاريعك. تقدر تربطه من جديد من الكمبيوتر." : "Nothing of your projects is left on it. You can pair it again from the computer."; }
+        Wide { name: root.screen == Screen.old ? (T.ar ? "جرّب مرة ثانية" : "Try again") : (T.ar ? "اربط من جديد" : "Pair again"); main: true; pressed => { root.again(); } }
+    }
+    if screen == Screen.main: VerticalLayout {
+        padding-top: root.top;
+        // who it is connected to, or since when it is not
+        HorizontalLayout { padding-left: 20px; padding-right: 20px; padding-bottom: 10px; spacing: 10px;
+            if root.room != "": VerticalLayout { layout-order: T.at(0); alignment: center; horizontal-stretch: 0; Rectangle { width: 44px; height: 44px; border-radius: 12px; background: b.pressed ? T.well : transparent; accessible-role: button; accessible-label: T.ar ? "رجوع" : "Back"; accessible-action-default => { root.room = ""; } Sign { k: T.ar ? "back" : "fore"; ink: T.ink; d: 22px; } b := TouchArea { clicked => { root.room = ""; } } } }
+            VerticalLayout { layout-order: T.at(1); spacing: 2px; alignment: center; horizontal-stretch: 1;
+                W { font-size: 22px; font-weight: 700; max-height: 64px; overflow: elide; text: root.room != "" ? root.page-title : root.tab == 0 ? (T.ar ? "مشاريعك" : "Your projects") : root.tab == 1 ? (T.ar ? "ينتظرك" : "Waiting for you") : (T.ar ? "الحصص" : "What is left"); accessible-role: text; }
+                W { font-size: 14px; color: root.on ? T.good : T.warn; text: root.on ? (root.room != "" ? root.page-note : T.ar ? "متصل بكمبيوترك" : "Connected to your computer") : (T.ar ? "انقطع الاتصال. نحاول من جديد. " : "The connection dropped. Trying again. ") + root.seen; }
+            }
+        }
+        Rectangle { height: 1px; background: T.line; }
+        if root.room != "": HorizontalLayout { padding: 12px; padding-left: 20px; padding-right: 20px; padding-bottom: 4px; spacing: 8px;
+            for n[i] in [{ ar: "الخطوات", en: "Steps" }, { ar: "المحادثة", en: "Talk" }]: Rectangle { layout-order: T.at(i); height: 40px; horizontal-stretch: 1; preferred-width: 0px; border-radius: 12px; background: root.part == i ? T.well : transparent; border-width: root.part == i ? 1px : 0px; border-color: T.line;
+                accessible-role: AccessibleRole.tab; accessible-label: T.ar ? n.ar : n.en; accessible-item-selected: root.part == i; accessible-action-default => { root.part = i; }
+                Text { text: T.ar ? n.ar : n.en; font-size: 15px; font-weight: root.part == i ? 700 : 400; color: root.part == i ? T.ink : T.soft; accessible-role: none; } TouchArea { clicked => { root.part = i; } } }
+        }
+        list := ScrollView {
+            vertical-stretch: 1;
+            // a talk is read from its end
+            property <string> place: root.room + root.part + (root.part == 1 ? root.lines.length : 0) + root.tab;
+            changed place => { self.content-y = 0px; if root.room != "" && root.part == 1 { end.running = true; } }
+            end := Timer { interval: 60ms; running: false; triggered => { self.running = false; list.content-y = min(0px, list.visible-height - list.content-height); } }
+            VerticalLayout {
+                padding: 20px; padding-top: 10px; spacing: 6px; alignment: start;
+                if root.room == "" && root.tab == 0 && root.cards.length == 0: W { color: T.soft; text: T.ar ? "ما فيه مشاريع. ابدأ مشروعاً من الكمبيوتر وبيظهر هنا." : "No projects yet. Begin one on the computer and it shows here."; }
+                if root.room == "" && root.tab == 0: VerticalLayout { for c in root.cards: Item { title: c.title; note: c.note; sign: c.sign; goes: true; pressed => { root.open(c.id); } } }
+                if root.room == "" && root.tab == 1 && root.wishes.length == 0: W { color: T.soft; text: T.ar ? "ما فيه شيء ينتظرك." : "Nothing waits for you."; }
+                if root.room == "" && root.tab == 1: VerticalLayout { spacing: 14px; for w in root.wishes: Request { w: w; may: root.may-answer; yes => { root.answer(w.id, true); } no => { root.answer(w.id, false); } } }
+                if root.room == "" && root.tab == 1 && root.wishes.length > 0: VerticalLayout { padding-top: 10px; Wide { name: T.ar ? "حدّث الطلبات" : "Refresh the requests"; on: root.on; pressed => { root.refresh(); } } }
+                if root.room == "" && root.tab == 2: VerticalLayout { spacing: 16px;
+                    if root.quotas.length == 0: W { color: T.soft; text: T.ar ? "الحصص غير معلنة للآن." : "What is left is not known yet."; }
+                    for q in root.quotas: VerticalLayout { spacing: 6px;
+                        HorizontalLayout { W { layout-order: T.at(0); text: q.name; font-weight: 600; color: T.member(q.who); } Text { layout-order: T.at(1); text: T.ar ? "باقي " + q.left + "%" : q.left + "% left"; color: T.ink; font-size: 15px; } }
+                        Rectangle { height: 6px; border-radius: 3px; background: T.well; Rectangle { x: T.ar ? parent.width - self.width : 0px; width: parent.width * q.left / 100; height: 100%; border-radius: 3px; background: q.left < 15 ? T.warn : T.member(q.who); } }
+                        if q.note != "": W { text: q.note; font-size: 13px; color: T.soft; }
+                    }
+                    VerticalLayout { padding-top: 20px; spacing: 10px;
+                        Wide { name: T.ar ? "English" : "العربية"; pressed => { root.speak(T.ar); } }
+                        Wide { name: root.sure == "leave" ? (T.ar ? "متأكد؟ اضغط مرة ثانية" : "Sure? Press again") : (T.ar ? "افصل هذا الجوال" : "Disconnect this phone"); danger: true; pressed => { if root.sure == "leave" { root.sure = ""; root.leave(); } else { root.sure = "leave"; } } }
+                    }
+                }
+                if root.room != "": VerticalLayout {
+                    if root.part == 0: VerticalLayout { for x in root.goals: Item { title: x.title; note: x.note; sign: x.sign; strong: false; } }
+                    if root.part == 0: VerticalLayout { for s in root.shots: VerticalLayout { padding-top: 8px; padding-bottom: 8px; Rectangle { border-radius: 12px; clip: true; border-width: 1px; border-color: T.line; height: min(420px, self.width * (s.height / max(1, s.width))); Image { source: s; width: 100%; height: 100%; image-fit: contain; accessible-role: image; accessible-label: T.ar ? "صورة النتيجة" : "A picture of the result"; } } } }
+                    if root.part == 1: VerticalLayout { for l in root.lines: Said { l: l; } }
+                    if (root.part == 0 && root.goals.length == 0) || (root.part == 1 && root.lines.length == 0): W { color: T.soft; text: T.ar ? "ما بدأوا للآن." : "They have not begun yet."; }
+                }
+            }
+        }
+        if says != "": Rectangle { background: T.ink; HorizontalLayout { padding: 12px; padding-left: 20px; padding-right: 20px; W { text: root.says; color: T.page; font-size: 15px; accessible-role: text; } } TouchArea { clicked => { root.hush(); } } }
+        if root.room != "" && root.may-write: HorizontalLayout { padding: 12px; padding-left: 16px; padding-right: 16px; spacing: 10px;
+            Rectangle { layout-order: T.at(0); horizontal-stretch: 1; height: 50px; border-radius: 25px; background: T.well; border-width: d.has-focus ? 2px : 1px; border-color: d.has-focus ? T.accent : T.line;
+                Text { x: 18px; width: parent.width - 36px; visible: d.text == ""; text: T.ar ? "اكتب لهم…" : "Write to them…"; color: T.soft; font-size: 16px; horizontal-alignment: T.ar ? right : left; accessible-role: none; }
+                d := TextInput { x: 18px; width: parent.width - 36px; height: 100%; vertical-alignment: center; single-line: true; font-size: 16px; color: T.ink; horizontal-alignment: T.ar ? right : left; text <=> root.draft; accessible-role: text-input; accessible-label: T.ar ? "اكتب لهم" : "Write to them"; accessible-value: self.text; accepted => { root.send(); } } }
+            Rectangle { layout-order: T.at(1); width: 50px; height: 50px; border-radius: 25px; background: root.draft == "" ? T.well : T.ink; accessible-role: button; accessible-label: T.ar ? "أرسل" : "Send"; accessible-action-default => { root.send(); } Sign { k: "send"; ink: root.draft == "" ? T.soft : T.page; } TouchArea { clicked => { root.send(); } } }
+        }
+        if root.room != "" && root.may-stop && root.running: VerticalLayout { padding: 16px; padding-top: 0px; Wide { name: root.sure == "task" ? (T.ar ? "متأكد؟ اضغط مرة ثانية" : "Sure? Press again") : (T.ar ? "أوقف المهمة" : "Stop the task"); danger: true; pressed => { if root.sure == "task" { root.sure = ""; root.stop(); } else { root.sure = "task"; } } } }
+        if root.room == "" && root.tab == 0 && root.may-stop && root.cards.length > 0: VerticalLayout { padding: 16px; Wide { name: root.sure == "all" ? (T.ar ? "توقف كل المشاريع؟ اضغط مرة ثانية" : "Stop every project? Press again") : (T.ar ? "أوقف كل شيء" : "Stop everything"); danger: true; pressed => { if root.sure == "all" { root.sure = ""; root.stop-all(); } else { root.sure = "all"; } } } }
+        if root.room == "": Rectangle { height: 62px + root.low; background: T.page; Rectangle { y: 0px; height: 1px; background: T.line; }
+            HorizontalLayout { height: 62px; y: 0px;
+                for n[i] in [{ k: "list", ar: "المشاريع", en: "Projects" }, { k: "bell", ar: "ينتظرك", en: "For you" }, { k: "clock", ar: "الحصص", en: "Usage" }]: Rectangle { layout-order: T.at(i); horizontal-stretch: 1; preferred-width: 0px;
+                    property <string> name: (T.ar ? n.ar : n.en) + (i == 1 && root.waiting > 0 ? " " + root.waiting : "");
+                    accessible-role: AccessibleRole.tab; accessible-label: name; accessible-item-selected: root.tab == i; accessible-action-default => { root.tab = i; root.sure = ""; }
+                    VerticalLayout { alignment: center; spacing: 3px; HorizontalLayout { alignment: center; Sign { k: n.k; d: 22px; ink: i == 1 && root.waiting > 0 ? T.warn : root.tab == i ? T.ink : T.soft; } } Text { text: name; font-size: 13px; font-weight: root.tab == i ? 700 : 400; color: root.tab == i ? T.ink : T.soft; horizontal-alignment: center; accessible-role: none; } }
+                    TouchArea { clicked => { root.tab = i; root.sure = ""; } }
+                }
+            }
+        }
+        if root.room != "": Rectangle { height: root.low; }
+    }
+}

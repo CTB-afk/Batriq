@@ -1,0 +1,5 @@
+{
+  "open": "Open this line in Batriq",
+  "ask": "Put what I chose in Batriq' box",
+  "path": "Where Batriq.exe is. Empty: where its setup puts it."
+}

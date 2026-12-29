@@ -1,0 +1,274 @@
+import { Theme, Side } from "theme.slint";
+import { Icons } from "icons.slint";
+import { Icon, Words, Press, IconButton, Button, Segments, Line, Scroll } from "kit.slint";
+import { Act, Hand, More, Picker, Signs } from "menu.slint";
+import { Nav, Toolbar } from "shell.slint";
+import { Block, Blocks } from "blocks.slint";
+import { Ways } from "code.slint";
+
+/// A frame around a thing of the page, by the page's own measure. `line`: what he drew, as a path.
+export struct Ring { x: float, y: float, w: float, h: float, n: string, tone: string, line: string }
+/// One picture in three sizes: a large one drawn small has broken letters.
+export struct Shades { full: image, half: image, quarter: image, wide: float }
+/// The page on one screen.
+export struct Sight { on: string, name: string, picture: Shades, width: float, height: float, share: float, two: bool, old: Shades, old-height: float, rings: [Ring] }
+/// A box of the first plan.
+export struct Slab { id: string, kind: string, text: string, x: float, y: float, w: float, h: float }
+
+export global Studio {
+    in property <[Sight]> sights;
+    in property <Ring> near; // what is under the mouse
+    in property <string> near-on;
+    in property <Ring> held; // what he is dragging or drawing now
+    in property <string> held-on;
+    in property <[Block]> side;
+    in property <[Act]> foot;
+    in-out property <bool> open: true;
+    in-out property <bool> over-it; // the same where it would lie over the page
+    in property <int> part;
+    in property <int> tool;
+    in property <int> size;
+    in property <int> way; // nothing, side by side, a line between, one over the other
+    in-out property <float> cut: 0.5;
+    in-out property <float> see: 0.5;
+    in property <string> state;
+    in property <string> state-tone;
+    in property <bool> live;
+    in property <bool> busy;
+    in property <[string]> pages;
+    in property <int> page;
+    in property <[Act]> menu;
+    in property <string> title;
+    in property <bool> plan;
+    in property <[Slab]> slabs;
+    in property <string> slab; // the chosen one
+    // when there is nothing to show
+    in property <string> none;
+    in property <string> none-note;
+    in property <[Act]> none-acts;
+    in-out property <float> zoom: 1;
+    callback down(string, float, float);
+    callback drag(string, float, float);
+    callback up(string, float, float);
+    callback over(string, float, float);
+    callback away;
+}
+
+component Shaded inherits Image {
+    in property <Shades> p;
+    source: self.width / 1phx <= p.wide * 0.27 ? p.quarter : self.width / 1phx <= p.wide * 0.54 ? p.half : p.full;
+}
+/// The words on a picture that say which one it is.
+component Tag inherits Rectangle {
+    in property <string> text;
+    width: w.preferred-width + 16px; height: 22px; border-radius: 6px; background: Theme.raised; border-width: 1px; border-color: Theme.line;
+    w := Words { x: 8px; height: 100%; text: root.text; font-size: Theme.tiny; color: Theme.ink; }
+}
+component Mark inherits Rectangle {
+    in property <Ring> r;
+    in property <float> k;
+    in property <length> most;
+    property <color> ink: r.tone == "you" ? Theme.warn : r.tone == "soft" ? Theme.soft : Theme.accent;
+    x: 0px; y: 0px; width: 100%; height: 100%;
+    if r.line == "" && r.w > 0: Rectangle { x: r.x * k * 1px - 1px; y: r.y * k * 1px - 1px; width: r.w * k * 1px + 2px; height: r.h * k * 1px + 2px; border-width: 2px; border-color: root.ink; background: root.ink.with-alpha(10%); border-radius: 4px; }
+    if r.line != "": Path { width: 100%; height: 100%; viewbox-x: 0; viewbox-y: 0; viewbox-width: root.width / 1px / k; viewbox-height: root.height / 1px / k; commands: r.line; stroke: root.ink; stroke-width: 3px; fill: transparent; }
+    if r.n != "": Rectangle { x: clamp(r.x * k * 1px - 11px, 1px, max(1px, root.most - 23px)); y: max(1px, r.y * k * 1px - 11px); width: 22px; height: 22px; border-radius: 11px; background: root.ink; Text { text: r.n; font-size: 12px; font-weight: 600; color: Theme.on-accent; horizontal-alignment: center; vertical-alignment: center; } }
+}
+/// The page as it was seen, what is marked on it, and the other one beside it, under it, or behind it.
+component View inherits Rectangle {
+    in property <Sight> s;
+    in property <float> k; // points of the screen for one of the page
+    in property <bool> under; // the older one goes over it, not beside it
+    property <bool> apart: s.two && Studio.way == 1;
+    property <length> w: s.width * k * 1px;
+    property <length> h: s.height * k * 1px;
+    property <length> old-h: s.old-height * k * 1px;
+    width: root.apart && !root.under ? 2 * root.w + 14px : root.w;
+    height: root.apart ? (root.under ? root.h + root.old-h + 14px : max(root.h, root.old-h)) : root.h;
+    if root.apart: Rectangle {
+        x: 0px; y: 0px; width: root.w; height: root.old-h; border-radius: 8px; clip: true; background: Theme.raised;
+        Shaded { width: 100%; height: 100%; p: s.old; accessible-role: image; accessible-label: @tr("Before") + ", " + s.name; }
+        Tag { x: 8px; y: 8px; text: @tr("Before"); }
+    }
+    main := Rectangle {
+        x: root.apart && !root.under ? root.w + 14px : 0px; y: root.apart && root.under ? root.old-h + 14px : 0px;
+        width: root.w; height: root.h; border-radius: 8px; clip: true; background: Theme.raised;
+        Shaded { width: 100%; height: 100%; p: s.picture; accessible-role: image; accessible-label: s.name; }
+        if s.two && Studio.way == 2: Rectangle {
+            x: 0px; y: 0px; width: parent.width * Studio.cut; height: 100%; clip: true; background: Theme.raised;
+            Shaded { x: 0px; y: 0px; width: main.width; height: root.old-h; p: s.old; }
+        }
+        if s.two && Studio.way == 3: Shaded { x: 0px; y: 0px; width: 100%; height: root.old-h; p: s.old; opacity: 1 - Studio.see; }
+        if s.two && Studio.way == 2: Tag { x: 8px; y: 8px; text: @tr("Before"); }
+        if s.two && Studio.way != 0: Tag { x: parent.width - self.width - 8px; y: 8px; text: @tr("After"); }
+        if Studio.way == 0: touch := TouchArea {
+            mouse-cursor: Studio.tool == 0 ? pointer : Studio.tool == 1 ? move : crosshair;
+            pointer-event(e) => {
+                if (e.button == PointerEventButton.left && e.kind == PointerEventKind.down) { Studio.down(s.on, self.mouse-x / 1px / root.k, self.mouse-y / 1px / root.k); }
+                if (e.kind == PointerEventKind.move && !self.pressed) { Studio.over(s.on, self.mouse-x / 1px / root.k, self.mouse-y / 1px / root.k); }
+                if (e.button == PointerEventButton.left && e.kind == PointerEventKind.up) { Studio.up(s.on, self.mouse-x / 1px / root.k, self.mouse-y / 1px / root.k); }
+            }
+            moved => { if (self.pressed) { Studio.drag(s.on, self.mouse-x / 1px / root.k, self.mouse-y / 1px / root.k); } }
+            changed has-hover => { if (!self.has-hover) { Studio.away(); } }
+            // the wheel moves the page, and with Ctrl brings it nearer
+            scroll-event(e) => { if (e.modifiers.control) { Studio.zoom = clamp(Studio.zoom * (e.delta-y > 0px ? 1.15 : 1 / 1.15), 0.5, 4); return accept; } return reject; }
+        }
+        if Studio.way == 0 && Studio.near-on == s.on && Studio.near.w > 0: near := Rectangle {
+            x: Studio.near.x * root.k * 1px; y: Studio.near.y * root.k * 1px; width: Studio.near.w * root.k * 1px; height: Studio.near.h * root.k * 1px;
+            border-width: 1px; border-color: Theme.accent; background: Theme.accent.with-alpha(8%); border-radius: 3px;
+        }
+        for r in s.rings: Mark { r: r; k: root.k; most: main.width; }
+        if Studio.held-on == s.on: Mark { r: Studio.held; k: root.k; most: main.width; }
+        if s.two && Studio.way == 2: Rectangle {
+            x: parent.width * Studio.cut - 1px; y: 0px; width: 2px; height: 100%; background: Theme.accent;
+            Rectangle { y: min(parent.height / 2, 260px) - 15px; x: -14px; width: 30px; height: 30px; border-radius: 15px; background: Theme.accent; Icon { dim: 16px; d: "M9 7l-5 5 5 5M15 7l5 5-5 5"; ink: Theme.on-accent; } }
+        }
+        if s.two && Studio.way == 2: pull := TouchArea { mouse-cursor: ew-resize; moved => { if (self.pressed) { Studio.cut = clamp(self.mouse-x / self.width, 0, 1); } } clicked => { Studio.cut = clamp(self.mouse-x / self.width, 0, 1); } }
+    }
+}
+/// The first plan: boxes on an empty page.
+component Plan inherits Rectangle {
+    property <float> k: self.width / 1000px;
+    height: self.width * 0.7;
+    border-radius: 10px; border-width: 1px; border-color: Theme.line; background: Theme.raised; clip: true;
+    TouchArea {
+        mouse-cursor: crosshair;
+        pointer-event(e) => {
+            if (e.button == PointerEventButton.left && e.kind == PointerEventKind.down) { Studio.down("plan", self.mouse-x / 1px / root.k, self.mouse-y / 1px / root.k); }
+            if (e.button == PointerEventButton.left && e.kind == PointerEventKind.up) { Studio.up("plan", self.mouse-x / 1px / root.k, self.mouse-y / 1px / root.k); }
+        }
+        moved => { if (self.pressed) { Studio.drag("plan", self.mouse-x / 1px / root.k, self.mouse-y / 1px / root.k); } }
+    }
+    for b in Studio.slabs: Rectangle {
+        property <bool> on: b.id == Studio.slab;
+        x: b.x * root.k * 1px; y: b.y * root.k * 1px; width: b.w * root.k * 1px; height: b.h * root.k * 1px;
+        border-radius: 6px; border-width: self.on ? 2px : 1px; border-color: self.on ? Theme.accent : Theme.soft;
+        background: b.kind == "button" ? Theme.ink : b.kind == "picture" ? Theme.pick : b.kind == "area" ? transparent : Theme.well;
+        accessible-role: text; accessible-label: b.text;
+        Words { x: 6px; y: b.kind == "area" ? 4px : (parent.height - self.height) / 2; width: parent.width - 12px; height: min(parent.height, self.preferred-height); text: b.text; font-size: b.kind == "title" ? Theme.large : Theme.small; font-weight: b.kind == "title" ? 600 : 400; color: b.kind == "button" ? Theme.page : b.kind == "area" || b.kind == "picture" ? Theme.soft : Theme.ink; horizontal-alignment: center; wrap: word-wrap; overflow: elide; }
+        if self.on: corner := Rectangle { x: parent.width - 7px; y: parent.height - 7px; width: 12px; height: 12px; border-radius: 6px; background: Theme.accent; }
+    }
+    if Studio.held-on == "plan": Rectangle { x: Studio.held.x * root.k * 1px; y: Studio.held.y * root.k * 1px; width: Studio.held.w * root.k * 1px; height: Studio.held.h * root.k * 1px; border-width: 2px; border-color: Theme.accent; background: Theme.accent.with-alpha(10%); border-radius: 6px; }
+    if Studio.slabs.length == 0 && Studio.held-on == "": hint := Words { width: 100%; height: 100%; text: @tr("Drag here to draw a box"); color: Theme.faint; horizontal-alignment: center; }
+}
+
+export component StudioPage inherits Rectangle {
+    background: Theme.page;
+    property <length> rail: 46px;
+    property <bool> tight: root.width < 620px;
+    property <bool> showing: (root.tight ? Studio.over-it : Studio.open) && !Nav.focus;
+    function show(on: bool) { if (root.tight) { Studio.over-it = on; } else { Studio.open = on; } }
+    property <length> side-w: root.tight ? min(320px, root.width - 90px) : 316px;
+    // what the picture has, when the list does not lie over it
+    property <length> taken: (Nav.focus ? 0px : root.rail) + (root.showing && !root.tight ? root.side-w : 0px);
+    property <bool> words: root.width - root.taken > 660px; // there is room for the tools by their names
+    bar := Toolbar {
+        y: 0px; width: 100%; line: true; title: Studio.title;
+        Ways { layout-order: Theme.at(0); wide: root.width > 640px; now: 2; }
+        More { layout-order: Theme.at(3); list: Studio.menu; name: @tr("Options of the studio"); }
+    }
+    body := Rectangle {
+        y: bar.height; width: 100%; height: root.height - bar.height; clip: true;
+        middle := Rectangle {
+            x: Theme.rtl ? 0px : root.taken; width: parent.width - root.taken; height: 100%; clip: true;
+            tools := Rectangle {
+                y: 0px; height: 46px; background: Theme.page;
+                HorizontalLayout {
+                    padding-left: 12px; padding-right: 12px; spacing: 10px; cross-axis-alignment: center;
+                    if !Studio.plan && Studio.sights.length > 0 && Studio.way == 0 && root.words: Segments { layout-order: Theme.at(0); height: 30px; horizontal-stretch: 0; names: [@tr("Pick"), @tr("Move"), @tr("Draw"), @tr("Pin")]; now: Studio.tool; pick(i) => { Hand.act("st\u{1f}tool\u{1f}\{i}"); } }
+                    if !Studio.plan && Studio.sights.length > 0 && Studio.way == 0 && !root.words: HorizontalLayout {
+                        layout-order: Theme.at(0); spacing: 1px; horizontal-stretch: 0;
+                        for n[i] in [@tr("Pick"), @tr("Move"), @tr("Draw"), @tr("Pin")]: IconButton { layout-order: Theme.at(i); width: 28px; height: 28px; dim: 15px; name: n; picked: Studio.tool == i; icon: i == 0 ? "M6 4l12 8-5.500 1.500L9.500 19z" : i == 1 ? "M12 4v16M4 12h16M9.500 6.500L12 4l2.500 2.500M9.500 17.500L12 20l2.500-2.500M6.500 9.500L4 12l2.500 2.500M17.500 9.500L20 12l-2.500 2.500" : i == 2 ? Icons.pen : Icons.pin; clicked => { Hand.act("st\u{1f}tool\u{1f}\{i}"); } }
+                    }
+                    if !Studio.plan && Studio.way > 0: Segments { layout-order: Theme.at(0); height: 30px; horizontal-stretch: 0; names: root.words ? [@tr("Side by side"), @tr("A line between"), @tr("One over the other")] : [@tr("Beside"), @tr("Line"), @tr("Over")]; now: Studio.way - 1; pick(i) => { Hand.act("st\u{1f}way\u{1f}\{i + 1}"); } }
+                    if !Studio.plan && Studio.way == 3: see := TouchArea {
+                        layout-order: Theme.at(1); width: 90px; height: 28px; horizontal-stretch: 0;
+                        accessible-role: slider; accessible-label: @tr("How much of the newer one is seen"); accessible-value: round(Studio.see * 100); accessible-value-minimum: 0; accessible-value-maximum: 100; accessible-value-step: 10;
+                        accessible-action-increment => { Studio.see = min(1, Studio.see + 0.1); }
+                        accessible-action-decrement => { Studio.see = max(0, Studio.see - 0.1); }
+                        moved => { if (self.pressed) { Studio.see = clamp(self.mouse-x / self.width, 0, 1); } }
+                        clicked => { Studio.see = clamp(self.mouse-x / self.width, 0, 1); }
+                        Rectangle { height: 4px; border-radius: 2px; background: Theme.pick; }
+                        Rectangle { x: (parent.width - 14px) * Studio.see; width: 14px; height: 14px; border-radius: 7px; background: Theme.accent; }
+                    }
+                    if !Studio.plan && Studio.pages.length > 1 && root.words: Picker { layout-order: Theme.at(2); height: 30px; min-width: 90px; max-width: 170px; horizontal-stretch: 0; name: @tr("Page"); options: Studio.pages; now: Studio.page; pick(i) => { Hand.act("st\u{1f}page\u{1f}\{i}"); } }
+                    Rectangle { layout-order: Theme.at(3); horizontal-stretch: 1; min-width: 0px; }
+                    if !Studio.plan && Studio.state != "": HorizontalLayout {
+                        layout-order: Theme.at(4); spacing: 6px; cross-axis-alignment: center; horizontal-stretch: 0;
+                        accessible-role: text; accessible-label: Studio.state;
+                        if Studio.live: Rectangle { layout-order: Theme.at(0); width: 8px; height: 8px; border-radius: 4px; background: Studio.busy ? Theme.accent : Theme.good; }
+                        if !Studio.live: Icon { layout-order: Theme.at(0); d: Icons.clock; dim: 14px; ink: Theme.warn; }
+                        if root.words || !Studio.live: Words { layout-order: Theme.at(1); text: Studio.state; font-size: Theme.small; color: Studio.live ? Theme.soft : Theme.warn; overflow: elide; max-width: 210px; }
+                    }
+                    if !Studio.plan && Studio.sights.length > 0 && root.words: Segments { layout-order: Theme.at(5); height: 30px; horizontal-stretch: 0; names: [@tr("Phone"), @tr("Tablet"), @tr("Computer"), @tr("All")]; now: Studio.size; pick(i) => { Hand.act("st\u{1f}size\u{1f}\{i}"); } }
+                    if !Studio.plan && Studio.sights.length > 0 && !root.words: Picker { layout-order: Theme.at(5); height: 30px; min-width: 96px; max-width: 120px; horizontal-stretch: 0; name: @tr("Screen"); options: [@tr("Phone"), @tr("Tablet"), @tr("Computer"), @tr("All")]; now: Studio.size; pick(i) => { Hand.act("st\u{1f}size\u{1f}\{i}"); } }
+                    if Studio.plan: Words { layout-order: Theme.at(5); text: @tr("A first plan: places only, no colours"); font-size: Theme.small; color: Theme.soft; }
+                }
+                Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+            }
+            ground := Rectangle {
+                y: tools.height; width: 100%; height: parent.height - tools.height; background: Theme.well; clip: true;
+                property <length> room: max(120px, self.width - 44px);
+                property <float> shares: Studio.sights.length == 3 ? 4.6 : 1;
+                property <bool> many: Studio.sights.length > 1;
+                // each beside the other takes its part; one alone is as wide as it is, if there is room
+                property <bool> pair: Studio.way == 1 && !self.many;
+                view := Flickable {
+                    width: 100%; height: 100%;
+                    interactive: false;
+                    content-width: max(self.width, row.preferred-width + 44px);
+                    content-height: max(self.height, (Studio.plan ? plan.height : row.preferred-height) + 44px);
+                    row := HorizontalLayout {
+                        visible: !Studio.plan; x: max(22px, (view.content-width - self.preferred-width) / 2); y: 22px; spacing: 18px; alignment: start; cross-axis-alignment: start;
+                        width: self.preferred-width; height: self.preferred-height;
+                        for s[i] in Studio.sights: VerticalLayout {
+                            layout-order: Theme.at(i); spacing: 7px; alignment: start;
+                            v := View { s: s; under: ground.many; k: (ground.many ? (ground.room - 36px) / 1px * s.share / ground.shares / s.width : min(1, (ground.pair ? (ground.room - 14px) / 2 : ground.room) / 1px / s.width)) * Studio.zoom; }
+                            if ground.many: Words { width: v.width; text: s.name; font-size: Theme.small; color: Theme.soft; horizontal-alignment: center; overflow: elide; }
+                        }
+                    }
+                    plan := Plan { visible: Studio.plan; x: 22px; y: 22px; width: min(1000px, ground.room); }
+                }
+                Scroll { x: Theme.rtl ? 0px : parent.width - self.width; height: 100%; whole: view.content-height; seen: view.height; at <=> view.content-y; near: true; }
+                if !Studio.plan && Studio.sights.length == 0 && Studio.none != "": VerticalLayout {
+                    alignment: center; padding-left: 30px; padding-right: 30px; spacing: 10px;
+                    Words { text: Studio.none; font-size: Theme.large; font-weight: 600; wrap: word-wrap; horizontal-alignment: center; accessible-role: text; accessible-label: self.text; }
+                    if Studio.none-note != "": Words { text: Studio.none-note; font-size: Theme.ui; color: Theme.soft; wrap: word-wrap; horizontal-alignment: center; accessible-role: text; accessible-label: self.text; }
+                    HorizontalLayout {
+                        alignment: center; spacing: 8px; padding-top: 6px;
+                        for a[i] in Studio.none-acts: Button { layout-order: Theme.at(i); name: a.name; main: a.tone == "go"; icon: a.icon == "" ? "" : Signs.of(a.icon); clicked => { Hand.act(a.id); } }
+                    }
+                }
+            }
+        }
+        if root.showing && root.tight: Rectangle { background: Theme.veil; TouchArea { clicked => { root.show(false); } scroll-event(e) => { return accept; } } }
+        aside := Rectangle {
+            visible: root.showing; x: Theme.rtl ? parent.width - root.rail - self.width : root.rail; width: root.showing ? root.side-w : 0px; height: 100%; clip: true; background: Theme.page;
+            VerticalLayout {
+                Rectangle { height: 10px; }
+                list := Blocks { vertical-stretch: 1; min-height: 60px; list: Studio.side; wide: 900px; edge: 14px; body: Theme.ui; property <int> part: Studio.part; changed part => { self.to-top(); } }
+                if Studio.foot.length > 0: Rectangle {
+                    height: acts.preferred-height;
+                    Rectangle { y: 0px; height: 1px; background: Theme.line; }
+                    acts := VerticalLayout {
+                        padding: 10px; padding-left: 14px; padding-right: 14px; spacing: 7px;
+                        for a[i] in Studio.foot: HorizontalLayout { alignment: start; Button { name: a.name; main: a.tone == "go"; icon: a.icon == "" ? "" : Signs.of(a.icon); clicked => { Hand.act(a.id); } } }
+                    }
+                }
+            }
+            Rectangle { x: Theme.rtl ? 0px : parent.width - 1px; width: 1px; background: Theme.line; }
+        }
+        if !Nav.focus: Rectangle {
+            x: Theme.rtl ? parent.width - self.width : 0px; width: root.rail; background: Theme.page;
+            VerticalLayout {
+                padding: 7px; spacing: 4px; alignment: start;
+                for n[i] in [@tr("Notes"), @tr("Identity"), @tr("Check"), @tr("Versions"), @tr("Reference and compare"), @tr("A first plan")]: IconButton {
+                    width: 32px; height: 32px; name: n; icon: i == 0 ? Icons.talk : i == 1 ? "M12 3.500a8.500 8.500 0 1 0 0 17c1.500 0 2-1 1.500-2.200-.6-1.600.4-2.800 2-2.800h2.500a2.500 2.500 0 0 0 2.500-2.500c0-5.200-3.800-9.500-8.500-9.500zM8 11h.01M11 7.500h.01M15.500 8.500h.01" : i == 2 ? Icons.check : i == 3 ? Icons.clock : i == 4 ? Icons.split : Icons.panel;
+                    picked: root.showing && Studio.part == i;
+                    clicked => { if (Studio.part == i) { root.show(!root.showing); } else { root.show(true); Hand.act("st\u{1f}part\u{1f}\{i}"); } }
+                }
+            }
+            Rectangle { x: Theme.rtl ? 0px : parent.width - 1px; width: 1px; background: Theme.line; }
+        }
+    }
+}

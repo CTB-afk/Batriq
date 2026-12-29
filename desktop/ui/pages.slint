@@ -1,0 +1,372 @@
+import { Theme, Side } from "theme.slint";
+import { Icons } from "icons.slint";
+import { Icon, Words, Press, IconButton, Button, Face, Bar, Line, Scroll } from "kit.slint";
+import { Nav, Toolbar } from "shell.slint";
+import { Act, Hand, Signs } from "menu.slint";
+import { Compose, Choices, Choice } from "compose.slint";
+import { Block, Blocks, Pile } from "blocks.slint";
+
+export struct Hit { id: string, name: string, note: string, icon: string }
+/// A member on the first page: how he is, and whether he is in the team of the next project.
+export struct Mate { id: string, name: string, mood: string, note: string, on: bool, left: float, low: bool }
+export struct Part { name: string, icon: string }
+
+export component Field inherits Rectangle {
+    in property <string> hint;
+    in-out property <string> text;
+    callback typed(string);
+    height: round(38 * Theme.scale) * 1px;
+    border-radius: 10px;
+    background: Theme.well;
+    border-width: 1px;
+    border-color: input.has-focus ? Theme.accent : Theme.line;
+    forward-focus: input;
+    HorizontalLayout {
+        padding-left: 11px; padding-right: 11px; spacing: 9px; cross-axis-alignment: center;
+        Icon { layout-order: Theme.at(0); d: Icons.find; }
+        Rectangle {
+            layout-order: Theme.at(1);
+            horizontal-stretch: 1;
+            height: 24px;
+            clip: true;
+            input := TextInput { width: 100%; height: 100%; vertical-alignment: center; color: Theme.ink; font-size: Theme.ui; text <=> root.text; horizontal-alignment: Side.right(self.text, Theme.rtl) ? right : left; accessible-label: root.hint; edited => { root.typed(self.text); } }
+            if input.text == "" && input.preedit-text == "": Words { x: Theme.rtl ? -5px : 3px; width: 100%; height: 100%; text: root.hint; font-size: Theme.ui; color: Theme.faint; overflow: elide; }
+        }
+    }
+}
+
+/// Where a project begins: his idea in his own words, and who works on it.
+export component StartPage inherits Rectangle {
+    in property <string> hello;
+    in property <string> note;
+    in property <string> word;
+    in property <string> kept-in; // where the project will be
+    in property <bool> optioned; // the options are open
+    in property <Act> last; // the project he was in last
+    in property <[Mate]> mates;
+    in property <[Act]> examples;
+    in property <bool> choosing; // he is choosing which examples to see
+    in property <[Block]> options;
+    in property <[Choice]> choices;
+    in property <string> folder;
+    in property <image> picture;
+    in property <bool> has-picture;
+    in property <string> trouble;
+    in property <bool> hears;
+    in property <bool> listening;
+    in-out property <string> draft;
+    callback send(string);
+    callback attach;
+    callback unattach;
+    callback pick-folder;
+    callback speak;
+    callback typed(string, int);
+    callback choose(int);
+    callback leave-choices;
+    pure callback take-picture() -> bool;
+    background: Theme.page;
+    forward-focus: box;
+    public function write() { box.focus(); }
+    public function put(text: string, a: int, b: int) { box.put(text, a, b); }
+    property <bool> thinking; // he stopped writing: they think of it
+    property <bool> low-room: root.height < 700px;
+    changed draft => { root.thinking = false; }
+    Timer { interval: 1400ms; running: root.draft != "" && !root.thinking && !Theme.calm && root.visible; triggered => { root.thinking = true; } }
+    // a little light behind them
+    Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: page.y + col.padding-top + 41px - self.height / 2 + page.content-y;
+        width: 460px;
+        height: 230px;
+        visible: Theme.faces;
+        background: @radial-gradient(circle, Theme.accent.with-alpha(Theme.dark ? 13% : 10%) 0%, Theme.accent.with-alpha(0%) 48%);
+    }
+    page := Flickable {
+        y: 52px;
+        width: 100%;
+        height: parent.height - 52px;
+        content-width: self.width;
+        content-height: max(self.height, col.preferred-height);
+        col := VerticalLayout {
+            x: (page.width - self.width) / 2;
+            y: 0px;
+            width: min(720px, page.width - 48px);
+            height: page.content-height;
+            alignment: start;
+            spacing: 12px;
+            padding-top: root.low-room ? 0px : max(6px, (page.height - 620px) * 0.3);
+            padding-bottom: 28px;
+            if Theme.faces: HorizontalLayout {
+                alignment: center;
+                spacing: 14px;
+                for m[i] in root.mates: Face {
+                    layout-order: Theme.at(i); who: m.id; dim: root.low-room ? 58px : 82px; alive: true; off: !m.on;
+                    mood: m.on && root.draft != "" && (m.mood == "idle" || m.mood == "wait") ? (root.thinking ? "think" : "listen") : m.mood;
+                }
+            }
+            Words { text: root.hello; font-size: root.low-room ? 24px * Theme.scale : Theme.hero; font-weight: 600; horizontal-alignment: center; wrap: word-wrap; }
+            Words { text: root.note; color: Theme.soft; horizontal-alignment: center; wrap: word-wrap; }
+            box := Compose {
+                fresh: true;
+                word: root.word;
+                hears: root.hears;
+                listening: root.listening;
+                hint: @tr("What is the project, who uses it, and how should it look?");
+                least: root.low-room ? 52px : 76px;
+                text <=> root.draft;
+                folder: root.folder;
+                choices: root.choices;
+                picture: root.picture;
+                has-picture: root.has-picture;
+                send(t, a) => { root.send(t); }
+                attach => { root.attach(); }
+                unattach => { root.unattach(); }
+                pick-folder => { root.pick-folder(); }
+                speak => { root.speak(); }
+                typed(t, n) => { root.typed(t, n); }
+                choose(i) => { root.choose(i); }
+                leave-choices => { root.leave-choices(); }
+                take-picture => { return root.take-picture(); }
+            }
+            if root.choices.length > 0: Choices { list: root.choices; at: box.at; choose(i) => { root.choose(i); } }
+            if root.trouble != "": Words { text: root.trouble; color: Theme.warn; font-size: Theme.ui; wrap: word-wrap; }
+            HorizontalLayout {
+                spacing: 10px;
+                cross-axis-alignment: center;
+                Words { layout-order: Theme.at(0); horizontal-stretch: 1; text: root.kept-in; font-size: Theme.small; color: Theme.soft; wrap: word-wrap; }
+                Press {
+                    layout-order: Theme.at(1); horizontal-stretch: 0; height: Theme.row; name: @tr("Start options"); picked: root.optioned;
+                    accessible-expandable: true;
+                    accessible-expanded: root.optioned;
+                    clicked => { Hand.act(root.optioned ? "fold\u{1f}start-opts\u{1f}off" : "fold\u{1f}start-opts\u{1f}on"); }
+                    HorizontalLayout {
+                        padding-left: 10px; padding-right: 10px; spacing: 7px; cross-axis-alignment: center;
+                        Words { layout-order: Theme.at(0); text: @tr("Start options"); font-size: Theme.small; font-weight: 500; }
+                        Icon { layout-order: Theme.at(1); d: root.optioned ? Icons.up : Icons.down; dim: 13px; }
+                    }
+                }
+            }
+            if root.options.length > 0: Pile { list: root.options; most: 100000px; }
+            HorizontalLayout {
+                spacing: 10px;
+                for m[i] in root.mates: Press {
+                    layout-order: Theme.at(i);
+                    name: "\{m.name}\{Theme.rtl ? "،" : ","} \{m.note}";
+                    accessible-checkable: true;
+                    accessible-checked: m.on;
+                    horizontal-stretch: 1; preferred-width: 1px; height: card.preferred-height; border-radius: 12px;
+                    border-width: 1px; border-color: m.on ? Theme.member(m.id).with-alpha(55%) : Theme.line;
+                    clicked => { Hand.act("mate\u{1f}\{m.id}"); }
+                    card := VerticalLayout {
+                        padding: 11px; padding-left: 13px; padding-right: 13px; spacing: 4px;
+                        HorizontalLayout {
+                            cross-axis-alignment: center; spacing: 8px;
+                            Words { layout-order: Theme.at(0); horizontal-stretch: 1; text: m.name; font-size: Theme.ui; font-weight: 600; color: m.on ? Theme.member(m.id) : Theme.soft; overflow: elide; }
+                            Icon { layout-order: Theme.at(1); d: m.on ? Icons.check : Icons.plus; dim: 15px; ink: m.on ? Theme.ink : Theme.soft; }
+                        }
+                        Words { text: m.on ? m.note : @tr("Not in this project"); font-size: Theme.small; color: m.low && m.on ? Theme.warn : Theme.soft; overflow: elide; }
+                        Rectangle { height: 5px; if m.left >= 0: Bar { width: 100%; value: m.left; ink: m.on ? (m.low ? Theme.warn : Theme.member(m.id)) : Theme.faint; } }
+                    }
+                }
+            }
+            if root.draft == "" && root.choices.length == 0: HorizontalLayout {
+                spacing: 8px;
+                cross-axis-alignment: center;
+                FlexboxLayout {
+                    layout-order: Theme.at(0);
+                    horizontal-stretch: 1;
+                    spacing: 8px;
+                    flex-direction: Theme.rtl ? row-reverse : row;
+                    for c in root.examples: Button { name: c.name; clicked => { Hand.act(c.id); } }
+                    IconButton { height: Theme.control; icon: root.choosing ? Icons.check : Icons.pen; picked: root.choosing; dim: 15px; name: root.choosing ? @tr("Done choosing") : @tr("Choose which examples show"); clicked => { Hand.act(root.choosing ? "fold\u{1f}asks\u{1f}off" : "fold\u{1f}asks\u{1f}on"); } }
+                }
+            }
+            if root.draft == "" && root.last.id != "": HorizontalLayout {
+                Press {
+                    layout-order: Theme.at(0); horizontal-stretch: 0; height: Theme.row; name: root.last.name;
+                    clicked => { Hand.act(root.last.id); }
+                    HorizontalLayout {
+                        padding-left: 6px; padding-right: 8px; spacing: 9px; cross-axis-alignment: center;
+                        Icon { layout-order: Theme.at(0); d: Icons.clock; dim: 15px; ink: Theme.accent; }
+                        Words { layout-order: Theme.at(1); text: root.last.name; font-size: Theme.ui; color: Theme.accent; overflow: elide; }
+                    }
+                }
+                Rectangle { layout-order: Theme.at(1); horizontal-stretch: 1; }
+            }
+        }
+    }
+    Scroll { x: Theme.rtl ? 0px : parent.width - self.width; y: page.y; height: page.height; whole: page.content-height; seen: page.height; at <=> page.content-y; }
+    Toolbar { y: 0px; width: 100%; }
+}
+
+/// Any page that is only a list of blocks.
+export component SheetPage inherits Rectangle {
+    in property <string> title;
+    in property <[Block]> list;
+    public function to-top() { view.to-top(); }
+    public function to-row(i: int) { view.to-row(i); }
+    background: Theme.page;
+    VerticalLayout {
+        // the page has its own heading; the bar says it only once that one is out of sight
+        Toolbar { title: view.begun ? root.title : ""; }
+        view := Blocks { list: root.list; vertical-stretch: 1; }
+    }
+}
+
+/// The settings have the only list at the side, and one clear way back.
+export component SettingsPage inherits Rectangle {
+    in property <[Block]> list;
+    in property <[Part]> parts;
+    in property <int> part;
+    callback pick-part(int);
+    public function to-top() { view.to-top(); }
+    background: Theme.page;
+    changed visible => { if (!self.visible && search.text != "") { search.text = ""; } }
+    property <length> side: clamp(root.width * 0.24, 200px, 252px);
+    Rectangle {
+        x: Theme.rtl ? parent.width - self.width : 0px;
+        width: root.side;
+        height: 100%;
+        background: Theme.side;
+        WindowMoveArea { height: 52px; y: 0px; }
+        VerticalLayout {
+            padding-left: 10px; padding-right: 10px; spacing: 2px; alignment: start;
+            HorizontalLayout {
+                height: 52px;
+                padding-right: Theme.rtl ? Nav.corner - 6px : 0px;
+                cross-axis-alignment: center;
+                Press {
+                    layout-order: Theme.at(0); horizontal-stretch: 0; height: Theme.row; name: @tr("Back");
+                    clicked => { Nav.back(); }
+                    HorizontalLayout {
+                        padding-left: 8px; padding-right: 10px; spacing: 8px; cross-axis-alignment: center;
+                        Icon { layout-order: Theme.at(0); d: Theme.rtl ? Icons.right : Icons.left; dim: 14px; }
+                        Words { layout-order: Theme.at(1); text: @tr("Back"); font-size: Theme.ui; }
+                    }
+                }
+                Rectangle { layout-order: Theme.at(1); horizontal-stretch: 1; }
+            }
+            search := Field { background: Theme.page; hint: @tr("Search the settings"); typed(t) => { Hand.typed("find-settings", t); } }
+            Rectangle { height: 6px; }
+            for p[i] in root.parts: Press {
+                name: p.name;
+                picked: root.part == i && search.text == "";
+                height: Theme.row;
+                border-radius: 8px;
+                clicked => { search.text = ""; Hand.typed("find-settings", ""); root.pick-part(i); }
+                HorizontalLayout {
+                    padding-left: 10px; padding-right: 10px; spacing: 11px; cross-axis-alignment: center;
+                    Icon { layout-order: Theme.at(0); d: Signs.of(p.icon); }
+                    Words { layout-order: Theme.at(1); text: p.name; font-size: Theme.ui; horizontal-stretch: 1; font-weight: root.part == i && search.text == "" ? 600 : 400; overflow: elide; }
+                }
+            }
+        }
+        Rectangle { x: Theme.rtl ? 0px : parent.width - 1px; width: 1px; height: 100%; background: Theme.line; }
+    }
+    Rectangle {
+        x: Theme.rtl ? 0px : root.side;
+        width: parent.width - root.side;
+        height: 100%;
+        WindowMoveArea { height: 52px; y: 0px; }
+        view := Blocks { y: 52px; height: parent.height - 52px; list: root.list; wide: 680px; }
+    }
+}
+
+/// What comes over the page: a question, a file, a comparison.
+export component Modal inherits Rectangle {
+    in property <[Block]> list;
+    in property <bool> large;
+    background: Theme.veil;
+    TouchArea { clicked => { Hand.act("shut"); } scroll-event(e) => { return accept; } }
+    // the Tab key stays inside
+    FocusScope { width: 0px; height: 0px; focus-gained(r) => { keys.focus(); } }
+    keys := FocusScope {
+        // nothing is chosen for him: Enter alone does nothing here
+        init => { self.focus(); }
+        capture-key-pressed(e) => { if (Nav.keying && e.text != Key.Escape && e.text != Key.Tab) { Nav.take-key(e.text, e.modifiers.control, e.modifiers.shift, e.modifiers.alt); return accept; } return reject; }
+        key-pressed(e) => { if (e.text == Key.Escape) { Hand.act("shut"); return accept; } return reject; }
+        Rectangle {
+            width: min(root.large ? 960px : 520px, root.width - 48px);
+            height: inside.preferred-height + 40px;
+            border-radius: 16px;
+            background: Theme.raised;
+            border-width: 1px;
+            border-color: Theme.line;
+            drop-shadow-blur: 50px;
+            drop-shadow-offset-y: 16px;
+            drop-shadow-color: Theme.shade;
+            TouchArea { }
+            inside := Pile { x: 22px; y: 20px; width: parent.width - 44px; list: root.list; most: root.height - 120px; }
+        }
+    }
+    FocusScope { width: 0px; height: 0px; focus-gained(r) => { keys.focus(); } }
+}
+
+/// One place to go anywhere by typing.
+export component Finder inherits Rectangle {
+    in property <[Hit]> hits;
+    in-out property <int> now;
+    callback look(string);
+    callback go(string);
+    callback leave;
+    background: Theme.veil;
+    TouchArea { clicked => { root.leave(); } scroll-event(e) => { return accept; } }
+    forward-focus: field;
+    init => { field.focus(); root.look(Nav.commands ? ">" : ""); }
+    keys := FocusScope {
+        capture-key-pressed(e) => {
+            if (e.text == Key.Escape) { root.leave(); return accept; }
+            if (e.text == Key.DownArrow) { root.now = min(root.now + 1, root.hits.length - 1); root.show-now(); return accept; }
+            if (e.text == Key.UpArrow) { root.now = max(root.now - 1, 0); root.show-now(); return accept; }
+            if (e.text == Key.Return) { if (root.hits.length > 0) { root.go(root.hits[root.now].id); } return accept; }
+            return reject;
+        }
+        Rectangle {
+            y: max(40px, root.height * 0.14);
+            width: min(580px, root.width - 40px);
+            height: inside.preferred-height;
+            border-radius: 14px;
+            background: Theme.raised;
+            border-width: 1px;
+            border-color: Theme.line;
+            drop-shadow-blur: 50px;
+            drop-shadow-offset-y: 16px;
+            drop-shadow-color: Theme.shade;
+            TouchArea { }
+            inside := VerticalLayout {
+                padding: 8px;
+                spacing: 6px;
+                field := Field { height: 44px; border-width: 0px; background: transparent; hint: Nav.commands ? @tr("What do you want to do?") : @tr("Where do you want to go?"); typed(t) => { root.now = 0; root.look(Nav.commands ? ">" + t : t); } }
+                Line { }
+                list := Flickable {
+                    height: min(root.hits.length * 40px, root.height * 0.55);
+                    content-height: root.hits.length * 40px;
+                    content-width: self.width;
+                    for h[i] in root.hits: Press {
+                        x: 0px; y: i * 40px; width: list.width;
+                        name: h.name; height: 39px; picked: i == root.now;
+                        clicked => { root.go(h.id); }
+                        HorizontalLayout { padding-left: 10px; padding-right: 10px; spacing: 10px; cross-axis-alignment: center; Icon { layout-order: Theme.at(0); d: Signs.of(h.icon); } Words { layout-order: Theme.at(1); text: h.name; horizontal-stretch: 1; overflow: elide; horizontal-alignment: Theme.rtl ? right : left; } Words { layout-order: Theme.at(2); text: h.note; font-size: Theme.small; color: Theme.faint; } }
+                    }
+                }
+                if root.hits.length == 0: Words { height: 38px; text: @tr("Nothing by that name."); color: Theme.faint; horizontal-alignment: center; }
+            }
+        }
+    }
+    function show-now() {
+        if (root.now * 40px + list.content-y < 0px) { list.content-y = -root.now * 40px; }
+        if (root.now * 40px + 40px + list.content-y > list.height) { list.content-y = list.height - root.now * 40px - 40px; }
+    }
+}
+/// The first time: only who works for him, and how each gets ready.
+export component WelcomePage inherits Rectangle {
+    in property <[Block]> list;
+    background: Theme.page;
+    VerticalLayout {
+        Rectangle {
+            height: 52px;
+            WindowMoveArea { }
+        }
+        Blocks { vertical-stretch: 1; list: root.list; wide: 640px; }
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "v": 2,
+  "id": "825e1d50-a5af-478f-9398-7912c64edd03",
+  "title": "بدون مجلد",
+  "folder": null,
+  "team": [
+    "claude",
+    "chatgpt",
+    "gemini"
+  ],
+  "created": "2026-12-24T16:43:06.971Z",
+  "updated": "2026-12-24T16:43:06.973Z",
+  "messages": [],
+  "chat": [],
+  "turn": null,
+  "side": [],
+  "waiting": [],
+  "tasks": [],
+  "made": [],
+  "pictures": 0
+}

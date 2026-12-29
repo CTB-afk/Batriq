@@ -1,0 +1,77 @@
+{
+  "characters": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "batriq"
+  ],
+  "viewBox": "0 0 100 100",
+  "frameCount": 16,
+  "frameIndex": "00-15",
+  "pngSize": 192,
+  "static": "{character}/{state}/static.svg",
+  "frames": "{character}/{state}/{format}/{index}.{format}",
+  "previewOnly": "{character}/{state}/preview.gif",
+  "states": [
+    {
+      "name": "held",
+      "frameMs": 70,
+      "loop": true,
+      "durationMs": 1120,
+      "staticFrame": 4
+    },
+    {
+      "name": "fly",
+      "frameMs": 40,
+      "loop": true,
+      "durationMs": 640,
+      "staticFrame": 3
+    },
+    {
+      "name": "bump",
+      "frameMs": 30,
+      "loop": false,
+      "durationMs": 480,
+      "staticFrame": 5
+    },
+    {
+      "name": "dizzy",
+      "frameMs": 80,
+      "loop": true,
+      "durationMs": 1280,
+      "staticFrame": 2
+    },
+    {
+      "name": "land",
+      "frameMs": 40,
+      "loop": false,
+      "durationMs": 640,
+      "staticFrame": 5
+    },
+    {
+      "name": "carry",
+      "frameMs": 60,
+      "loop": true,
+      "durationMs": 960,
+      "staticFrame": 3
+    },
+    {
+      "name": "read",
+      "frameMs": 110,
+      "loop": true,
+      "durationMs": 1760,
+      "staticFrame": 4
+    },
+    {
+      "name": "search",
+      "frameMs": 90,
+      "loop": true,
+      "durationMs": 1440,
+      "staticFrame": 3
+    }
+  ],
+  "illustrations": [
+    "empty",
+    "offline"
+  ]
+}

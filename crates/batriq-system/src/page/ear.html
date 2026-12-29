@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Batriq</title>
+<style>
+:root{color-scheme:light dark;font:15px/1.7 "Segoe UI",Tahoma,sans-serif}
+body{margin:0;min-height:100vh;display:grid;align-content:center;gap:14px;padding:22px;box-sizing:border-box;background:light-dark(#fbfaf7,#1c1b1a);color:light-dark(#23211f,#ece9e4)}
+p{margin:0}#said{min-height:3.4em;max-height:6.8em;overflow:auto;opacity:.75;overflow-wrap:anywhere}
+button{justify-self:start;font:inherit;padding:6px 18px;border-radius:8px;border:1px solid light-dark(#d9d5cd,#45423e);background:none;color:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<p id="note"></p><p id="said" dir="auto"></p><button id="stop" type="button"></button>
+<script>
+// The small window of the browser that listens. What it hears stays in this page until the app reads it.
+const ear = (window.batriqEar = { state: "opening", text: "", trouble: "", stop });
+const Speech = window.SpeechRecognition ?? window.webkitSpeechRecognition;
+const QUIET = 60_000; // nobody has said anything for this long: the microphone is closed
+const at = (id) => document.getElementById(id);
+const join = (a, b) => (a && b ? `${a} ${b}` : a + b);
+const lang = decodeURIComponent(location.hash.slice(1)) || "ar-SA";
+const ar = lang.startsWith("ar");
+document.documentElement.dir = ar ? "rtl" : "ltr";
+at("note").textContent = ar ? "تكلّم، وكلامك ينكتب في بطريق. تقفل هذه النافذة وحدها لما توقف." : "Speak, and it is written in Batriq. This window closes by itself when you stop.";
+at("stop").textContent = ar ? "أوقف المايك" : "Stop the microphone";
+at("stop").onclick = () => stop();
+let kept = "", fixed = "", maybe = "", stopping = false, failed = 0, last = Date.now(), r = null;
+const show = () => {
+  ear.text = join(join(kept, fixed), maybe).trim();
+  at("said").textContent = ear.text;
+  at("said").scrollTop = 1e6;
+};
+const end = (why = "") => {
+  if (ear.state === "over") return;
+  show();
+  ear.trouble = why;
+  ear.state = "over";
+};
+function stop() {
+  if (stopping) return;
+  stopping = true;
+  try { r?.stop(); } catch { /* not started */ }
+  setTimeout(end, 2500); // the last words arrive a moment after stopping
+}
+function begin() {
+  let fatal = "";
+  r = new Speech();
+  r.lang = lang;
+  r.continuous = r.interimResults = true;
+  r.onstart = () => { if (ear.state === "opening") ear.state = "on"; };
+  r.onresult = (e) => {
+    if (ear.state === "over") return;
+    const words = (final) => [...e.results].filter((x) => x.isFinal === final).map((x) => x[0].transcript.trim()).filter(Boolean).join(" ");
+    fixed = words(true);
+    maybe = words(false);
+    if (fixed || maybe) { last = Date.now(); failed = 0; }
+    show();
+  };
+  r.onerror = (e) => {
+    if (e.error === "network") failed++;
+    else if (["not-allowed", "service-not-allowed", "audio-capture", "language-not-supported"].includes(e.error)) fatal = e.error;
+  };
+  r.onend = () => {
+    if (ear.state === "over") return;
+    // the service closes by itself after a silence: what it heard stays, and it is opened again
+    kept = join(kept, join(fixed, maybe));
+    fixed = maybe = "";
+    show();
+    if (stopping) return end();
+    if (fatal || failed > 3) return end(fatal || "network");
+    setTimeout(() => { if (!stopping && ear.state !== "over") begin(); }, failed ? 600 : 0);
+  };
+  try { r.start(); } catch { end("network"); }
+}
+setInterval(() => { if (ear.state === "on" && !stopping && Date.now() - last > QUIET) { ear.trouble = "quiet"; stopping = true; end("quiet"); } }, 1000);
+if (Speech) begin();
+else end("service-not-allowed");
+</script>
+</body>
+</html>
