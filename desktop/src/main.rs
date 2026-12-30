@@ -41,7 +41,7 @@ use desk::Desk;
 use slint::winit_030::winit::event::WindowEvent;
 use slint::winit_030::{EventResult, WinitWindowAccessor, winit};
 use slint::{CloseRequestResponse, ComponentHandle, PhysicalPosition, PhysicalSize};
-use std::cell::{Cell, RefCell};
+use std::cell::Cell;
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::atomic::Ordering::Relaxed;
@@ -71,7 +71,7 @@ fn data() -> Result<PathBuf, String> {
 fn name_of(data: &std::path::Path) -> String {
     called("Batriq", data)
 }
-const STILL_OPEN: &str = "نسخة ثانية من بطريق لسه مفتوحة وتحفظ شغلها. انتظر دقيقة ثم افتح هذه مرة ثانية.\n\nAnother version of Batriq is still open and saving its work. Wait a minute, then open this one again.";
+const STILL_OPEN: &str = "Another version of Batriq is still open and saving its work. Wait a minute, then open this one again.\n\nنسخة ثانية من بطريق لسه مفتوحة وتحفظ شغلها. انتظر دقيقة ثم افتح هذه مرة ثانية.";
 fn called(what: &str, data: &std::path::Path) -> String {
     let s = data.to_string_lossy().to_lowercase();
     let n = s.bytes().fold(0xcbf2_9ce4_8422_2325_u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3));
@@ -118,17 +118,42 @@ fn cannot(why: &str) {
         .set_level(rfd::MessageLevel::Error)
         .set_title("Batriq")
         .set_description(format!(
-            "تعذّر بدء بطريق. لم يُحذف شيء من بياناتك.\nBatriq could not start. Nothing of yours was deleted.\n\n{why}"
+            "Batriq could not start. Nothing of yours was deleted.\nتعذّر بدء بطريق. لم يُحذف شيء من بياناتك.\n\n{why}"
         ))
         .show();
 }
+fn icon_png(px: u32) -> &'static [u8] {
+    match px {
+        16 => include_bytes!("../../assets/batriq/icon-16.png"),
+        20 => include_bytes!("../../assets/batriq/icon-20.png"),
+        24 => include_bytes!("../../assets/batriq/icon-24.png"),
+        32 => include_bytes!("../../assets/batriq/icon-32.png"),
+        40 => include_bytes!("../../assets/batriq/icon-40.png"),
+        48 => include_bytes!("../../assets/batriq/icon-48.png"),
+        _ => include_bytes!("../../assets/batriq/icon-64.png"),
+    }
+}
+fn winit_icon(px: u32) -> Option<winit::window::Icon> {
+    let (rgba, w, h) = shell::icon_rgba(icon_png(px))?;
+    winit::window::Icon::from_rgba(rgba, w, h).ok()
+}
+fn slint_icon(px: u32) -> Option<slint::Image> {
+    let (rgba, w, h) = shell::icon_rgba(icon_png(px))?;
+    let buf = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&rgba, w, h);
+    Some(slint::Image::from_rgba8(buf))
+}
 fn select_window() -> Result<(), slint::PlatformError> {
     if std::env::var_os("SLINT_BACKEND").is_none() {
+        let (sm, big) = shell::icon_sizes();
+        let (small_icon, taskbar_icon) = (winit_icon(sm), winit_icon(big));
         slint::BackendSelector::new()
             .backend_name("winit".into())
-            .with_winit_window_attributes_hook(|a| {
+            .with_winit_window_attributes_hook(move |a| {
                 use winit::platform::windows::{CornerPreference, WindowAttributesExtWindows};
-                a.with_corner_preference(CornerPreference::Round).with_undecorated_shadow(true)
+                a.with_corner_preference(CornerPreference::Round)
+                    .with_undecorated_shadow(true)
+                    .with_window_icon(small_icon.clone())
+                    .with_taskbar_icon(taskbar_icon.clone())
             })
             .select()?;
     }
@@ -397,13 +422,13 @@ fn outside(app: &App, desk: &Desk) {
     });
 }
 /// Closing the window leaves the work going on beside the clock, unless he chose otherwise.
-fn close(app: &App, desk: &Desk, tray: &Rc<RefCell<Option<Tray>>>) {
+fn close(app: &App, desk: &Desk) {
     let leave = {
-        let (me, w, tray) = (desk.clone(), app.as_weak(), tray.clone());
+        let (me, w) = (desk.clone(), app.as_weak());
         move || {
             let Some(a) = w.upgrade() else { return };
             me.keep_place(&a);
-            if tray.borrow().is_some() && me.prefs.on("keep-open", true) {
+            if desk::TRAY.with_borrow(Option::is_some) && me.prefs.on("keep-open", true) {
                 let _ = a.hide();
                 me.hide_beside();
                 me.focused.store(false, Relaxed);
@@ -429,6 +454,10 @@ fn close(app: &App, desk: &Desk, tray: &Rc<RefCell<Option<Tray>>>) {
 }
 fn beside_the_clock(desk: &Desk) -> Option<Tray> {
     let t = Tray::new().inspect_err(|e| tracing::warn!("no place beside the clock: {e}")).ok()?;
+    let (sm, _) = shell::icon_sizes();
+    if let Some(icon) = slint_icon(sm) {
+        t.set_tray_icon(icon);
+    }
     t.set_open_name(desk.t("Open Batriq", "افتح بطريق").into());
     t.set_quit_name(desk.t("Quit", "اقفل التطبيق").into());
     t.set_stop_name(desk.t("Stop everything", "أوقف الكل").into());
@@ -469,7 +498,7 @@ fn start() -> Result<(), String> {
     // he said it and the app could not finish it then
     if let Some(left) = privacy::erase(&data).filter(|l| !l.is_empty()) {
         return Err(format!(
-            "لم نقدر نحذف كل بياناتك، لأن برنامجاً آخر يستخدمها. اقفله ثم افتح بطريق مرة ثانية.\nSome of your data could not be deleted, because another program holds it. Close it, then open Batriq again.\n\n{}",
+            "Some of your data could not be deleted, because another program holds it. Close it, then open Batriq again.\nلم نقدر نحذف كل بياناتك، لأن برنامجاً آخر يستخدمها. اقفله ثم افتح بطريق مرة ثانية.\n\n{}",
             left.join("\n")
         ));
     }
@@ -515,8 +544,8 @@ fn start() -> Result<(), String> {
     listen(&app, &desk);
     outside(&app, &desk);
     desk.phone_at_start();
-    let tray = Rc::new(RefCell::new(beside_the_clock(&desk)));
-    close(&app, &desk, &tray);
+    desk::TRAY.with(|t| *t.borrow_mut() = beside_the_clock(&desk));
+    close(&app, &desk);
     let me = desk.clone();
     let end = desk.clone();
     let called = first
@@ -586,7 +615,7 @@ fn start() -> Result<(), String> {
     let kept = data.clone();
     slint::Timer::single_shot(Duration::from_millis(400), move || update::say_open(&kept));
     slint::run_event_loop_until_quit().map_err(|e| e.to_string())?;
-    drop(tray.borrow_mut().take());
+    desk::TRAY.with(|t| drop(t.borrow_mut().take()));
     let saved = run.block_on(desk.close());
     if !saved {
         tracing::error!("the last changes were not saved");
@@ -607,7 +636,7 @@ fn start() -> Result<(), String> {
         if let Err(e) = copied {
             tracing::error!("the records could not be copied: {e}");
             let _ = std::fs::remove_dir_all(&p.new);
-            return Err("ما قدرنا ننسخ سجلاتك قبل التحديث، فما تغيّر شيء. افتح بطريق من جديد.\n\nYour records could not be copied before the update, so nothing was changed. Open Batriq again.".into());
+            return Err("Your records could not be copied before the update, so nothing was changed. Open Batriq again.\n\nما قدرنا ننسخ سجلاتك قبل التحديث، فما تغيّر شيء. افتح بطريق من جديد.".into());
         }
         batriq_system::update::change(&p);
         return Ok(());

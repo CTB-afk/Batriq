@@ -647,7 +647,7 @@ impl Desk {
                 self.dressed();
                 self.say(self.t("This section is back to how it came.", "رجع هذا القسم لوضعه الأصلي."), false);
             }
-            "language" => self.set_language(n() == 0),
+            "language" => self.set_language(n() == 1),
             _ => return false,
         }
         true

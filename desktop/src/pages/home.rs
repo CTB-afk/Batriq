@@ -1073,8 +1073,8 @@ pub fn welcome(s: &mut Sheet, c: &Ctx) {
         "language",
         l.t("Language", "اللغة"),
         "",
-        vec!["العربية".into(), "English".into()],
-        i32::from(l == Lang::En),
+        vec!["English".into(), "العربية".into()],
+        i32::from(l == Lang::Ar),
     );
     if !on.is_empty() && !busy {
         s.acts([act(l.t("Begin", "ابدأ"), "first-done").go()]);
@@ -1560,8 +1560,8 @@ fn section(s: &mut Sheet, c: &Ctx, part: usize) {
                 "language",
                 l.t("Language", "اللغة"),
                 "",
-                vec!["العربية".into(), "English".into()],
-                i32::from(l == Lang::En),
+                vec!["English".into(), "العربية".into()],
+                i32::from(l == Lang::Ar),
             );
             s.line();
             s.switch(

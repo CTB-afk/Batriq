@@ -89,6 +89,8 @@ pub const KEYS: &str = "keys";
 thread_local! {
     /// The plan in a window of its own, once he asked for it.
     pub static BESIDE: RefCell<Option<Beside>> = const { RefCell::new(None) };
+    /// The icon and menu beside the clock, kept in sync when the language changes.
+    pub static TRAY: RefCell<Option<batriq_ui::Tray>> = const { RefCell::new(None) };
     static SCREEN: RefCell<Option<Screen>> = const { RefCell::new(None) };
 }
 /// Where he was, and whether the plan had its own window.
@@ -120,7 +122,7 @@ impl Desk {
         if let Value::Object(l) = prefs.get("drafts") {
             l.iter().for_each(|(k, v)| kept.typed(k, v.as_str().unwrap_or_default()));
         }
-        let arabic = prefs.text("language") != "en";
+        let arabic = prefs.is_arabic();
         crate::md::ENGLISH.store(!arabic, Relaxed);
         let (draw, asked) = channel();
         let left = prefs.get(HERE).as_i64().filter(|t| now() - t > ABSENT);
@@ -234,9 +236,20 @@ impl Desk {
                 b.global::<Theme>().set_rtl(ar);
             }
         });
+        self.sync_tray();
         if let Err(e) = slint::select_bundled_translation(if ar { "ar" } else { "" }) {
             tracing::error!("the language did not change: {e}");
         }
+    }
+    /// Updates the system tray context menu labels to match the active language.
+    pub fn sync_tray(&self) {
+        TRAY.with_borrow(|t| {
+            if let Some(t) = t {
+                t.set_open_name(self.t("Open Batriq", "افتح بطريق").into());
+                t.set_stop_name(self.t("Stop everything", "أوقف الكل").into());
+                t.set_quit_name(self.t("Quit", "اقفل التطبيق").into());
+            }
+        });
     }
     pub fn set_language(&self, arabic: bool) {
         self.prefs.set("language", json!(if arabic { "ar" } else { "en" }));

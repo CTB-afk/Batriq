@@ -11,7 +11,13 @@ fn came_with() -> std::io::Result<()> {
         all.extend(pack::inside(&extension, "extension/")?);
     }
     all.push(("THIRD_PARTY_LICENSES.md".into(), top.join("THIRD_PARTY_LICENSES.md")));
-    for d in ["../seed", "../extension/dist", "../THIRD_PARTY_LICENSES.md", "../crates/batriq-core/src/pack.rs"] {
+    for d in [
+        "../seed",
+        "../extension/dist",
+        "../THIRD_PARTY_LICENSES.md",
+        "../crates/batriq-core/src/pack.rs",
+        "../assets/app.ico",
+    ] {
         println!("cargo::rerun-if-changed={d}");
     }
     let out = std::env::var("OUT_DIR").map_err(std::io::Error::other)?;

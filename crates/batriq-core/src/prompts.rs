@@ -218,8 +218,10 @@ static PAGES: LazyLock<Environment<'static>> = LazyLock::new(|| {
     for (name, n) in numbers {
         e.add_global(name, n);
     }
-    let all = concat!(include_str!("../prompts/parts.jinja"), include_str!("../prompts/turns.jinja"));
-    if let Err(e) = e.add_template("turns", all) {
+    static TEMPLATES: LazyLock<String> = LazyLock::new(|| {
+        concat!(include_str!("../prompts/parts.jinja"), include_str!("../prompts/turns.jinja")).replace("\r\n", "\n")
+    });
+    if let Err(e) = e.add_template("turns", &TEMPLATES) {
         unreachable!("the prompts are part of the program and are tested: {e:#}");
     }
     e

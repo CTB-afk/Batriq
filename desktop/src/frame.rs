@@ -654,7 +654,7 @@ fn commands(c: &Ctx, q: &str) -> Vec<batriq_ui::Hit> {
             },
             cmd(&["simple", if simple { "0" } else { "1" }]),
         ),
-        ("talk", l.t("العربية", "English"), cmd(&["language", if l == Lang::Ar { "1" } else { "0" }])),
+        ("talk", l.t("العربية", "English"), cmd(&["language", if l == Lang::Ar { "0" } else { "1" }])),
         ("pen", l.t("Change the keys", "غيّر الاختصارات"), "to-keys".to_string()),
     ];
     out.extend(more.into_iter().map(|(i, n, id)| hit(i, n, String::new(), id)));

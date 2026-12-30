@@ -26,6 +26,10 @@ impl Prefs {
     pub fn text(&self, k: &str) -> String {
         self.data().s(k).into()
     }
+    /// English is the primary default language unless Arabic ("ar") was explicitly selected.
+    pub fn is_arabic(&self) -> bool {
+        self.text("language") == "ar"
+    }
     pub fn set(&self, k: &str, v: Value) {
         let mut d = self.data();
         if d[k] == v {
@@ -46,5 +50,26 @@ impl Prefs {
         let l: Vec<String> =
             ids.iter().filter(|m| self.data().l("team").iter().any(|x| x == *m)).map(|m| m.to_string()).collect();
         if l.is_empty() { ids.iter().map(|m| m.to_string()).collect() } else { l }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Prefs;
+    use serde_json::{Value, json};
+
+    #[test]
+    fn english_is_the_primary_default_language() {
+        let dir = std::env::temp_dir().join(format!("batriq-prefs-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let p = Prefs::open(&dir);
+        assert!(!p.is_arabic(), "fresh install without window.json must default to English");
+        p.set("language", json!("ar"));
+        assert!(p.is_arabic());
+        p.set("language", json!("en"));
+        assert!(!p.is_arabic());
+        p.set("language", Value::Null);
+        assert!(!p.is_arabic(), "cleared language preference must fall back to English");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

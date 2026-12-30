@@ -15,12 +15,35 @@ use windows::Win32::System::Threading::{
 };
 use windows::Win32::UI::Shell::ShellExecuteW;
 use windows::Win32::UI::WindowsAndMessaging::{
-    ASFW_ANY, AllowSetForegroundWindow, FLASHW_TIMERNOFG, FLASHW_TRAY, FLASHWINFO, FlashWindowEx, SW_SHOWNORMAL,
+    ASFW_ANY, AllowSetForegroundWindow, FLASHW_TIMERNOFG, FLASHW_TRAY, FLASHWINFO, FlashWindowEx, GetSystemMetrics,
+    SM_CXICON, SM_CXSMICON, SW_SHOWNORMAL,
 };
 use windows::core::{HSTRING, PCWSTR, w};
 
 /// Who the app is for Windows. The installer registers the same name.
 pub const APP_ID: &str = "Batriq.App";
+
+/// Exact small (tray / title) and large (taskbar) icon pixel sizes for the active Windows DPI,
+/// snapped to our pre-filtered supersampled icon frames so Windows never point-samples a 256px bitmap.
+pub fn icon_sizes() -> (u32, u32) {
+    // SAFETY: GetSystemMetrics reads process-DPI system metrics with no pointers or side effects.
+    let (sm, big) = unsafe { (GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CXICON)) };
+    let snap = |v: i32, choices: &[u32], fallback: u32| -> u32 {
+        if v <= 0 {
+            return fallback;
+        }
+        let v = v as u32;
+        choices.iter().copied().find(|&c| c >= v).unwrap_or(*choices.last().unwrap_or(&fallback))
+    };
+    (snap(sm, &[16, 20, 24, 32], 24), snap(big, &[32, 40, 48, 64], 32))
+}
+
+/// Decodes an embedded PNG icon frame to straight RGBA8 pixels.
+pub fn icon_rgba(png: &[u8]) -> Option<(Vec<u8>, u32, u32)> {
+    let img = image::load_from_memory_with_format(png, image::ImageFormat::Png).ok()?.into_rgba8();
+    let (w, h) = img.dimensions();
+    Some((img.into_raw(), w, h))
+}
 
 fn wide(s: &OsStr) -> Vec<u16> {
     s.encode_wide().chain([0]).collect()

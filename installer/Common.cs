@@ -11,7 +11,7 @@ static class Its {
   public static string Dir { get { return Path.Combine(Local, "Programs", Id); } }
   public static string Data { get { return Environment.GetEnvironmentVariable("BATRIQ_DATA") ?? Path.Combine(Local, Id); } }
   public static string Version { get { return Assembly.GetExecutingAssembly().GetName().Version.ToString(3); } }
-  static readonly bool arabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" || CultureInfo.CurrentCulture.TwoLetterISOLanguageName == "ar" || !CultureInfo.CurrentUICulture.Name.StartsWith("en");
+  static readonly bool arabic = false;
   public static bool Arabic = arabic;
   public static string T(string ar, string en) { return Arabic ? ar : en; }
   static MessageBoxOptions Side { get { return Arabic ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign : 0; } }

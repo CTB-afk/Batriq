@@ -93,7 +93,6 @@ export global Data {
 export component App inherits Window {
     in property <string> name: "Batriq";
     title: root.name;
-    icon: @image-url("../../assets/icon-256.png");
     no-frame: true;
     resize-border-width: Nav.full || Nav.screen ? 0px : 6px;
     preferred-width: 1240px;
@@ -285,7 +284,6 @@ export component Beside inherits Window {
     /// It stays with this project, whichever one is open in the first window.
     in property <bool> stays;
     title: "\{root.name} · Batriq";
-    icon: @image-url("../../assets/icon-256.png");
     no-frame: true;
     resize-border-width: Nav.full ? 0px : 6px;
     preferred-width: 560px; preferred-height: 760px;
@@ -338,7 +336,6 @@ export component Recover inherits Window {
     in-out property <string> code <=> box.text;
     callback open;
     title: "Batriq";
-    icon: @image-url("../../assets/icon-256.png");
     no-frame: true;
     preferred-width: 520px; preferred-height: 400px; min-width: 440px; min-height: 380px;
     background: Theme.page;
@@ -347,21 +344,21 @@ export component Recover inherits Window {
     forward-focus: box;
     VerticalLayout {
         padding: 28px; padding-top: 48px; spacing: 12px; alignment: center;
-        Text { text: "سجلاتك مشفرة. اكتب رمز الاسترداد"; font-size: 20px; font-weight: 600; color: Theme.ink; horizontal-alignment: right; wrap: word-wrap; }
-        Text { text: "ويندوز على هذا الجهاز ما يعرف الرمز. ما تغيّر شيء من بياناتك."; color: Theme.soft; horizontal-alignment: right; wrap: word-wrap; }
-        Text { text: "Your records are encrypted, and Windows on this computer does not know the code. Write the recovery code. Nothing of yours was changed."; color: Theme.soft; wrap: word-wrap; }
+        Text { text: "Your records are encrypted. Enter your recovery code."; font-size: 20px; font-weight: 600; color: Theme.ink; wrap: word-wrap; }
+        Text { text: "Windows on this computer does not have the key. Nothing of yours was changed."; color: Theme.soft; wrap: word-wrap; }
+        Text { text: "سجلاتك مشفرة، وويندوز على هذا الجهاز لا يملك المفتاح. اكتب رمز الاسترداد. لم يتغير شيء من بياناتك."; color: Theme.soft; horizontal-alignment: right; wrap: word-wrap; }
         Rectangle {
             height: 40px; border-radius: 8px; border-width: 1px; border-color: box.has-focus ? Theme.accent : Theme.line; background: Theme.raised;
             box := TextInput {
                 x: 12px; width: parent.width - 24px; height: 100%; vertical-alignment: center; single-line: true; color: Theme.ink; font-size: Theme.body;
-                accessible-role: text-input; accessible-label: "رمز الاسترداد / Recovery code";
+                accessible-role: text-input; accessible-label: "Recovery code / رمز الاسترداد";
                 accepted => { root.open(); }
             }
         }
-        if root.says != "": Text { text: root.says; color: Theme.bad; horizontal-alignment: right; wrap: word-wrap; }
+        if root.says != "": Text { text: root.says; color: Theme.bad; wrap: word-wrap; }
         HorizontalLayout {
             alignment: end;
-            Button { name: "افتح · Open"; main: true; clicked => { root.open(); } }
+            Button { name: "Open · افتح"; main: true; clicked => { root.open(); } }
         }
     }
     WindowMoveArea { height: 44px; y: 0px; }
@@ -370,6 +367,7 @@ export component Recover inherits Window {
 
 /// Beside the clock, while the window is closed and the work goes on.
 export component Tray inherits SystemTrayIcon {
+    in property <image> tray-icon: @image-url("../../assets/batriq/icon-32.png");
     in property <string> note: "Batriq";
     in property <string> open-name;
     in property <string> quit-name;
@@ -377,7 +375,7 @@ export component Tray inherits SystemTrayIcon {
     callback open;
     callback stop;
     callback quit;
-    icon: @image-url("../../assets/icon-256.png");
+    icon: root.tray-icon;
     tooltip: root.note;
     clicked => { root.open(); }
     Menu {
