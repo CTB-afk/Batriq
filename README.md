@@ -8,7 +8,7 @@
 
 # Batriq
 
-**A native desktop multi-agent engineering workspace where Claude, ChatGPT / Codex, Gemini, and local LLMs collaborate as one coordinated team on your repositories — powered by official developer CLIs, official APIs, MCP, and local models.**
+**A native desktop multi-agent engineering workspace where Claude, ChatGPT / Codex, Gemini, and local LLMs collaborate as one coordinated team on your repositories — powered by the official developer CLIs on your own subscriptions, with optional official APIs, MCP, and local models.**
 
 [![CI](https://github.com/CTB-afk/Batriq/actions/workflows/ci.yml/badge.svg)](https://github.com/CTB-afk/Batriq/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/CTB-afk/Batriq?include_prereleases&label=Release&style=for-the-badge&color=8b5cf6)](https://github.com/CTB-afk/Batriq/releases)
@@ -17,7 +17,7 @@
 [![Engine: Rust + Slint + SQLite](https://img.shields.io/badge/Stack-Rust%20%7C%20Slint%20%7C%20SQLite-0f172a?style=for-the-badge)](#how-batriq-works)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge)](LICENSE)
 
-*Native Windows desktop application (`v3.0.0-dev`) — Pure Rust engine & Slint UI. Zero Electron, zero WebView UI wrapper, zero Node.js runtime, and zero open localhost ports.*
+*Native Windows desktop application (`v3.0.0-dev`) — Pure Rust engine & Slint UI. Zero Electron, zero WebView UI wrapper, and zero Node.js runtime. No network port stays open by default.*
 
 [Project Idea](#the-idea-behind-batriq) •
 [Product Showcase](#product-showcase) •
@@ -34,8 +34,8 @@
 > ### Project Status: Under Active Development (`v3.0.0 Pre-Release`)
 > **Batriq is actively being built, refined, and verified in the open.** The entire `v3.0` native Rust engine, Slint user interface, SQLite storage layer, built-in code editor, design studio, and 21 feature stages are implemented in code and verified against deterministic test harnesses (`177/191` roadmap items verified, `14/191` partial). The project is currently in its **Windows Desktop-First Readiness & Live Sign-Off** phase ahead of signed releases and Linux/macOS/mobile builds.
 >
-> - **Official Pre-Release Downloads & SHA-256 Verification:** Download `Batriq-Setup.exe` or `Batriq-Portable.zip` from **[GitHub Releases](https://github.com/CTB-afk/Batriq/releases)** — every release is compiled reproducibly on GitHub Actions from public source commits and published with full cryptographic **SHA-256 hashes** so you can verify binary authenticity.
-> - **Dogfooded Daily & Continuous Cadence:** Batriq is actively developed and dogfooded using **Claude (Claude Code)**, **ChatGPT (Codex CLI)**, and **Gemini** alongside `240` deterministic Rust parity tests and automated UI journeys, shipping **weekly and monthly updates** continuously until every subsystem reaches complete production maturity.
+> - **Official Pre-Release Downloads & SHA-256 Verification:** Download `Batriq-Setup.exe` or `Batriq-Portable.zip` from **[GitHub Releases](https://github.com/CTB-afk/Batriq/releases)** — every release is built on GitHub Actions from public source commits and published with **SHA-256 hashes** so you can check that your download matches the published build. Releases are not code-signed yet.
+> - **Tested With Real Accounts & Simulated Agents:** Batriq has been run end to end with real **Claude (Claude Code)**, **ChatGPT (Codex CLI)**, and **Gemini** accounts on small sample projects (such as a coffee-shop website), and is verified daily against `240` deterministic Rust parity tests and automated UI journeys using simulated agents. Larger real-world projects are the next testing milestone.
 > - **Open Source & Open to Everyone (`MIT License`):** Anyone can fork, run, test, and extend Batriq locally using built-in simulated agents — **no paid AI subscriptions or API keys are required to build or test the codebase.** See [Contributing & Extending Batriq](#contributing--extending-batriq) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
@@ -108,7 +108,7 @@ Most AI coding tools either lock you into a single model's blind spots or force 
 
 1. **Multi-Agent Orchestration Across Official Tools & Local Models:** Batriq brings **Claude** (via official **Claude Code** CLI or API), **ChatGPT / Codex** (via official **Codex** CLI or API), **Gemini** (via official **Antigravity** CLI or API), and local offline models (**Ollama**, **LM Studio**, **`llama.cpp`**) into a single coordinated engineering council — using your existing official developer CLI sign-ins or encrypted OS-vault API credentials.
 2. **Debate, Build, Peer-Review, and Verify:** Instead of trusting a single model's first draft, you describe your goal once. The agents clarify ambiguities, debate architecture, split tasks by specialty, write code in isolated workspaces, **peer-review each other's diffs**, and **test the rendered application in an isolated headless browser and test lab** before claiming a project is finished.
-3. **100% Native Performance & Local Ownership:** Rebuilt from the ground up in **Rust (`edition 2024`)**, **Slint** (native GPU/CPU UI with a clean macOS-inspired aesthetic), and **SQLite (WAL)**. There is no Electron, no WebView UI shell, no Node.js runtime, no telemetry, and no open network ports on your machine. It launches in **~90–390 ms**, idles at **~150 MB RAM**, and scrolls 5,000+ message conversations smoothly.
+3. **100% Native Performance & Local Ownership:** Rebuilt from the ground up in **Rust (`edition 2024`)**, **Slint** (native GPU/CPU UI with a clean macOS-inspired aesthetic), and **SQLite (WAL)**. There is no Electron, no WebView UI shell, no Node.js runtime, and no telemetry. Network ports open only for features you turn on, such as the local-network mobile companion, a project's dev-server preview, or a sign-in callback on `127.0.0.1`. It launches in **~90–390 ms**, idles at **~150 MB RAM**, and scrolls 5,000+ message conversations smoothly.
 
 ---
 
@@ -145,7 +145,7 @@ flowchart LR
 
 1. **Intake & Clarification:** Point Batriq at a new or existing project folder (system directories are automatically blocked). The council inspects your stack, asks targeted pre-execution questions (or proceeds with documented reversible assumptions), and can pitch **3 competing UI design directions** before writing application code.
 2. **Council Debate & Planning:** Agents debate architectural trade-offs, raise formal objections, and reach a ruling (where **automated test results always outrank majority voting**). Tasks are organized into a dependency-checked plan (with cycle detection, Kanban board, timeline, and manual assignee override).
-3. **Isolated Execution & Mid-Run Steering:** Agents work in isolated per-agent workspaces and Windows **AppContainer + Job Object** sandboxes so your unsaved manual edits are never overwritten. While they work, you can send **live steering instructions** (apply immediately, at the next safe checkpoint, or to a specific member).
+3. **Isolated Execution & Mid-Run Steering:** Agents work in isolated per-agent workspaces so your unsaved manual edits are never overwritten, and untrusted project code runs inside a Windows **AppContainer + Job Object** sandbox. In **Full Permission** mode the agent CLIs run with their own full tool access, and staying inside the project is an instruction rather than an enforced lock (see [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md)). While they work, you can send **live steering instructions** (apply immediately, at the next safe checkpoint, or to a specific member).
 4. **Cross-Agent Peer Review & Stall Recovery:** No agent grades its own homework when teammates are available. A second model audits every file diff. If an agent stalls or hits a quota ceiling, Batriq surfaces a single **Stall Card** (goal, root cause, attempt count) for one-click handoff — or auto-hands off according to your rules. After 3 review rejections, the decision escalates cleanly to you.
 5. **Quality Lab & Requirement Gate:** Before marking work complete, Batriq opens web pages in an isolated zero-network hidden browser (testing both desktop and mobile viewports), runs project unit/integration suites, checks visual diffs, and verifies every requirement item-by-item. Missing files or failing tests block premature delivery.
 
@@ -218,7 +218,7 @@ Because of this design:
 
 ### 10. Security, Granular Permissions & Windows AppContainer Sandboxing
 - **Per-Project, Per-Agent & Per-Tool Policy Matrix:** Independently control Read, Write, Delete, Terminal, Network, and Outside-Workspace access (*Allow Once*, *Project Scope*, or *Deny*) with live enforcement at execution time and a redacted audit log.
-- **OS-Level Untrusted Code Sandboxing (`shut.rs`):** Untrusted project runs execute inside a zero-capability **Windows AppContainer + Job Object** sandbox restricting filesystem, credential, network, CPU, memory, and child-process escape.
+- **OS-Level Sandboxing for Untrusted Project Code (`shut.rs`):** Untrusted project runs (not the agent CLIs themselves) execute inside a zero-capability **Windows AppContainer + Job Object** sandbox restricting filesystem, credential, network, CPU, memory, and child-process escape.
 - **Local-Only Air-Gapped Mode & Emergency Kill Switch:** Force 100% local offline operation with zero outbound requests, lock the app when away, and hit the **Emergency Project Stop** button at any moment to halt queues and terminate spawned child processes cleanly.
 
 ### 11. Quota Protection, Cost Budgets & Resource Profiles
