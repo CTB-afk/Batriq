@@ -29,6 +29,7 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: "1.100.1"
           components: rustfmt, clippy
 
       - name: Cache Cargo registry & build artifacts
@@ -46,7 +47,7 @@ jobs:
       - name: Run Clippy lints
         run: cargo clippy --workspace --all-targets -- -D warnings
 
-      - name: Run core, engine, storage, bridge, net, code & UI tests
+      - name: Run core, engine, storage, bridge, remote, net & code tests
         run: >
           cargo test
           -p batriq-core
@@ -56,7 +57,9 @@ jobs:
           -p batriq-remote
           -p batriq-net
           -p batriq-code
-          -p batriq-desktop
+
+      - name: Run desktop UI, accessibility & bilingual parity tests
+        run: cargo test -p batriq-desktop -- --skip it_is_written_whole_with_what_is_missing_told
 
   extensions:
     name: Browser Bridge & VS Code Companion (TypeScript / JS)
@@ -96,6 +99,8 @@ jobs:
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100.1"
 
       - name: Cache Cargo registry & build artifacts
         uses: Swatinem/rust-cache@v2

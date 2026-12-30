@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-windows-release:
+    name: Package Windows Installer & Portable Release
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: extension/package-lock.json
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100.1"
+
+      - name: Cache Cargo registry & build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install extension dependencies
+        working-directory: extension
+        run: npm ci
+
+      - name: Build release binaries & package Setup + Portable artifacts
+        shell: powershell
+        run: |
+          .\scripts\build.ps1
+          .\scripts\package.ps1
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Batriq ${{ github.ref_name }} (Native Rust + Slint Preview)"
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate_release_notes: true
+          body: |
+            ### Batriq `${{ github.ref_name }}` — Native Multi-Agent Desktop Workspace (Active Development Preview)
+
+            > **Pre-Release Notice:** Batriq v3.0 is under active development (*Windows Desktop-First* readiness phase). Community testing, bug reports, and pull requests are warmly welcome!
+
+            #### Included Downloads
+            - **`Batriq-Setup.exe`** — Standard zero-admin Windows 10/11 (x64) user installer (`%LOCALAPPDATA%\Programs\Batriq`).
+            - **`Batriq-Portable.zip`** — Self-contained portable edition (stores all databases and backups in `data/` next to `Batriq.exe`).
+            - **`Batriq-Extension.zip`** — Optional Chromium/Edge Manifest V3 bridge extension (`Windows Named Pipes`, zero open ports).
+            - **`SHA256SUMS.txt`** — SHA-256 checksums for verifying downloaded binaries (`Get-FileHash .\Batriq-Setup.exe -Algorithm SHA256`).
+
+            *Note: Community preview binaries are not yet signed with a commercial Authenticode certificate, so Windows SmartScreen may show a one-time prompt on first launch.*
+          files: |
+            dist/Batriq-Setup.exe
+            dist/Batriq-Portable.zip
+            dist/Batriq-Extension.zip
+            dist/SHA256SUMS.txt
+            dist/THIRD_PARTY_LICENSES.md
