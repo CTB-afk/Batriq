@@ -11,6 +11,7 @@
 **A native desktop multi-agent engineering workspace where Claude, ChatGPT / Codex, Gemini, and local LLMs collaborate as one coordinated team on your repositories — powered by official developer CLIs, official APIs, MCP, and local models.**
 
 [![CI](https://github.com/CTB-afk/Batriq/actions/workflows/ci.yml/badge.svg)](https://github.com/CTB-afk/Batriq/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/v/release/CTB-afk/Batriq?include_prereleases&label=Release&style=for-the-badge&color=8b5cf6)](https://github.com/CTB-afk/Batriq/releases)
 [![Status: Active Development](https://img.shields.io/badge/Status-Active%20Development%20(WIP)-f59e0b?style=for-the-badge)](#development-status--progress)
 [![Overall Progress: 93%](https://img.shields.io/badge/Feature%20Progress-93%25%20(177%2F191)-2563eb?style=for-the-badge)](#development-status--progress)
 [![Engine: Rust + Slint + SQLite](https://img.shields.io/badge/Stack-Rust%20%7C%20Slint%20%7C%20SQLite-0f172a?style=for-the-badge)](#how-batriq-works)
@@ -33,7 +34,9 @@
 > ### Project Status: Under Active Development (`v3.0.0 Pre-Release`)
 > **Batriq is actively being built, refined, and verified in the open.** The entire `v3.0` native Rust engine, Slint user interface, SQLite storage layer, built-in code editor, design studio, and 21 feature stages are implemented in code and verified against deterministic test harnesses (`177/191` roadmap items verified, `14/191` partial). The project is currently in its **Windows Desktop-First Readiness & Live Sign-Off** phase ahead of signed releases and Linux/macOS/mobile builds.
 >
-> **Open Source & Open to Everyone (`MIT License`):** Anyone can fork, run, test, and extend Batriq locally using built-in simulated agents — **no paid AI subscriptions or API keys are required to build or test the codebase.** See [Contributing & Extending Batriq](#contributing--extending-batriq) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
+> - **Official Pre-Release Downloads & SHA-256 Verification:** Download `Batriq-Setup.exe` or `Batriq-Portable.zip` from **[GitHub Releases](https://github.com/CTB-afk/Batriq/releases)** — every release is compiled reproducibly on GitHub Actions from public source commits and published with full cryptographic **SHA-256 hashes** so you can verify binary authenticity.
+> - **Dogfooded Daily & Continuous Cadence:** Batriq is actively developed and dogfooded using **Claude (Claude Code)**, **ChatGPT (Codex CLI)**, and **Gemini** alongside `240` deterministic Rust parity tests and automated UI journeys, shipping **weekly and monthly updates** continuously until every subsystem reaches complete production maturity.
+> - **Open Source & Open to Everyone (`MIT License`):** Anyone can fork, run, test, and extend Batriq locally using built-in simulated agents — **no paid AI subscriptions or API keys are required to build or test the codebase.** See [Contributing & Extending Batriq](#contributing--extending-batriq) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
