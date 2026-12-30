@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows-rust:
+    name: Windows Native Engine & UI (Rust + Slint)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: extension/package-lock.json
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry & build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build browser bridge assets
+        working-directory: extension
+        run: |
+          npm ci
+          npm run build
+
+      - name: Check Rust formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy lints
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run core, engine, storage, bridge, net, code & UI tests
+        run: >
+          cargo test
+          -p batriq-core
+          -p batriq-engine
+          -p batriq-storage
+          -p batriq-bridge
+          -p batriq-remote
+          -p batriq-net
+          -p batriq-code
+          -p batriq-desktop
+
+  extensions:
+    name: Browser Bridge & VS Code Companion (TypeScript / JS)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: extension/package-lock.json
+
+      - name: Type-check & test browser bridge extension
+        working-directory: extension
+        run: |
+          npm ci
+          npm run check
+          npm test
+
+      - name: Test VS Code companion extension
+        working-directory: editors/vscode
+        run: node --test args.test.js
+
+  cross-platform-core:
+    name: Cross-Platform Core Portability (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+
+      - name: Cache Cargo registry & build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Verify OS-independent crates compile cleanly
+        run: cargo check -p batriq-core -p batriq-storage -p batriq-engine -p batriq-remote -p batriq-net

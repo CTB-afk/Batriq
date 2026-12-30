@@ -1,0 +1,42 @@
+name: Feature Request / Enhancement
+description: Propose a new capability, connector, skill template, SDK API, or cross-platform port
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Area of Enhancement
+      options:
+        - Multi-Agent Council & Workflows
+        - Official CLI / Local LLM / API / MCP Connector
+        - Native Code Editor (LSP / DAP / Git / AI Aide)
+        - Live Network Map & Visual Diagnostics
+        - JavaScript Add-on SDK & Skills Hub
+        - Cross-Platform Porting (Linux / macOS / Mobile Companion)
+        - UI / UX / Localization
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What workflow or problem would this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this working inside Batriq.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution Interest
+      options:
+        - label: I would like to help implement or test this feature

@@ -5,3 +5,5 @@ node_modules/
 dist/
 .restore/
 result.txt
+__pycache__/
+*.pyc

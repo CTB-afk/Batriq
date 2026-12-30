@@ -1,0 +1,61 @@
+name: Bug Report
+description: Report a reproducible bug in Batriq's engine, Slint UI, editor, or connectors
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **Batriq**! Please make sure **not** to paste any personal API keys, session tokens, or private local paths in your report.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Subsystem / Area
+      options:
+        - AI Council & Autopilot (batriq-engine / batriq-core)
+        - Native Slint UI & Accessibility (desktop)
+        - Live Work Network Map (batriq-net)
+        - Built-in Code Editor, LSP & DAP (batriq-code)
+        - Design Studio & Visual Preview
+        - Providers, Official CLIs, Local LLMs & MCP (batriq-system)
+        - SQLite Storage, Backups & Time Machine (batriq-storage)
+        - Skills Hub & Add-on SDK
+        - Installer / Portable / Build Scripts
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Batriq Version & OS
+      description: Version/commit and Windows build (e.g., Batriq 3.0.0-dev on Windows 11 24H2 x64)
+      placeholder: "v3.0.0-dev / Windows 11 x64"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Clear step-by-step instructions to reproduce the issue.
+      placeholder: |
+        1. Launch Batriq (or `.\scripts\dev.ps1`)
+        2. Open ...
+        3. Click ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What did you expect to happen, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted Logs or Screenshots (Optional)
+      description: Paste relevant redacted diagnostic output or attach a screenshot.
