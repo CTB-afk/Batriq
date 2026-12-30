@@ -1129,7 +1129,7 @@ fn skill(s: &mut Sheet, c: &Ctx, st: &Stage, i: usize) {
     let (l, n, t) = (c.l, &st.net, st.time());
     let x = &n.items[i];
     let (word, tone, sign) = stand(l, x, t);
-    s.lead(x.name.clone(), "");
+    s.lead(c.said(&x.name), "");
     s.row(if sign.is_empty() { "dot" } else { sign }, word, "").tone = tone;
     let kit = c.room().at("kit");
     let one = kit.l("list").iter().chain(kit.l("out")).find(|k| k.s("id") == x.key).cloned().unwrap_or_default();
@@ -1138,7 +1138,7 @@ fn skill(s: &mut Sheet, c: &Ctx, st: &Stage, i: usize) {
         b.map_or((0, String::new()), |k| (k.versions.len(), k.now().map_or(String::new(), |v| v.when.clone())))
     });
     if !about.is_empty() {
-        s.say(&brief(&about, 260));
+        s.say(&brief(&c.said(&about), 260));
     }
     fact(s, l.t("Used by", "مين يستخدمها"), nm(c, x.home));
     if !one.s("by").is_empty() {

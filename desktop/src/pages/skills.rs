@@ -88,7 +88,7 @@ pub(super) fn tabs(s: &mut Sheet, l: Lang, at: usize) {
 /// What a skill says. `old`: what is new and what goes is marked.
 fn body(s: &mut Sheet, c: &Ctx, d: &Value, old: Option<&Value>) {
     let l = c.l;
-    s.row("clock", l.t("When", "متى"), d.s("when"));
+    s.row("clock", l.t("When", "متى"), c.said(d.s("when")));
     for (k, sign) in [("steps", "ok"), ("avoid", "no")] {
         let was = old.map(|o| strs(o.l(k)));
         let now = strs(d.l(k));
@@ -101,13 +101,15 @@ fn body(s: &mut Sheet, c: &Ctx, d: &Value, old: Option<&Value>) {
             if k == "avoid" {
                 t += l.t("Avoid: ", "يتجنبون: ");
             }
-            let r = s.row(sign, format!("{t}{x}"), "");
+            let shown = c.said(x);
+            let r = s.row(sign, format!("{t}{shown}"), "");
             if new {
                 r.side(l.t("new", "جديد"), "good");
             }
         }
         for x in was.into_iter().flatten().filter(|x| !now.contains(x)) {
-            s.row("no", format!("{} {x}", l.t("Goes:", "يُحذف:")), "").side(l.t("goes", "يُحذف"), "bad");
+            let shown = c.said(x);
+            s.row("no", format!("{} {shown}", l.t("Goes:", "يُحذف:")), "").side(l.t("goes", "يُحذف"), "bad");
         }
     }
     let f = d.l("facts");
@@ -483,10 +485,10 @@ pub fn short(id: &str) -> String {
 fn skill_card(s: &mut Sheet, c: &Ctx, k: &Value) {
     let (l, id, now) = (c.l, k.s("id"), k.at("now"));
     let on = k.b("on");
-    let note =
-        if on { now.s("when").to_string() } else { format!("{} {}", l.t("Off.", "معطّلة."), now.s("when")) };
+    let when_said = c.said(now.s("when"));
+    let note = if on { when_said } else { format!("{} {}", l.t("Off.", "معطّلة."), when_said) };
     let from = s.rows.len();
-    s.fold_with(&format!("sk-{id}"), now.s("name"), note, false, |s| {
+    s.fold_with(&format!("sk-{id}"), c.said(now.s("name")), note, false, |s| {
         let (a, from, v, u) = (area_name(l, now.s("area")), source(l, k), now.n("v"), used(l, times(k)));
         s.dim(&say!(l, "{a}. {from}. Version {v}. {u}", "{a}. {from}. الإصدار {v}. {u}"));
         body(s, c, now, None);

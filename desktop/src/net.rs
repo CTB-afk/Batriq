@@ -321,7 +321,7 @@ impl Loomer {
                 picked: self.w.picked == Some(n.node),
                 dim: q.faint,
                 bad: q.bad,
-                said: format!("{}، {}", q.name, d.note).into(),
+                said: format!("{} · {}", q.name, d.note).into(),
             }
         };
         self.names.iter().map(one).collect()

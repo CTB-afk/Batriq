@@ -866,8 +866,9 @@ fn kit(s: &mut Sheet, c: &Ctx) {
             } else {
                 c.t("Only the app checked it", "فحصها التطبيق فقط")
             };
-            let why = open_end(x.s("why"));
-            s.row("ok", x.s("name"), if why.is_empty() { read } else { format!("{why}. {read}") });
+            let why_said = c.said(x.s("why"));
+            let why = open_end(&why_said);
+            s.row("ok", c.said(x.s("name")), if why.is_empty() { read } else { format!("{why}. {read}") });
         }
         if !out.is_empty() {
             s.head(l.t("Taken off the list", "انشالت من القائمة"));
@@ -878,7 +879,8 @@ fn kit(s: &mut Sheet, c: &Ctx) {
                 } else {
                     c.t("The app's check", "فحص التطبيق")
                 };
-                s.row("no", x.s("name"), format!("{}. {who}", open_end(x.s("why"))));
+                let why_said = c.said(x.s("why"));
+                s.row("no", c.said(x.s("name")), format!("{}. {who}", open_end(&why_said)));
             }
             s.dim(l.t(
                 "Want one of them? Write its name in your request, and they look at it again.",

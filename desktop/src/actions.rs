@@ -2552,7 +2552,10 @@ impl Desk {
             "lm-tool" => {
                 let Some(p) = self.choose(&["exe"]).await else { return Ok(None) };
                 if !batriq_system::cli::fits(&p) {
-                    return Err(self.t("Choose the program itself, a file that ends with exe.", "اختر البرنامج نفسه، ملف ينتهي بـexe.").into());
+                    return Err(self.t(
+                        "Choose the program itself, a file that ends with exe.",
+                        "اختر البرنامج نفسه، ملف ينتهي بـexe.",
+                    ));
                 }
                 if let Some(a) = &mut self.ui().adding {
                     a.link.tool = p.to_string_lossy().into_owned();

@@ -1398,6 +1398,665 @@ const SAID: &[(&str, &str)] = &[
         "ما انفحص: ضغطنا زر الدفع وما انفتحت صفحته.",
         "Not checked: the button to pay was pressed, and its page did not open.",
     ),
+    (
+        "هذا المشروع يحتاج تشغيل أوامر، وبطريق لا يشغّل أوامر. جرّبه بنفسك.",
+        "This project needs commands to run, and Batriq does not run commands. Try it yourself.",
+    ),
+    (
+        "{} لا يعمل عند فتح الصفحة مباشرة من الجهاز. ضع الكود في script عادي بدل module، والبيانات داخل الملف بدل fetch.",
+        "{} does not work when opening the page directly from disk. Put the code in a standard script instead of a module, and inline the data instead of fetch.",
+    ),
+    ("طلب من الموقع نفسه فشل (رمز {}): {}", "A same-origin request failed (code {}): {}"),
+    ("طلب من الموقع نفسه انقطع بلا رد: {}", "A same-origin request ended without a response: {}"),
+    ("ملف غير موجود: {}", "File not found: {}"),
+    ("الصفحة تطلب ملفاً خارج المشروع: {}", "The page requests a file outside the project: {}"),
+    ("خطأ في الكود عند فتح الصفحة: {}", "Code error on page load: {}"),
+    ("خطأ في الكود بعد الضغط على «{}»: {}", "Code error after pressing “{}”: {}"),
+    ("الصفحة تتجمد.", "The page freezes."),
+    ("الصفحة تتجمد بعد الضغط على «{}».", "The page freezes after pressing “{}”."),
+    ("الكود لا يُبنى: {}", "The code fails to build: {}"),
+    ("الصفحة تفتح فارغة.", "The page opens blank."),
+    ("الصفحة أعرض من شاشة الجوال بـ {} بكسل.", "The page is wider than a phone screen by {} px."),
+    (
+        "الصفحة أعرض من شاشة الجوال بـ {} بكسل، بسبب {}.",
+        "The page is wider than a phone screen by {} px, caused by {}.",
+    ),
+    ("الصفحة أعرض من شاشة التابلت بـ {} بكسل.", "The page is wider than a tablet screen by {} px."),
+    (
+        "الصفحة أعرض من شاشة التابلت بـ {} بكسل، بسبب {}.",
+        "The page is wider than a tablet screen by {} px, caused by {}.",
+    ),
+    ("صورة لا تظهر: {}", "An image failed to load: {}"),
+    ("زر «{}» مغطى بشيء آخر، فلا يصل إليه الضغط.", "Button “{}” is covered by another element and cannot be pressed."),
+    ("زر «{}» لم يتغير شيء بعد الضغط عليه.", "Nothing changed after pressing button “{}”."),
+    (
+        "حزم المشروع أكبر من أن تنتقل داخل العزل، فما شغّلنا الاختبارات.",
+        "Project packages are too large to copy into the sandbox, so tests were not run.",
+    ),
+    (
+        "ما خلصت داخل العزل، فأوقفناها. بعض الأدوات تحتاج تشغّل برامج فرعية والعزل يمنعها، فما نعرف هل الاختبارات ناجحة.",
+        "Execution timed out inside the sandbox and was stopped. Some tools spawn subprocesses blocked by isolation.",
+    ),
+    (
+        "ويندوز ما قدر يعزل هذه الأداة، فما شغّلناها. راجع الكود بالقراءة، أو ألغ الوضع المعزول إذا وثقت بالمشروع.",
+        "Windows could not sandbox this tool, so it was not run. Review the code read-only, or disable isolation if you trust the project.",
+    ),
+    ("الجزء الرئيسي من الصفحة فارغ.", "The main section of the page is empty."),
+    ("الصفحة تتجمد عند فحص «{}».", "The page freezes while checking “{}”."),
+    (
+        "الصفحة تفتح فارغة إذا كانت بياناتها المحفوظة مقطوعة.",
+        "The page opens blank when its saved storage is truncated.",
+    ),
+    ("الصفحة تفتح فارغة بعد استخدامها وإعادة فتحها.", "The page opens blank after being used and reopened."),
+    ("بعد التحويل للإنجليزية بقيت نصوص عربية: {}", "Arabic text remained after switching to English: {}"),
+    ("بعد تغيير اللغة بقي اتجاه الصفحة كما كان.", "Page direction did not update after switching languages."),
+    (
+        "بعد تغيير اللغة تصير الصفحة أعرض من شاشة الجوال بـ {} بكسل.",
+        "After switching languages, the page overflows the phone screen by {} px.",
+    ),
+    ("حركة تستمر رغم طلب تقليل الحركة: {}.", "Animation continues despite reduced-motion preference: {}."),
+    ("زر اللغة «{}» ما غيّر نص الصفحة.", "Language button “{}” did not change the page text."),
+    (
+        "في المظهر الداكن نصوص لونها قريب من خلفيتها: {}",
+        "In dark mode, some text has low contrast against its background: {}",
+    ),
+    ("نصوص لونها قريب من خلفيتها ({}): {}", "Low-contrast text against background ({}): {}"),
+    ("قارئ الشاشة: {}.", "Screen reader: {}."),
+    ("الصفحة تتجمد أثناء تجربة الشراء.", "The page freezes during the checkout test."),
+    ("رد غير مفهوم", "Unrecognized response"),
+    ("أُغلق متصفح التجربة قبل أن ينتهي.", "The test browser closed before finishing."),
+    ("تعذر الفحص", "Check could not be completed"),
+    (
+        "لا يوجد متصفح Edge أو Chrome على هذا الجهاز للتجربة.",
+        "Microsoft Edge or Google Chrome is not installed on this computer for page testing.",
+    ),
+    ("لم يرد المتصفح: {}", "The browser did not respond: {}"),
+    (
+        "OpenCode استعمل أداة مع أنها ممنوعة، فما أخذنا رده.",
+        "OpenCode invoked a disallowed tool, so its response was discarded.",
+    ),
+    ("{} غير شغال الآن. افتحه، ثم جرّب.", "{} is not running right now. Start it and try again."),
+    (
+        "{} غير مثبت على هذا الجهاز، أو في مكان غير معتاد. تقدر تختار ملفه بنفسك.",
+        "{} is not installed on this computer or is in a custom location. You can choose its executable manually.",
+    ),
+    ("{} يحتاج تسجيل دخول من برنامج {}.", "{} requires signing in through {}."),
+    ("النموذج «{}» غير موجود في {}.", "Model “{}” was not found in {}."),
+    ("انقطع رد {} قبل ما يكمله.", "{}'s response was interrupted before completion."),
+    ("تعذر تجهيز مجلد للطلب: {}", "Could not prepare a working folder for the request: {}"),
+    ("ذاكرة الجهاز لا تكفي لتشغيل {} الآن.", "Available system memory is insufficient to run {} right now."),
+    ("لم يرد {}.", "{} did not respond."),
+    ("ملف {} ليس في المكان الذي اخترته.", "The {} executable was not found at the selected path."),
+    ("وصل {} إلى حد الاستخدام.", "{} reached its usage limit."),
+    ("المفتاح ما يسمح", "The provided key is not authorized"),
+    ("نسخة بروتوكوله غير معروفة هنا", "Its protocol version is not supported"),
+    ("أكبر من 2 غيغابايت", "Larger than 2 GB"),
+    ("اسم ملف يخرج عن المجلد", "A file path escapes the target folder"),
+    ("المشروع أكبر من 2 غيغابايت. انسخ مجلده بنفسك.", "The project is larger than 2 GB. Copy its folder manually."),
+    ("فيه مجلد بهذا الاسم. اختر مكاناً ثانياً.", "A folder with this name already exists. Choose another location."),
+    ("فيه ملفات أكثر من اللازم", "Too many files in the archive"),
+    ("ما انفتح ملف المشروع: {}", "Could not open project archive: {}"),
+    ("ما انكتب ملف المشروع: {}", "Could not write project archive: {}"),
+    ("هذا الملف ليس مشروعاً محفوظاً من بطريق.", "This file is not a valid Batriq project archive."),
+    ("المشروع فيه ملفات كثيرة. انسخ مجلده بنفسك.", "The project contains too many files. Copy its folder manually."),
+    ("مجلد المشروع مو موجود.", "The project folder does not exist."),
+    (
+        "هذا المشروع محفوظ من إصدار أحدث من بطريق. حدّث التطبيق أولاً.",
+        "This project was saved by a newer version of Batriq. Update the app first.",
+    ),
+    ("انتهت حصة الصور عند {}.", "{}'s image generation quota is exhausted."),
+    ("برنامج {} غير موجود على هذا الجهاز", "{}'s official program is not installed on this computer"),
+    ("لم تسجّل الدخول بعد", "Not signed in yet"),
+    ("مسجّل بحسابك", "Signed in with your account"),
+    ("مسجّل بمفتاح API، وهذا التطبيق لا يستخدمه", "Signed in with an API key, which this mode does not use"),
+    ("الكود رجع نصاً فارغاً", "The calculation script returned empty output"),
+    ("الكود لم يرجع نصاً (return)", "The calculation script did not return a value"),
+    ("الناتج أكبر من المسموح", "The output exceeds the maximum allowed size"),
+    (
+        "لا يوجد متصفح على الجهاز لتشغيل كود الحساب",
+        "No browser is available on this computer to run the calculation script",
+    ),
+    (
+        "تعذر تنزيل ملف التثبيت من موقع الشركة. تأكد من الإنترنت.",
+        "Could not download the official installer. Check your internet connection.",
+    ),
+    ("GitHub تأخر في الرد. جرّب مرة ثانية.", "GitHub took too long to respond. Try again."),
+    ("GitHub ما رد ({}).", "GitHub did not respond ({})."),
+    ("GitHub يطلب ننتظر شوي. جرّب بعد ساعة.", "GitHub rate limit reached. Try again in an hour."),
+    ("ما قدرنا نوصل GitHub. تأكد من النت.", "Could not reach GitHub. Check your internet connection."),
+    ("ما لقينا هذا المستودع. تأكد من الرابط.", "Repository not found. Check the URL."),
+    ("GitHub رد بشيء ما نفهمه. جرّب مرة ثانية.", "GitHub returned an unexpected response. Try again."),
+    (
+        "فيه أكثر من {} مهارة، وهذا أكثر من اللي نقدر نفحصه.",
+        "It has more than {} skills, which exceeds the inspection limit.",
+    ),
+    (
+        "ما فيه مهارات في هذا المستودع. لازم يكون فيه ملفات SKILL.md.",
+        "No skills found in this repository. It must contain SKILL.md files.",
+    ),
+    (
+        "ما قدرنا نحفظ نصوص المهارات على جهازك. تأكد من المساحة وجرّب مرة ثانية.",
+        "Could not save skill files to disk. Check free disk space and try again.",
+    ),
+    ("ما وصل نصها من GitHub", "Its text could not be fetched from GitHub"),
+    (
+        "ما وصلت أغلب المهارات من GitHub. ما غيّرنا شيئاً، جرّب مرة ثانية.",
+        "Most skills could not be fetched from GitHub. Nothing was changed; try again.",
+    ),
+    ("اختيار غير معروف.", "Unknown option."),
+    ("طلب غير معروف.", "Unknown request."),
+    (
+        "نسخة الإضافة ما تناسب هذا التطبيق. حدّثها.",
+        "The browser extension version does not match this app. Reload or update it.",
+    ),
+    ("وصلت صورة ما تنقرأ من الموقع.", "Received an unreadable image from the website."),
+    ("هذا النموذج غير موجود.", "This model does not exist."),
+    ("العنوان ما رد بنص ينقرأ.", "The endpoint did not return readable text."),
+    ("النموذج غير محدد.", "No model was specified."),
+    ("توقف الحفظ. أعد تشغيل التطبيق.", "Background saving stopped. Restart Batriq."),
+    ("ما انحفظ الرمز: {}", "Could not save credentials: {}"),
+    (
+        "الموقع تأخر أو ما فتح. تأكد من الإنترنت وجرّب مرة ثانية.",
+        "The website timed out or did not open. Check your internet connection and try again.",
+    ),
+    ("الموقع رد بكلام بدون صورة.", "The website replied with text instead of an image."),
+    ("الموقع ما رد من 8 دقائق.", "The website has not responded for 8 minutes."),
+    (
+        "الموقع يطلب تتأكد إنك مو روبوت. سوّها في نافذة الموقع، ثم اضغط «كمّل».",
+        "The website requires human verification. Complete it in the browser window, then press “Resume”.",
+    ),
+    (
+        "الموقع يطلب تحققاً منك. سوّه في التبويب اللي انفتح، ثم تأكد مرة ثانية.",
+        "The website requires verification. Complete it in the opened tab, then check again.",
+    ),
+    (
+        "الموقع يطلب تسجّل دخولك. سجّل في نافذة الموقع، ثم اضغط «كمّل».",
+        "The website requires signing in. Sign in inside the window, then press “Resume”.",
+    ),
+    (
+        "الموقع يقول وصلت حد استخدامك. انتظر لين يتجدد، أو حوّله لبرنامجه.",
+        "The website reports your usage limit is reached. Wait for reset or switch to its official CLI.",
+    ),
+    ("انقفل الموقع قبل ما يوصل الرد.", "The website tab closed before the response arrived."),
+    (
+        "فيه كلام مكتوب في خانة الموقع وما نبي نمسحه. أرسله أو امسحه، ثم اضغط «كمّل».",
+        "There is unsent text in the website's input box that Batriq will not overwrite. Send or clear it, then press “Resume”.",
+    ),
+    (
+        "ما أنت مسجّل فيه داخل متصفحك. سجّل في التبويب اللي انفتح، ثم تأكد مرة ثانية.",
+        "You are not signed in inside your browser. Sign in within the opened tab, then check again.",
+    ),
+    (
+        "ما فيه إنترنت. شغلهم محفوظ، ويكملون وحدهم أول ما يرجع.",
+        "No internet connection. Progress is saved, and work resumes automatically once online.",
+    ),
+    (
+        "ما قدرنا نكتب في صفحة الموقع. يمكن تغيّر شكلها.",
+        "Could not write into the website page; its layout may have changed.",
+    ),
+    ("الموقع تأخر وما قدرنا نتأكد. جرّب مرة ثانية.", "The website timed out during verification. Try again."),
+    (
+        "الموقع يطلب تحققاً منك. افتح نافذته وسوّه بنفسك.",
+        "The website requires verification. Open its window and complete it directly.",
+    ),
+    (
+        "ما اكتمل التسجيل في المتصفح الجديد، فبقى على تسجيله السابق.",
+        "Sign-in was not completed in the new browser window; keeping the previous session.",
+    ),
+    ("ما فيه إنترنت الآن. تسجيلك محفوظ مثل ما هو.", "Offline right now. Your saved sign-in remains intact."),
+    (
+        "ما قدرنا نفتح الموقع للتأكد. تأكد إن نافذته مقفلة، ثم جرّب مرة ثانية.",
+        "Could not open the website check. Make sure its window is closed and try again.",
+    ),
+    ("يحتاج Edge أو Chrome أو Brave على جهازك.", "Requires Microsoft Edge, Google Chrome, or Brave on this computer."),
+    (
+        "المشروع في الوضع المعزول، وخادمه ما يشتغل داخل العزل. صفحاته تنفتح كملفات فقط.",
+        "The project is in sandboxed mode, so its dev server does not run outside isolation. Pages open as static files only.",
+    ),
+    (
+        "المشروع في الوضع المعزول، وتجهيزه يشغّل كوده خارج العزل. راجعه أولاً ثم ألغ الوضع من صلاحياته.",
+        "The project is marked untrusted/sandboxed, and release packaging executes build commands outside isolation. Audit the code first, then lift isolation in Project Permissions.",
+    ),
+    (
+        "ملفات تغيّرت أثناء التجهيز، فبقيت في المشروع كما هي. نسختها الجديدة داخل الحزمة.",
+        "Files changed during packaging were left untouched in your workspace; the generated versions are inside the release archive.",
+    ),
+    (
+        "هذا الموصل يحتاج مفتاحاً تسويه أنت في الخدمة.",
+        "This connector requires an access token created in the external service.",
+    ),
+    ("احفظ رد عضو، لا رسالتك.", "Save an agent's response, not your own prompt."),
+    ("المحادثة فاضية.", "The conversation is empty."),
+    ("المحادثة في هذا المشروع أصلاً.", "The conversation already belongs to this project."),
+    ("تعذّر الحفظ داخل المشروع.", "Could not save inside the project folder."),
+    ("فيه رد ما وصل للحين. انتظره أو أوقفه أولاً.", "A response is still in flight. Wait for it or stop it first."),
+    ("فيه شغل ماشي في هذه المحادثة. أوقفه أولاً.", "Work is currently running in this conversation. Stop it first."),
+    ("فيه ملفات كثيرة بهذا الاسم.", "Too many files already exist with this name."),
+    ("هذا الجزء غير موجود.", "This section does not exist."),
+    ("هذا الرد فاضي.", "This response is empty."),
+    ("هذه آخر رسالة، فما فيه شيء بعدها.", "This is the last message; there is nothing after it."),
+    ("اكتب ما تريدهم أن يتذكروه.", "Write what you want them to remember."),
+    ("وصلت إلى {} ملاحظة. احذف ما لم تعد تحتاجه.", "You reached {} memory notes. Delete ones you no longer need."),
+    ("يشبه كلمة سر أو مفتاحاً، فلن أحفظه.", "This looks like a password or secret key, so it will not be saved."),
+    (
+        "يشبه كلمة سر أو مفتاحاً، فلن أحفظه: كل عضو يقرأ هذه الملاحظات.",
+        "This looks like a password or secret key, so it will not be saved: every agent reads project memory.",
+    ),
+    (
+        "مجلد {} لا يُكتب فيه، فاختر مجلداً باسم آخر",
+        "Folder {} is protected and cannot be written to; choose another folder",
+    ),
+    ("ادعاء بلا نص.", "Claim has no text."),
+    ("ادعاء خارج فروع البحث.", "Claim is outside the research branches."),
+    ("الاقتباس غير موجود في المصدر: {}", "Quote was not found verbatim in the source: {}"),
+    ("الرقم غير موجود في الاقتباس: {}", "Number was not found in the cited quote: {}"),
+    ("الملف ليس بحثًا من بطريق.", "This file is not a Batriq research archive."),
+    (
+        "المهارة تحتاج اسماً ومجالاً ومتى تُستخدم وخطوة واحدة على الأقل.",
+        "A skill requires a name, field, when-to-use trigger, and at least one step.",
+    ),
+    ("المهارة لم تعد موجودة", "The skill no longer exists"),
+    ("توجد مهارة بهذا الاسم. عدّلها بدلاً من ذلك.", "A skill with this name already exists. Edit it instead."),
+    (
+        "فيها ما يشبه كلمة سر أو مفتاحاً، فلن تُحفظ: كل عضو يقرأ المهارات.",
+        "Contains something resembling a password or secret key and will not be saved: every agent reads skills.",
+    ),
+    ("هذه المهارة غير موجودة.", "This skill does not exist."),
+    ("هذه المجموعة غير موجودة.", "This collection does not exist."),
+    ("وصلت إلى {} مهارة. احذف ما لا تحتاجه.", "You reached {} skills. Delete ones you no longer need."),
+    ("أقرب المهارات لكلمات الطلب", "Closest match to the request"),
+    ("أقرب المهارات", "Closest matching skill"),
+    ("ذكرتها أنت باسمها", "Named explicitly in your request"),
+    ("المرجع {} ورقة مسحوبة. استبدله.", "Reference {} is a retracted paper. Replace it."),
+    (
+        "رقم DOI {} غير موجود في السجل الرسمي. صحّحه من صفحة الناشر أو احذف المرجع.",
+        "DOI {} was not found in the official registry. Fix it from the publisher's page or remove it.",
+    ),
+    (
+        "رقم ISBN {} غير صحيح: خانة التحقق لا تنطبق. صحّحه من صفحة الناشر.",
+        "ISBN {} has an invalid check digit. Fix it from the publisher's page.",
+    ),
+    ("خطأ في كتابة السكربت رقم {} داخل {}: {}", "Syntax error in script #{} inside {}: {}"),
+    ("خطأ في كتابة الكود داخل {}: {}", "Syntax error inside {}: {}"),
+    ("هذا الملف ليس إضافة أو قالباً لبطريق.", "This file is not a valid Batriq add-on or template."),
+    (
+        "{} يتغير الآن. أغلق التطبيق القديم ثم جرّب.",
+        "{} is currently being modified. Close the previous app first and try again.",
+    ),
+    ("الملاحظات القديمة ما انقرأت: {}", "Legacy memory notes could not be read: {}"),
+    ("المهارات القديمة ما انقرأت: {}", "Legacy skills could not be read: {}"),
+    ("المهارات تغيّرت عند القراءة: {}", "Legacy skills changed while reading: {}"),
+    (
+        "تلف ملف الحفظ عند آخر إغلاق، فرجعنا إلى الحفظ الذي قبله. قد تنقص آخر رسالة. النسخة التالفة باقية في مجلد السجل.",
+        "The save file was damaged on last exit, so Batriq restored the previous backup. The damaged file is preserved in the logs folder.",
+    ),
+    ("ما انتقل الملف كما هو: {}", "File did not verify identically after copy: {}"),
+    ("ما انحفظ المشروع كما كان: {}", "Project did not verify identically after import: {}"),
+    (
+        "ما طابقت البيانات بعد نقلها، فما غيّرنا شيئاً.",
+        "Imported data did not match verification checks, so nothing was changed.",
+    ),
+    ("ما لقينا بيانات النسخة القديمة في هذا المجلد.", "No legacy Batriq data was found in this folder."),
+    ("هذا مجلد هذه النسخة نفسها.", "This is the current version's own data folder."),
+    ("بحث موثّق بالمصادر", "Source-Verified Research"),
+    (
+        "طلب فيه جمع معلومات أو مقارنة منتجات أو أرقام أو حقائق",
+        "Requests involving gathering facts, comparing products, numbers, or verifiable claims",
+    ),
+    (
+        "اكتب السؤال الذي يجب أن يجيب عنه البحث قبل أن تبدأ",
+        "State the exact question the research must answer before starting",
+    ),
+    (
+        "ابدأ بالمصدر الأصلي: موقع الجهة أو الوثيقة الرسمية، ثم غيره",
+        "Start with primary sources: official documentation or publications first, then secondary sources",
+    ),
+    ("اكتب مع كل معلومة مصدرها وتاريخها", "Record the source and publication date alongside every fact"),
+    ("افصل بين ما وجدته في مصدر وما استنتجته أنت", "Separate direct source facts from your own inference"),
+    ("اذكر ما لم تستطع التأكد منه بوضوح", "State clearly anything that could not be independently verified"),
+    ("اختراع رقم أو مصدر أو رابط", "Fabricating numbers, citations, or URLs"),
+    ("الاعتماد على مصدر واحد في معلومة مهمة", "Relying on a single uncorroborated source for a critical claim"),
+    ("دراسة المنافسين", "Competitor & Alternative Analysis"),
+    ("مشروع جديد له منافسون أو بدائل موجودة", "New projects that have existing competitors or alternatives"),
+    ("حدد 3 إلى 5 بدائل قريبة من فكرة المشروع", "Identify 3 to 5 existing alternatives closest to the project idea"),
+    (
+        "قارنها بالمعايير نفسها: لمن، وماذا تقدم، والسعر إن كان معلناً، ونقطة الضعف",
+        "Compare them across uniform criteria: target audience, core offering, public pricing, and key weakness",
+    ),
+    (
+        "اكتب ما يأخذه المشروع منها وما يتجنبه، مع السبب",
+        "Document what the project should adopt and what it should avoid, with clear reasons",
+    ),
+    ("اختم بما يميز المشروع في جملة واحدة", "Conclude with a single sentence stating the project's distinct advantage"),
+    ("نسخ نصوص المنافس أو تصميمه", "Copying a competitor's copy or visual design"),
+    (
+        "الحكم على منتج لم تطّلع عليه دون ذكر ذلك",
+        "Judging a product you have not inspected without disclosing that limitation",
+    ),
+    ("صفحة عربية واضحة", "Clear Accessible Web Page"),
+    (
+        "تصميم صفحة ويب أو شاشة تطبيق يستخدمها الناس بالعربية",
+        "Designing a web page or application screen with clear layout and bidirectional support",
+    ),
+    (
+        "اجعل الاتجاه من اليمين لليسار في html نفسه، والأرقام واللاتيني في مكانها الصحيح",
+        "Set document direction explicitly on the html element and isolate numbers and Latin tokens cleanly",
+    ),
+    (
+        "عنوان واحد يقول ما هذه الصفحة، وزر رئيسي واحد لأهم فعل",
+        "Use one clear primary heading and one unmistakable primary call-to-action button",
+    ),
+    (
+        "صمم للجوال أولاً: عرض 390 بلا تمرير أفقي، وأزرار لا تقل عن 44 بكسل",
+        "Design mobile-first: 390 px width with zero horizontal overflow and touch targets at least 44 px",
+    ),
+    ("تباين النص مع خلفيته 4.5 إلى 1 على الأقل", "Maintain at least a 4.5:1 text-to-background contrast ratio"),
+    ("صمم الحالات كلها: فارغة، وتحميل، وخطأ، ونجاح", "Design every UI state: empty, loading, error, and success"),
+    ("أكثر من زر رئيسي في الشاشة الواحدة", "Placing multiple competing primary buttons on a single screen"),
+    ("نص فوق صورة بلا خلفية تجعله مقروءاً", "Placing text directly over an image without a readable contrast backdrop"),
+    ("هوية موحدة للواجهة", "Unified UI Design System"),
+    (
+        "مشروع فيه أكثر من صفحة أو مكوّن، أو له ألوان وشعار",
+        "Multi-page or multi-component projects with shared colors, typography, and branding",
+    ),
+    (
+        "عرّف الألوان والمسافات والخطوط كمتغيرات في مكان واحد",
+        "Define colors, spacing, and fonts as shared design tokens in a single place",
+    ),
+    ("استخدم مقياساً ثابتاً للمسافات ولأحجام الخط", "Use a consistent spacing scale and typographic hierarchy"),
+    (
+        "المكوّن نفسه له الشكل نفسه في كل الصفحات",
+        "Keep identical components visually and behaviorally consistent across every screen",
+    ),
+    (
+        "ابنِ على هوية المشروع الموجودة قبل أن تقترح غيرها",
+        "Build upon the project's existing visual identity before proposing a new one",
+    ),
+    ("لون أو مقاس مكتوب بيده داخل كل صفحة", "Hardcoding ad-hoc colors or pixel sizes separately inside each page"),
+    ("تغيير هوية قائمة بلا طلب", "Replacing an established brand identity without being asked"),
+    ("كود يعمل من أول فتح", "Code That Works on First Run"),
+    ("كتابة أو تعديل كود أو صفحة تفاعلية", "Writing or modifying application code or interactive pages"),
+    (
+        "اقرأ الملفات المرتبطة قبل التعديل، واتبع أسلوبها",
+        "Read related files before editing and follow the codebase's conventions",
+    ),
+    (
+        "كل زر يضغطه المستخدم له وظيفة تعمل ونتيجة تظهر",
+        "Ensure every interactive button is wired to a working handler with visible feedback",
+    ),
+    (
+        "عرّف كل دالة تستدعيها، وتأكد أن الأسماء والمسارات متطابقة بين الملفات",
+        "Define every called function and verify exports, names, and import paths match across files",
+    ),
+    (
+        "تحقق من المدخلات، واعرض خطأ مفهوماً بالعربية",
+        "Validate user inputs and display clear, human-readable error messages",
+    ),
+    ("مر على الحالة الفارغة وحالة الفشل", "Handle empty states and failure paths explicitly"),
+    ("استدعاء دالة أو ملف غير موجود", "Calling undefined functions or importing non-existent file paths"),
+    ("ترك نص مؤقت أو زر بلا وظيفة", "Leaving placeholder text or dead buttons with no handler"),
+    ("بيانات المستخدم والأمان", "User Data & Application Security"),
+    (
+        "مشروع فيه دخول أو نماذج أو بيانات عملاء أو قاعدة بيانات",
+        "Projects handling authentication, forms, customer records, or databases",
+    ),
+    (
+        "ضع الأسرار خارج الكود، واذكر اسم المتغير المطلوب فقط",
+        "Keep secrets out of source code and reference only the required environment variable name",
+    ),
+    (
+        "تحقق من المدخلات ومن الصلاحية في الخادم، لا في الواجهة وحدها",
+        "Enforce input validation and authorization on the server, never solely in the client UI",
+    ),
+    ("اعرض نص المستخدم كنص، لا كـ HTML", "Render user-supplied text safely as escaped text rather than raw HTML"),
+    ("خذ أقل بيانات لازمة، واذكر أين تُحفظ", "Collect the minimum data necessary and document where it is stored"),
+    (
+        "أي تغيير في قاعدة البيانات تسبقه نسخة احتياطية وطريقة رجوع",
+        "Precede every database schema change with a backup and a rollback path",
+    ),
+    ("كتابة كلمة سر أو مفتاح داخل ملف", "Hardcoding passwords or API keys inside source files"),
+    ("حذف بيانات بلا تأكيد", "Deleting user records without explicit confirmation"),
+    ("نص يبيع بصدق", "Honest Conversion Copywriting"),
+    ("كتابة نص لصفحة أو إعلان أو وصف منتج", "Writing landing-page copy, product descriptions, or announcements"),
+    (
+        "ابدأ بما يكسبه العميل، ثم الميزة التي تعطيه ذلك",
+        "Lead with the concrete benefit to the user, followed by the feature that delivers it",
+    ),
+    ("اكتب بلهجة الجمهور المقصود وكلماته", "Write in natural, plain language suited to the target audience"),
+    (
+        "لكل قسم فكرة واحدة، وللصفحة طلب واحد واضح",
+        "Give each section one focused idea and the page one clear call to action",
+    ),
+    (
+        "اربط كل وعد بدليل موجود في المشروع، أو احذفه",
+        "Back every claim with real evidence present in the project, or remove the claim",
+    ),
+    ("أرقام أو آراء عملاء مخترعة", "Invented statistics or fake customer testimonials"),
+    ("عد تنازلي أو كمية محدودة غير حقيقية", "Fake countdown timers or artificial scarcity"),
+    ("خطة إطلاق بسيطة", "Focused Launch Plan"),
+    ("إطلاق منتج أو حملة أو خطة تسويق", "Planning a product release, rollout campaign, or go-to-market checklist"),
+    ("حدد جمهوراً واحداً ومشكلته", "Define one specific target audience and the core problem it faces"),
+    ("اكتب رسالة واحدة، ثم كيّفها لكل قناة", "Craft one core value message, then adapt it per channel"),
+    (
+        "اختر قناتين أو ثلاثاً تناسب الجمهور، واذكر السبب",
+        "Pick two or three channels that genuinely reach that audience and state why",
+    ),
+    (
+        "ضع لكل خطوة موعداً وصاحباً ورقماً تقيس به نجاحها",
+        "Assign every action item a timeline, an owner, and a measurable success metric",
+    ),
+    ("خطة لكل القنوات دفعة واحدة", "Spreading a launch thin across every channel at once"),
+    ("هدف لا يمكن قياسه", "Setting vague goals with no measurable indicator"),
+    ("تدقيق قانوني أولي", "Preliminary Contract & Terms Audit"),
+    (
+        "عقد أو شروط استخدام أو سياسة خصوصية أو نشاط يحتاج ترخيصاً",
+        "Drafting or reviewing contracts, terms of service, privacy notices, or regulated workflows",
+    ),
+    (
+        "حدد الدولة والنشاط والأطراف أولاً، وإن لم تُذكر فاكتب ما افترضته",
+        "Identify jurisdiction, activity, and parties first, explicitly noting any assumptions",
+    ),
+    (
+        "استخرج الالتزامات والمدد والغرامات وشروط الإنهاء في جدول",
+        "Tabulate obligations, durations, penalties, and termination clauses",
+    ),
+    (
+        "علّم كل بند غامض أو يميل لطرف واحد، واكتب صياغة بديلة",
+        "Flag ambiguous or one-sided clauses and propose balanced alternative wording",
+    ),
+    (
+        "اذكر النظام ورقم المادة فقط إن قرأتها في مصدر رسمي، واذكر المصدر",
+        "Cite statutes or article numbers only when verified from an official source, with attribution",
+    ),
+    (
+        "اختم بقائمة ما يجب أن يراجعه محامٍ مرخص قبل الاعتماد",
+        "Conclude with a checklist of items requiring review by licensed legal counsel",
+    ),
+    ("تقديم المراجعة على أنها رأي قانوني نهائي", "Presenting an automated review as binding legal advice"),
+    ("ذكر مادة أو نظام من الذاكرة", "Citing legal statutes or article numbers from unverified memory"),
+    ("خصوصية وحقوق المحتوى", "Privacy & Content Licensing"),
+    (
+        "مشروع يجمع بيانات أشخاص أو يستخدم صوراً ونصوصاً وخطوطاً",
+        "Projects collecting personal data or incorporating third-party images, fonts, or text",
+    ),
+    (
+        "اكتب كل بيان يُجمع، ولماذا، وأين يُحفظ، ومتى يُحذف",
+        "Document every data field collected, its purpose, storage location, and retention schedule",
+    ),
+    (
+        "طابق سياسة الخصوصية مع ما يفعله الكود فعلاً",
+        "Ensure the written privacy notice matches what the application code actually does",
+    ),
+    (
+        "اطلب موافقة واضحة قبل الجمع غير الضروري",
+        "Require explicit opt-in consent before any non-essential data collection",
+    ),
+    ("اذكر مصدر كل صورة وخط وترخيصه", "Record the source and license of every bundled font, icon, and image"),
+    ("سياسة منسوخة لا تصف المشروع", "Boilerplate copy-pasted privacy policies that do not reflect the actual codebase"),
+    ("استخدام شعار أو صورة بلا حق معروف", "Using third-party logos or imagery without verified licensing rights"),
+    ("تقسيم المشروع وتسليمه", "Incremental Project Decomposition"),
+    ("مشروع من عدة أجزاء أو طلب طويل", "Multi-part engineering projects or large feature specifications"),
+    (
+        "ابدأ بأصغر نسخة تعمل من أولها لآخرها، ثم زد عليها",
+        "Start with the smallest end-to-end working slice, then expand iteratively",
+    ),
+    ("رتب الأهداف حسب ما يعتمد بعضه على بعض", "Order tasks strictly by their dependency graph"),
+    ("اكتب لكل هدف شرط قبول يُحكم عليه بنعم أو لا", "Give every task an objective pass/fail acceptance criterion"),
+    ("ابدأ بالجزء الأخطر أو الأكثر غموضاً مبكراً", "Tackle the highest-risk or most uncertain integration boundary early"),
+    (
+        "اختم بفحص الأجزاء معاً، لا كل جزء وحده",
+        "Finish with end-to-end integration verification rather than isolated unit checks alone",
+    ),
+    ("هدف كبير بلا شرط قبول", "Oversized tasks without clear acceptance criteria"),
+    ("إضافة ما لم يُطلب قبل اكتمال المطلوب", "Adding unrequested extras before core requirements work end-to-end"),
+    ("تسليم يفهمه صاحبه", "Clear Project Handover & Docs"),
+    ("تسليم مشروع أو كتابة دليل أو توثيق", "Delivering a finished project, user guide, or operational runbook"),
+    ("اكتب كيف يُشغَّل المشروع بخطوات مرقمة", "Provide numbered, copy-pasteable steps to run the project from scratch"),
+    (
+        "اذكر القرارات المهمة وسببها بجملة",
+        "Summarize key architectural decisions and their rationale in one sentence each",
+    ),
+    (
+        "افصل بوضوح بين ما تم وما لم يتم وما لم يُجرَّب",
+        "Separate clearly what is complete, what remains, and what has not been tested",
+    ),
+    (
+        "اكتب أول شيء يجرّبه صاحبه ليتأكد",
+        "Give a quick smoke-test step the owner can run immediately to verify everything works",
+    ),
+    ("قول «تم الاختبار» لما لم يُشغَّل", "Claiming something was tested when it was never executed"),
+    ("مصطلحات تقنية بلا شرح", "Unexplained jargon where plain words suffice"),
+    ("جداول وحسابات صحيحة", "Accurate Tables & Financial Math"),
+    (
+        "جدول أو حاسبة أو رواتب أو فواتير أو ميزانية أو أي أرقام تُجمع وتُحسب",
+        "Spreadsheets, calculators, payroll, invoicing, budgets, or numeric aggregations",
+    ),
+    (
+        "اكتب كل معادلة بالكلام قبل تنفيذها، مع مثال محلول بأرقام",
+        "State every formula in plain terms with a worked numeric example before coding",
+    ),
+    (
+        "اجعل النسب والثوابت مثل الضريبة في مكان واحد ظاهر يغيّره صاحب المشروع",
+        "Keep rates and constants such as tax percentages in one visible, configurable place",
+    ),
+    (
+        "احسب المبالغ بالهللات أو بتقريب محدد، واذكر متى يحصل التقريب",
+        "Compute currency in integer minor units (cents/halalas) or explicit rounding rules",
+    ),
+    (
+        "جرّب ثلاث حالات واكتب ناتجها: عادية، وصفر أو خانة فارغة، ورقم كبير",
+        "Test three cases explicitly: normal input, zero/empty input, and large boundary numbers",
+    ),
+    (
+        "تأكد أن مجموع الصفوف يساوي الإجمالي المعروض",
+        "Verify that line-item rows reconcile exactly with the displayed total",
+    ),
+    ("اكتب العملة والوحدة بجانب كل رقم", "Display the currency or unit of measure beside every number"),
+    (
+        "نسبة ضريبة أو خصم أو تأمين من الذاكرة بلا مصدر أو سؤال صاحب المشروع",
+        "Guessing tax, discount, or fee percentages without a verified source or owner input",
+    ),
+    ("رقم ثابت مكتوب مكان معادلة", "Hardcoding a static number where a dynamic formula belongs"),
+    ("إخفاء خطأ الحساب بعرض صفر", "Masking calculation errors by silently displaying zero"),
+    ("ترجمة وموقع بلغتين", "Bilingual Localization (LTR & RTL)"),
+    (
+        "ترجمة نص أو صفحة أو موقع، أو إضافة لغة ثانية مثل الإنجليزية",
+        "Localizing an interface, website, or document across two languages such as English and Arabic",
+    ),
+    (
+        "ترجم المعنى بأسلوب طبيعي في اللغة الثانية، لا كلمة بكلمة",
+        "Translate meaning idiomatically in the target language rather than word-for-word",
+    ),
+    (
+        "اكتب قائمة بالأسماء والمصطلحات المتكررة، وترجم كل واحد منها بالطريقة نفسها في كل مكان",
+        "Maintain a glossary of recurring terms and translate them consistently everywhere",
+    ),
+    (
+        "اترك الأسماء التجارية والأرقام والروابط والأكواد كما هي",
+        "Preserve brand names, numbers, URLs, and code identifiers unchanged",
+    ),
+    (
+        "غيّر لغة الصفحة واتجاهها مع النص: العربية من اليمين، والإنجليزية من اليسار",
+        "Switch document lang and layout direction together: RTL for Arabic, LTR for English",
+    ),
+    (
+        "ضع زر لغة واضحاً يُبقي الزائر في الصفحة نفسها ويتذكر اختياره",
+        "Provide a visible language switcher that keeps the user on the same view and persists their choice",
+    ),
+    (
+        "قارن اللغتين جزءاً بجزء، وترجم الأزرار ورسائل الخطأ أيضاً",
+        "Audit both languages section-by-section, including buttons, placeholders, and error states",
+    ),
+    ("جزء بلا ترجمة دون ذكره", "Leaving untranslated fragments silently in the UI"),
+    ("إضافة معلومة أو وعد ليس في النص الأصلي", "Adding claims in translation that do not exist in the source text"),
+    ("نص مترجم مكتوب داخل صورة", "Baking translatable text into raster images"),
+    ("مستندات مرتبة", "Structured Print-Ready Documents"),
+    (
+        "سيرة ذاتية أو خطاب أو تقرير أو عرض سعر أو أي مستند يُرسل أو يُطبع",
+        "Resumes, letters, technical reports, quotes, or printable documents",
+    ),
+    (
+        "حدد من سيقرأ المستند وماذا يُراد منه بعد قراءته",
+        "Clarify the target reader and the exact action or takeaway expected",
+    ),
+    (
+        "ضع الأهم في أول المستند، ثم التفاصيل",
+        "Lead with the executive summary or key takeaway before supporting details",
+    ),
+    (
+        "استخدم معلومات صاحب المشروع فقط، واكتب مكان الناقص [يُكمل: ...]",
+        "Use only verified facts provided by the owner, marking missing fields explicitly as [To complete: ...]",
+    ),
+    (
+        "استخدم عناوين قصيرة وترتيباً ثابتاً للتواريخ والخط والمسافات",
+        "Use concise headings and consistent date formats, typography, and margins",
+    ),
+    (
+        "اضبط الصفحة على مقاس A4، وتأكد أن الطباعة لا تقطع جدولاً أو عنواناً",
+        "Format cleanly for A4/print page breaks so tables and headings are never split awkwardly",
+    ),
+    (
+        "راجع الأسماء والتواريخ والأرقام والإملاء مراجعة أخيرة منفصلة",
+        "Perform a dedicated final pass checking names, dates, numbers, and spelling",
+    ),
+    ("خبرة أو شهادة أو رقم مخترع", "Inventing credentials, experience, or figures"),
+    ("كلام عام يصلح لأي شخص", "Generic filler statements that say nothing specific"),
+    (
+        "تسليم المستند وفيه مكان ناقص دون تنبيه",
+        "Handing over a document with unfilled placeholders without flagging them",
+    ),
+    ("صور وشعارات", "crisp Imagery, Icons & Logos"),
+    (
+        "شعار أو أيقونة أو صورة أو غلاف أو بوست يحتاج رسماً",
+        "Creating logos, icons, hero illustrations, covers, or visual assets",
+    ),
+    (
+        "حدد أين تُستخدم الصورة ومقاسها ونسبتها قبل الرسم",
+        "Define placement, dimensions, and aspect ratio before generating artwork",
+    ),
+    (
+        "اكتب وصفاً محدداً: الموضوع والأسلوب والألوان والخلفية وما لا يظهر فيها",
+        "Specify subject, visual style, palette, background, and negative constraints clearly",
+    ),
+    (
+        "اجعل الشعار بسيطاً، وجرّبه بعرض 32 بكسل وعلى خلفية فاتحة وداكنة",
+        "Keep logos simple and legible at 32 px across both light and dark backgrounds",
+    ),
+    (
+        "اكتب النص العربي بخط حقيقي فوق الصورة، لا داخل الرسم المولّد",
+        "Render typography using real vector/font text layers rather than baked-in rasterized lettering",
+    ),
+    (
+        "افتح الصورة وافحص الأطراف والأيدي والحروف قبل قبولها",
+        "Inspect edges, proportions, hands, and glyph clarity at full size before accepting",
+    ),
+    (
+        "صغّر حجم الملف للويب، واكتب وصفاً بديلاً لكل صورة لها معنى",
+        "Optimize file weight for fast loading and add descriptive alt text for meaningful visuals",
+    ),
+    ("تقليد شعار أو شخصية معروفة", "Imitating trademarked logos or copyrighted characters"),
+    ("صورة شخص حقيقي بلا إذنه", "Using a real person's likeness without permission"),
+    ("تمديد الصورة حتى تتشوه نسبتها", "Stretching images out of their natural aspect ratio"),
 ];
 /// What stands in the changing places of `s`, when it is this sentence.
 fn filled<'a>(form: &str, s: &'a str) -> Option<Vec<&'a str>> {
@@ -1647,6 +2306,31 @@ mod tests {
         assert!(missing.is_empty(), "not in English: {missing:#?}");
         for (ar, en) in SAID {
             assert_eq!(ar.matches("{}").count(), en.matches("{}").count(), "{ar}");
+        }
+    }
+
+    #[test]
+    fn base_skills_and_studio_notices_are_there_in_english() {
+        let studio_msg = said(Lang::En, "هذا المشروع يحتاج تشغيل أوامر، وبطريق لا يشغّل أوامر. جرّبه بنفسك.");
+        assert!(!studio_msg.chars().any(|c| ('\u{600}'..='\u{6ff}').contains(&c)), "{studio_msg}");
+        let raw = include_str!("../../../crates/batriq-core/data/base-skills.json");
+        let parsed: serde_json::Value = serde_json::from_str(raw).expect("base-skills.json");
+        for sk in parsed["skills"].as_array().expect("skills array") {
+            for field in ["name", "when"] {
+                let s = sk[field].as_str().expect(field);
+                let en = said(Lang::En, s);
+                assert!(!en.chars().any(|c| ('\u{600}'..='\u{6ff}').contains(&c)), "untranslated {field}: {en}");
+            }
+            for list_field in ["steps", "avoid"] {
+                for item in sk[list_field].as_array().expect(list_field) {
+                    let s = item.as_str().expect("str");
+                    let en = said(Lang::En, s);
+                    assert!(
+                        !en.chars().any(|c| ('\u{600}'..='\u{6ff}').contains(&c)),
+                        "untranslated {list_field}: {en}"
+                    );
+                }
+            }
         }
     }
 }
