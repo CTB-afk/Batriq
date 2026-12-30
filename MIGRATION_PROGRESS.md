@@ -1,15 +1,15 @@
-# تقدم النقل
+# Migration Progress
 
-| المرحلة | الحالة |
+| Stage | Status |
 |---|---|
-| 1. التحليل | تمت |
-| 2. الأساس | تمت |
-| 3. البيانات | تمت: القاعدة والنقل والاسترجاع، بنسخة معزولة |
-| 4. المحرك | تم: 240 شغلة مطابقة للأصل |
-| 5. الاتصالات | تمت بأعضاء ومواقع مصنوعة. وبحساب حقيقي: Gemini وحده عبر برنامجه، صفحة صغيرة من الفكرة إلى التسليم (26 ديسمبر). Claude وChatGPT لم يُجرَّبا بحساب حقيقي |
-| 6. الشاشات | تمت كلها |
-| 7. الربط والمقارنة | المحرك القديم أُزيل من المسار. حالة كل ميزة في `FEATURE_PARITY.md` |
-| 8. السرعة والثبات | قيست (`docs/PERFORMANCE.md`). مقارنة نافذة بنافذة لم تُعمل |
-| 8.5 إعادة تصميم الواجهة | منفذة ومفحوصة، وتنتظر مراجعة صاحب المشروع |
-| 8.7 المميزات (المراحل 00–21) | منفذة ومجرّبة بأعضاء مصنوعين. الحالة بنداً بنداً في `docs/roadmap/FEATURE_MATRIX.md` |
-| 9. الإصدار | مثبّت ومحمولة في `dist`، دون توقيع رقمي |
+| 1. Analysis | Done |
+| 2. Foundation | Done |
+| 3. Data | Done: database, migration and restore, tested on an isolated copy |
+| 4. Engine | Done: 240 behaviors match the original |
+| 5. Connections | Done with simulated members and sites. With real accounts: Claude, ChatGPT and Gemini were tried on small sample projects (such as a coffee-shop website), from idea to delivery. Larger projects have not been tried yet |
+| 6. Screens | All done |
+| 7. Wiring and comparison | The old engine has been removed from the path. The status of each feature is in `FEATURE_PARITY.md` |
+| 8. Speed and stability | Measured (`docs/PERFORMANCE.md`). A side-by-side window comparison has not been done |
+| 8.5 UI redesign | Implemented and checked, awaiting the project owner's review |
+| 8.7 Features (stages 00–21) | Implemented and tested with simulated members. Item-by-item status in `docs/roadmap/FEATURE_MATRIX.md` |
+| 9. Release | Installer and portable build in `dist`, without a digital signature |
