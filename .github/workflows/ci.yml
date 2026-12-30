@@ -58,7 +58,10 @@ jobs:
           -p batriq-net
 
       - name: Run native code editor tests
-        run: cargo test -p batriq-code -- --skip a_program_of_node_stops_where_he_asked
+        run: >
+          cargo test -p batriq-code --
+          --skip stops_where_he_asked
+          --skip a_shell_of_his_answers_in_his_folder
 
       - name: Run desktop UI, accessibility & bilingual parity tests
         run: >

@@ -159,10 +159,11 @@ pub fn folder_problem(dir: &str) -> Option<&'static str> {
         Ok(_) => {}
     }
     let low = |p: PathBuf| PathBuf::from(p.to_string_lossy().to_lowercase());
+    let canon = |p: PathBuf| low(real(&p).unwrap_or(p));
     let at = low(real(p).ok()?);
-    let env = |k: &str| std::env::var_os(k).map(|v| low(PathBuf::from(v)));
+    let env = |k: &str| std::env::var_os(k).map(|v| canon(PathBuf::from(v)));
     let home = env("USERPROFILE").unwrap_or_default();
-    let temp = low(std::env::temp_dir());
+    let temp = canon(std::env::temp_dir());
     let own = [
         env("SystemRoot"),
         env("ProgramFiles"),

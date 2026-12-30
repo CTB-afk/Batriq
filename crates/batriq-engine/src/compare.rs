@@ -81,8 +81,9 @@ fn lean(v: &Value, k: &str) -> Value {
                     || ["points", "log"].contains(&k) && o.contains_key("team")
                     || k == "trials" && o.contains_key("goals")
                     || k == "base" && o.contains_key("file")
-                    // and which models wrote a goal, and that he named its author himself
+                    // and which models wrote a goal, that he named its author himself, and the net's carried-files trace
                     || ["models", "named"].contains(&k) && o.contains_key("title") && !o.contains_key("team")
+                    || k == "gave" && o.get(k).is_some_and(Value::is_array)
             };
             let mut l: Vec<(&String, Value)> = o.iter().filter(|x| !own(x.0)).map(|(k, v)| (k, lean(v, k))).collect();
             l.sort_by(|a, b| a.0.cmp(b.0));
@@ -443,7 +444,8 @@ fn members(v: &Value) -> Vec<Who> {
 const CLASH: &str = "clash";
 /// How many steps went the same way, and what the first difference was.
 fn play(c: &Value, show: Option<&Path>) -> (usize, Option<String>, std::collections::BTreeMap<String, usize>) {
-    let dir = std::env::temp_dir().join(format!("mjr-{}", fresh()));
+    let base = batriq_core::project::real(&std::env::temp_dir()).unwrap_or_else(|_| std::env::temp_dir());
+    let dir = base.join(format!("mjr-{}", fresh()));
     let (root, place) = (dir.join("data"), dir.join("project"));
     std::fs::create_dir_all(&root).unwrap();
     if let Some(files) = c["files"].as_object() {
