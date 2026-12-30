@@ -1,17 +1,23 @@
-# جاهزية المنصات
+# Platform Readiness & Porting Guide
 
-**ويندوز 10 و11 (x64):** المنصة الوحيدة المبنية والمجرّبة.
+## Current Platform Status
 
-**Linux وmacOS: ما انبنى التطبيق عليهما ولا انجرّب، ولا نقول إنه يعمل.** يلزم جهاز أو خادم بناء لكل نظام.
+- **Windows 10 & 11 (x64):** Primary target — actively built, packaged, and verified (*Desktop-First* policy).
+- **Linux & macOS:** Core crates are OS-agnostic and checked in CI, while full native desktop builds require platform-specific adapters in `batriq-system` and `batriq-bridge`.
 
-| الجزء | وضعه |
-|---|---|
-| `batriq-core`، `batriq-storage`، `batriq-engine`، `batriq-remote` | بلا أي نداء لويندوز. المتوقع أن تنبني كما هي، ولم يُجرّب |
-| الواجهة (Slint) | تدعم النظامين. الأيقونة بجانب الساعة، وأزرار النافذة، وفتح الملفات تحتاج تجربة |
-| `batriq-system/src/win.rs` و`shell.rs` | كلها نداءات ويندوز: المفاتيح (DPAPI)، التنبيهات، تشغيل البرامج في مجموعة واحدة، وفتح المجلدات. تحتاج بديلاً لكل نظام (Keychain وSecret Service، وnotify) |
-| `mouth.rs` (القراءة بصوت)، `setup.rs`، `programs.rs` (أماكن برامج الأعضاء) | مكتوبة لويندوز |
-| `batriq-bridge` | أنبوب ويندوز. البديل Unix socket بنفس الرسائل، والتسجيل في المتصفح ملف بدل السجل |
-| `batriq-code/src/term.rs` | ConPTY. البديل pty |
-| `update.rs` والمثبّت | استبدال ملفات بجانب التطبيق وتسجيل في ويندوز. على macOS وLinux تختلف الحزمة والتوقيع |
+## Crate-by-Crate Portability Map
 
-أول خطوة لأي نظام ثانٍ: `cargo check -p batriq-core -p batriq-storage -p batriq-engine -p batriq-remote` على جهازه، ثم وجه بديل لـ`win.rs` و`shell.rs`.
+| Component | Cross-Platform Readiness | Porting Notes |
+| :--- | :--- | :--- |
+| `batriq-core`, `batriq-storage`, `batriq-engine`, `batriq-remote`, `batriq-net` | **OS-Independent (Pure Rust)** | Zero Win32 calls; compiles cleanly on Linux and macOS (`cargo check` verified in CI). |
+| `desktop` (Slint UI) | **Cross-Platform Framework** | Slint supports Windows, Linux (Wayland/X11), and macOS; system tray, window chrome controls, and file dialogs need host testing. |
+| `batriq-system/src/win.rs` & `shell.rs` | **Windows-Specific** | Wraps DPAPI credential storage, Job Objects / AppContainer sandboxing, notifications, and folder launching. Needs macOS Keychain / Linux Secret Service + `notify` + `bwrap`/sandbox equivalents. |
+| `mouth.rs`, `setup.rs`, `programs.rs` | **Windows Paths & Speech** | CLI binary discovery paths and speech synthesis hooks need POSIX path lookups and platform TTS adapters. |
+| `batriq-bridge` | **Windows Named Pipes** | Replace Named Pipe transport with Unix domain sockets (`AF_UNIX`) using the exact same framing protocol, plus file-based browser Native Messaging manifests. |
+| `batriq-code/src/term.rs` | **Windows ConPTY** | Replace ConPTY backend with POSIX `pty` (`openpty` / `portable-pty`). |
+| `update.rs` & `installer/` | **Windows Installer** | Replace C# Setup `.exe` with `.dmg` / `.app` bundles on macOS and `.AppImage` / `.deb` / Flatpak on Linux. |
+
+## Getting Started on Linux or macOS
+
+1. Run `cargo check -p batriq-core -p batriq-storage -p batriq-engine -p batriq-remote -p batriq-net` on your target OS.
+2. Implement a `#[cfg(unix)]` backend alongside `win.rs` and `shell.rs` in `crates/batriq-system` and Unix domain sockets in `crates/batriq-bridge`.

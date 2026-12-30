@@ -49,7 +49,7 @@
    - **انتهى الفحص المشترك:** كل اختبارات المشروع، وكل الرحلات، و`the_real_extension`، والمثبّت والترقية والرجوع، والقياس (`docs/PERFORMANCE.md`).
    - **الاسم الجديد:** Batriq (بطريق) بشعاره من `assets/batriq/`. القرار 34 في `DECISIONS.md`. الرجوع: `History/Batriq-before-name-20261226/restore/before-batriq-20261225`.
    - **جولة سد النواقص (26 ديسمبر):** نقطة الرجوع `History/Batriq-before-name-20261226/restore/before-gaps-20261225`. قائمة التجربة لصاحب المشروع: `docs/TRY_IT.md`.
-   - **الاسم في كل مكان (26 ديسمبر):** المجلد والحزم والبرنامج `Batriq.exe` ومجلد البيانات والمعرّفات. القرار 42. الرجوع: `F:\Project_and_myfile\Project\app\History\Batriq-before-name-20261226` (فيه أيضاً نقاط الرجوع الأقدم، ونسخ `dist` السابقة، ولوحات التصميم وصورها).
+   - **الاسم في كل مكان (26 ديسمبر):** المجلد والحزم والبرنامج `Batriq.exe` ومجلد البيانات والمعرّفات. القرار 42. الرجوع: `<history-dir>\Batriq-before-name-20261226` (فيه أيضاً نقاط الرجوع الأقدم، ونسخ `dist` السابقة، ولوحات التصميم وصورها).
    - **النسخة الحالية:** `dist/Batriq` و`dist/Batriq-Demo` و`dist/Batriq-Setup`.
    - **الباقي:** 14 بنداً في `docs/roadmap/GAPS.md`، أغلبها يحتاج جهازاً أو حساباً أو إذناً من صاحب المشروع.
    - **إعادة الاختبار:** `Check and build.cmd` أو `scripts/tests.py` و`scripts/journeys.py` (التفاصيل في `PROJECT_CONTEXT.md`)، و`scripts/every.py` يضغط كل زر.

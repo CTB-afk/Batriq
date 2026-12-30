@@ -1,1 +1,1 @@
-cd "F:/Project_and_myfile/Project/app/Batriq"; timeout 112 cargo build -p batriq-desktop "$@" 2>&1 | grep -vE "^\s+(Compiling|Finished)|^\s*$|process didn|cargo:|backtrace|stack|Caused|exit code|--- std|note: |warning: build failed" | head -${LINES_MAX:-90}
+cd "$(dirname "$0")/.."; timeout 112 cargo build -p batriq-desktop "$@" 2>&1 | grep -vE "^\s+(Compiling|Finished)|^\s*$|process didn|cargo:|backtrace|stack|Caused|exit code|--- std|note: |warning: build failed" | head -${LINES_MAX:-90}

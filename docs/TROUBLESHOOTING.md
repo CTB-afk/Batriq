@@ -1,13 +1,16 @@
-# حل المشاكل
+# Troubleshooting
 
-| المشكلة | الحل |
-|---|---|
-| ضغطت الاختصار وما طلع شيء جديد | التطبيق مفتوح أصلاً، ويرجع للواجهة. شف أيقونته بجانب الساعة |
-| عضو يقول «سجّل دخولك» | من «الفريق والحصص» اضغط زر الدخول، وأكمله في النافذة، ثم اقفلها |
-| «انتهت الحصة» | شغله ينتقل لزميله، أو ينتظر التجدد ثم يكمل وحده |
-| الإضافة غير متصلة | اضغط زر مجلد الإضافة مرة من التطبيق، ثم أعد تحميلها من صفحة الإضافات |
-| الصفحة ما انجرّبت | يحتاج Edge أو Chrome أو Brave. مشروع npm يحتاج إذنك من «الملفات» |
-| المايك ما يسمع | يحتاج Edge وإنترنت، ووافق على إذن المايك في نافذته الصغيرة |
-| «قاعدة البيانات كانت تالفة» | رجعت لآخر نسخة سليمة، والتالفة محفوظة بجانبها |
+| Symptom | Resolution |
+| :--- | :--- |
+| **Clicking the shortcut opens nothing new** | Batriq runs as a single instance and focuses the existing window — check the system tray icon near the Windows clock. |
+| **An agent card says "Sign in required"** | Go to **Team & Quotas**, click **Sign In** on that member's card, complete authentication in the official window, and close it. |
+| **"Quota reached" during a project** | Batriq automatically hands the task to an authorized teammate or pauses cleanly until your quota reset window and resumes on its own. |
+| **Browser bridge shows disconnected** | In **Team & Quotas**, click the **Extension Folder** button once (which registers the `BatriqLink.exe` Native Messaging host for Chrome/Edge), then reload the unpacked extension. |
+| **Web page preview did not run** | Headless preview requires Microsoft Edge, Chrome, or Brave installed. Node/Vite dev-server previews also require granting scoped run permission in **Files**. |
+| **Voice dictation does not hear audio** | Voice input uses Edge's speech helper window, which requires Microsoft Edge, an internet connection, and microphone permission inside that prompt. |
+| **"Database was damaged and restored"** | Batriq automatically recovered from your latest verified backup and preserved the damaged file alongside `batriq.db` without data loss. |
 
-السجل: مجلد `logs` داخل بيانات التطبيق، وتفتحه من الإعدادات. البيانات في `%LOCALAPPDATA%\Batriq`، أو `data` بجانب النسخة المحمولة.
+## Logs & Data Locations
+
+- **Installed Edition Data:** `%LOCALAPPDATA%\Batriq` (logs live in `%LOCALAPPDATA%\Batriq\logs`, accessible directly from **Settings**).
+- **Portable Edition Data:** `data\` folder located next to `Batriq.exe`.

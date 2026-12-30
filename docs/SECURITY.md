@@ -1,11 +1,9 @@
-# الأمان
+# Security & Isolation Details
 
-- **لا منفذ مفتوح.** المتصفح المخفي وإضافة المتصفح يتصلان بأنابيب خاصة بمستخدم ويندوز الحالي. برنامج الوصل لا يخدم إلا إضافتنا برقمها، وكل رسالة لها حجم أقصى ورقم ونسخة بروتوكول.
-- **تجربة الصفحات** في متصفح بملف مؤقت فارغ، بلا إنترنت، ولا يصل إلا لملفات المشروع.
-- **الروابط** التي يذكرها عضو تُفتح إن كانت https عامة فقط، ولا تصل لجهازك أو شبكتك.
-- **المهارات من الخارج** نص يُقرأ عند إصدار ثابت ولا يُشغَّل منه شيء. الأوامر الموجهة للنموذج داخلها تُحذف ويُقال لك ما حُذف.
-- **ملف كتبه نموذج** لا يعمل بضغطة: تُفتح الصفحات والمجلدات فقط.
-- **السجل** على جهازك فقط، بأربعة ملفات من 2 ميجابايت، ويُحذف منه ما يشبه الأسرار والبريد.
-- لا جمع بيانات ولا إرسال إحصاءات.
-- **الكلام بالصوت** يستخدم خدمة Edge المجانية وقت فتح المايك فقط. الصوت يذهب لمايكروسوفت ولا يُحفظ هنا. Edge هو من يسألك عن إذن المايك.
-- الملفات غير موقّعة رقمياً.
+- **No Open Localhost Ports:** Internal browser helpers and the optional browser bridge communicate exclusively through current-user **Windows Named Pipes**. `BatriqLink.exe` validates extension origin IDs, message byte limits, sequence IDs, and protocol versions.
+- **Isolated Page Verification & Untrusted Code Sandbox:** Web previews run inside a temporary, empty-profile headless browser with network access disabled and access restricted to project assets. Untrusted Node/Python project runs execute inside a zero-capability **Windows AppContainer + Job Object** sandbox (`crates/batriq-system/src/shut.rs`).
+- **Safe External Link Handling:** URLs cited by models are opened only if they use public `https://` schemes; local, loopback, and private-LAN addresses are blocked.
+- **Static Skill Sanitization:** Imported third-party skills are parsed strictly as static text at pinned revisions — never executed as code — and embedded prompt-injection directives are stripped and disclosed.
+- **Non-Executable Artifact Clicks:** Clicking a model-generated file opens code previews or folders rather than executing scripts or binaries directly.
+- **Redacted Local-Only Logs:** Diagnostic logs rotate locally on disk (`4 × 2 MB` files maximum) with automatic scrubbing for token, secret, and email patterns. Batriq includes **zero telemetry or analytics**.
+- **Optional Voice Input Disclosure:** When the user activates voice dictation, audio is processed via Microsoft Edge's speech recognition window only while the microphone is explicitly open and permitted by the user; audio is never stored by Batriq.

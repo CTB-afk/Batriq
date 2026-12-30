@@ -1,33 +1,38 @@
-# بروتوكول الاتصال بين إضافة المتصفح والتطبيق
+# Local Bridge & IPC Protocol
 
-**الإصدار الحالي: 1.** الرقم مكتوب في مكانين فقط، ولازم يتطابقان: `crates/batriq-bridge/src/lib.rs` (‏`PROTOCOL`) و`extension/src/link.ts` (‏`PROTOCOL`).
+**Current Protocol Version:** `1`  
+Defined in exactly two places that must remain in sync:
+- `crates/batriq-bridge/src/lib.rs` (`PROTOCOL`)
+- `extension/src/link.ts` (`PROTOCOL`)
 
-المسار: الإضافة ← Native Messaging ← `BatriqLink.exe` ← أنبوب خاص بالمستخدم ← التطبيق. لا شبكة.
+## Transport Path
 
-## شكل الرسالة
+`Browser Native Messaging` → `BatriqLink.exe` → `Current-User Windows Named Pipe` → `Batriq.exe`.  
+Zero TCP/HTTP ports are opened on `localhost` or the network.
 
-أربع بايتات للطول (little endian) ثم JSON. أقصى رسالة 64 م.ب. ما يزيد عن 400 ك.ب من التطبيق ينقسم: `{v, id, at, of, part}`.
+## Wire Framing
 
-كل رسالة من الإضافة فيها `v` (الإصدار) و`id` (رقم يزيد دائماً، والمكرر يُهمل) و`kind`.
+Each frame consists of a 4-byte little-endian length header followed by a UTF-8 JSON payload (maximum message size: `64 MB`). Outbound payloads larger than `400 KB` are chunked into `{ v, id, at, of, part }` envelopes.
 
-| kind | وش يحمل | الجواب |
-|---|---|---|
-| `hello` | `version` | `wants`: الإصدار المطلوب من الإضافة |
-| `next` | `version` | `jobs` و`probes` و`wants`، أو بلا أعمال إذا كانت الإضافة أقدم |
-| `state` | `of`، `state`، `why`، `text`، `thread` | `go`: يكمل أو يوقف |
-| `probed` | `member`، `ok`، `why` | فاضي |
-| `reply` | `of`، `text` | `again` أو `error` |
-| `image` | `of`، `data` (base64) | فاضي أو `error` |
+Every client frame carries `v` (protocol version), `id` (monotonically increasing sequence number; duplicates are ignored), and `kind`:
 
-## كيف يتوافق الإصداران
+| `kind` | Payload Fields | Runtime Response |
+| :--- | :--- | :--- |
+| `hello` | `version` | `wants`: expected bridge client version |
+| `next` | `version` | `jobs`, `probes`, and `wants` (empty work list if client version is outdated) |
+| `state` | `of`, `state`, `why`, `text`, `thread` | `go`: continue or abort flag |
+| `probed` | `member`, `ok`, `why` | Empty acknowledgment |
+| `reply` | `of`, `text` | `again` or `error` |
+| `image` | `of`, `data` (base64) | Empty acknowledgment or `error` |
 
-1. رسالة بإصدار بروتوكول آخر: التطبيق ما ينفذ منها شيئاً، ويرد `error` و`wants`.
-2. إضافة أقدم من اللي مع التطبيق (`manifest.version`): تاخذ `wants` بلا أعمال، وتعيد تحميل نفسها من مجلدها.
-3. عند كل فتح، التطبيق يحدّث نسخة الإضافة في مجلد بياناته من النسخة اللي معه (`update::renew_extension`)، فتحديث التطبيق يحدّث الإضافة.
-4. زِد `PROTOCOL` فقط إذا تغيّر معنى رسالة موجودة. إضافة حقل أو `kind` جديد لا يحتاج، لأن الطرفين يتجاهلون ما لا يعرفون. وزِد `version` في `extension/manifest.json` مع كل تغيير في الإضافة.
+## Version Compatibility Rules
 
-## تعريفات المزودين
+1. Frames bearing a mismatched `PROTOCOL` number are rejected without execution, returning `{ error, wants }`.
+2. Outdated bridge clients receive `wants` with zero jobs and reload from the application-managed bundle (`update::renew_extension`).
+3. Increment `PROTOCOL` **only** on breaking semantic changes. Additive fields and new `kind` variants are forward/backward ignored safely.
 
-ما تتحدث وحدها ولا تنزل من الإنترنت: تعريف كل مزود جزء من التطبيق نفسه (`crates/batriq-core/src/link.rs`، والتفاصيل في `PROVIDERS.md`)، فتتغير مع إصداره وترجع معه. اللي أضافه المستخدم محفوظ في إعداداته ويبقى.
+## Automated Protocol Tests
 
-الاختبار: `crates/batriq-runtime/tests/sites.rs`، و`npm test` في `extension/`، و`the_real_extension`.
+- `cargo test -p batriq-bridge`
+- `cd extension && npm test`
+- `cargo test -p batriq-runtime --test sites`

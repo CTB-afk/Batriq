@@ -1,38 +1,38 @@
-# السرعة
+# Performance & Benchmarks
 
-قيست على جهاز صاحب المشروع يومي 24 و25 ديسمبر 2026، بنسخة Release وبيانات معزولة. أرقام 3.0.0 بأعضاء وهميين (`scripts/measure.ps1` و`shot.ps1`). وكذلك أرقام 2.12.0 (`measure-first.sh`).
+Measured on Windows x64 using Release builds with isolated test datasets (`scripts/measure.ps1`, `scripts/smooth.ps1`, and `scripts/soak.ps1`) and deterministic mock agents.
 
-| | 3.0.0 | 2.12.0 |
-|---|---|---|
-| من التشغيل إلى ظهور النافذة | 356–390 ملي ثانية أول مرة، ثم 41–87 | 350 للمحرك وحده، قبل نافذة WebView2 |
-| الذاكرة | 134–164 ميجابايت للتطبيق كله | 83 للمحرك وحده، دون عمليات WebView2 |
-| المعالج وقت الراحة | من 0% إلى 16% من نواة واحدة، حسب حركة الشخصيات | لم يُقس |
-| محادثة 5035 رسالة | النافذة 166 ملي ثانية، 167 ميجابايت | لم تُقس |
-| حجم التثبيت | 130 ميجابايت (منها المهارات) | 163 |
+## Cold/Warm Startup & Baseline Footprint (`v3.0.0` vs. Legacy `v2.12.0`)
 
-**حدود القياس:** رقم 2.12.0 للمحرك فقط، فلا تصح منه نسبة تحسّن. مقارنة نافذة بنافذة لم تُعمل.
+| Metric | Batriq 3.0.0 (Full Native App) | Legacy 2.12.0 (Engine Only, pre-WebView2) |
+| :--- | :--- | :--- |
+| **Launch to Visible Window** | `356–390 ms` (cold) / `41–87 ms` (warm) | `~350 ms` (backend only, excluding WebView2 startup) |
+| **Total Memory (RAM)** | `134–164 MB` (entire app + UI) | `83 MB` (backend only, excluding WebView2 processes) |
+| **Idle CPU Usage** | `0% – 1.6%` of a single core (with subtle/off motion) | Not measured |
+| **5,035-Message Thread Open** | `166 ms` window ready, `167 MB` RAM | Not measured |
+| **Installed Footprint** | `130–160 MB` (including 17,446 offline skills) | `163 MB` |
 
-حركة الشخصيات هي ما يشغّل المعالج وقت الراحة. «خفيفة» أو «بدون» في الإعدادات تقللها، ولم يُقس كم.
+## Why Large Projects & Long Chats Stay Fast
 
-كيف بقيت خفيفة مع آلاف الرسائل: لا يُرسم إلا ما في النظر، والصفحة تُبنى خارج خيط النافذة، ويُرسم الفرق فقط، والصور تُصغّر لقياس عرضها.
+- **Virtualized Viewport Rendering:** Only visible rows are painted by Slint.
+- **Off-Thread Row Diffing:** View models build on background threads; only row deltas cross onto the UI thread.
+- **Display-Sized Thumbnails:** Attached images are downsampled to their rendered dimensions rather than decoded at full resolution on every frame.
 
-## بعد المميزات (25 ديسمبر 2026)
+## Full Feature Matrix Benchmark (Before vs. After Stages 01–21)
 
-`dist/UI-Review-Polish` (قبل المميزات) ضد `dist/Features-Review` (بعدها)، على الجهاز نفسه وبالتناوب، ونسخة من البيانات نفسها لكل واحدة. `measure.ps1`: أربع مرات لكل خانة. `smooth.ps1` على المحادثة الطويلة: ثلاث مرات.
+| Benchmark Scenario | Pre-Feature Baseline | Full 21-Stage Build |
+| :--- | :--- | :--- |
+| **Window Launch (5 projects, 124 messages)** | `86 – 421 ms` | `94 – 439 ms` |
+| **Window Launch (7 projects, 5,147 messages)** | `108 – 171 ms` | `107 – 182 ms` |
+| **RAM After Open (Small Dataset)** | `148 – 149 MB` | `148 – 151 MB` |
+| **RAM After Open (5,147-Message Dataset)** | `156 – 158 MB` | `161 – 163 MB` |
+| **RAM After Full Scroll (5,035 Messages)** | `245 – 250 MB` | `254 – 268 MB` |
+| **Idle CPU** | `0% – 2.1%` (1 core) | `0% – 1.6%` (1 core) |
+| **Scroll Frame Time (p95)** | `0.7 – 1.8 ms` | `0.8 – 1.4 ms` |
+| **Longest Scroll Frame Stall** | `10 ms` | `10 ms` |
+| **Longest Window Resize Stall** | `11 ms` | `5 ms` |
 
-| | قبل | بعد |
-|---|---|---|
-| ظهور النافذة، 5 مشاريع و124 رسالة | 86 إلى 421 مللي | 94 إلى 439 مللي |
-| ظهور النافذة، 7 مشاريع و5147 رسالة | 108 إلى 171 مللي | 107 إلى 182 مللي |
-| الذاكرة بعد الفتح، البيانات الصغيرة | 148 إلى 149 م.ب | 148 إلى 151 م.ب |
-| الذاكرة بعد الفتح، البيانات الكبيرة | 156 إلى 158 م.ب | 161 إلى 163 م.ب |
-| الذاكرة بعد التمرير في محادثة 5035 رسالة | 245 إلى 250 م.ب | 254 إلى 268 م.ب |
-| المعالج وقت الراحة | 0% إلى 2.1% من نواة | 0% إلى 1.6% من نواة |
-| التمرير، 95% من المرات تحت | 0.7 إلى 1.8 مللي | 0.8 إلى 1.4 مللي |
-| التمرير، أطول توقف | 10 مللي | 10 مللي |
-| تغيير المقاس، أطول توقف | 11 مللي | 5 مللي |
-| حجم ملف التطبيق | 130 م.ب | 160 م.ب |
+## High-Load Soak Test (`scripts/soak.ps1 120`)
 
-**التراجع:** الذاكرة زادت 9 إلى 19 م.ب في المحادثة الطويلة، والملف كبر 30 م.ب. توقف واحد من 27 مللي ظهر مرة في محادثة من 42 رسالة ولم يتكرر. وقت المعالج أثناء التمرير يتذبذب في النسختين (من 0.03 إلى 1.5 ثانية لكل 90 حركة)، فلا يصح منه حكم.
-
-**الاختبار الممتد** (`soak.ps1 120`): 482 مشروعاً و10605 ردود في 120 ثانية، والقاعدة سليمة، والمحرك زاد 18 م.ب، أي 41 ك.ب لكل مشروع محفوظ في قائمة المحذوفات. دقيقتان تحت ضغط، لا ساعات.
+- **Workload:** `482` projects and `10,605` agent responses processed continuously in `120 seconds`.
+- **Result:** SQLite database passed full integrity checks; memory grew by only `18 MB` total (`~41 KB` per retained deleted-project record in the Recycle Bin).

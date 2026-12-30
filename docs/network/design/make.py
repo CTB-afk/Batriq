@@ -1,6 +1,6 @@
-import re,pathlib
+import os,re,pathlib
 from film import film,R
-K=pathlib.Path(r"C:/Users/ctbafk/.codex/visualizations/2026/12/24/01a2a82b-50e3-7630-ad83-d70bb6390213/Batriq-Studio-Kit/Library/Team/SVG")
+K=pathlib.Path(os.environ.get("BATRIQ_STUDIO_KIT_SVG","Batriq-Studio-Kit/Library/Team/SVG"))
 s=open('main.tpl',encoding='utf8').read()
 def sym(m,p):
     t=(K/f'{m}-{p}.svg').read_text(encoding='utf8'); b=re.search(r'<svg[^>]*>(.*)</svg>',t,re.S).group(1)

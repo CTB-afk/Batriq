@@ -1,80 +1,78 @@
-# إضافات المجلس · Batriq add-ons (SDK 1.1)
+# Batriq Add-on SDK (`v1.1`) & MCP Integration
 
-إضافة المجلس ملف JSON واحد: وصفها، أدواتها، وبرنامجها بجافاسكربت. عضو الفريق يطلب الأداة، والمجلس يشغّلها بعد إذن صاحب المشروع.
+A Batriq add-on is a lightweight, sandboxed extension defined by a JSON manifest (`addon.json`) and a JavaScript module (`main.js`) — or packaged into a single distributable `.batriq` JSON file. Council agents can request add-on tools during a task, and Batriq executes every capability check inside the Rust runtime before granting access.
 
-مثالان كاملان: [`sdk/examples/word-counter`](../sdk/examples/word-counter) (إصدار 1.0) و[`sdk/examples/csv-summary`](../sdk/examples/csv-summary) (إصدار 1.1).
+Complete working examples:
+- [`sdk/examples/word-counter`](../sdk/examples/word-counter) (SDK `1.0`)
+- [`sdk/examples/csv-summary`](../sdk/examples/csv-summary) (SDK `1.1`)
 
-## ابدأ
+---
 
-1. سوِّ مجلداً فيه `addon.json` و`main.js`.
-2. في المجلس: **المهارات ← الأدوات ← أضف إضافة… ← مجلد أسويه الآن…**
-3. اضغط **جرّبها معزولة**. تشتغل على ملفات تجريبية، وترى وش طلبت ووش ردت، وما ينكتب شيء.
-4. للمشاركة: ملف واحد فيه كل ما في `addon.json`، وبدل `main` ضع `code` وفيه نص البرنامج. احفظه بامتداد `.batriq` أو `.json`.
+## Quickstart
 
-## addon.json
+1. Create a folder containing `addon.json` and `main.js`.
+2. In Batriq, open **Skills → Tools → Add an add-on… → A folder I am developing…**
+3. Click **Test in Sandbox**. The add-on runs against temporary sample files so you can inspect every `host.*` call and return value without modifying real project files.
+4. To share as a single file, inline your JavaScript source into the `"code"` field of `addon.json` (instead of `"main"`) and save as `<name>.batriq` or `<name>.json`.
 
-| الحقل | لازم | معناه |
-|---|---|---|
-| `batriq` | نعم | إصدار هذه القواعد الذي كتبت له: `"1.0"` أو `"1.1"` |
-| `id` | نعم | حروف إنجليزية صغيرة وأرقام وشرطة، من 2 إلى 41. لا يتغير بين الإصدارات |
-| `version` | نعم | ثلاثة أرقام: `1.0.0`. محتوى جديد يعني رقماً جديداً |
-| `name`, `about` | الاسم | `{ "ar": "…", "en": "…" }` |
-| `author`, `license`, `home` | لا | تظهر لصاحب الجهاز قبل التركيب |
-| `needs` | لا | `read` قراءة، `write` كتابة، `web` إنترنت. كل واحد يوافق عليه وحده |
-| `hosts` | مع `web` | المواقع بأسمائها، حتى 10. لا يُفتح غيرها |
-| `main` / `code` | مع الأدوات | اسم ملف البرنامج في المجلد، أو نص البرنامج في الملف الواحد |
-| `tools` | لا | حتى 40 أداة |
-| `skills`, `staff`, `crews`, `templates` | لا | مهارات ووكلاء وفرق وقوالب تأتي مع الملف. اعملها من **القوالب ← صدّر…** |
+---
 
-كل أداة: `name`، `about`، `needs` (جزء من صلاحيات الإضافة)، و`input` بصيغة JSON Schema. الوصف وصف فقط: السطور المكتوبة كأوامر للعضو تُحذف، ويُقال لصاحب الجهاز كم سطراً حُذف.
+## `addon.json` Manifest Reference
 
-## main.js
+| Field | Required | Description |
+| :--- | :---: | :--- |
+| `batriq` | Yes | Target SDK contract version: `"1.0"` or `"1.1"` |
+| `id` | Yes | Stable lowercase slug (`a-z`, `0-9`, `-`, length `2..=41`) |
+| `version` | Yes | Semantic version (`"1.0.0"`). Content changes require bumping the version |
+| `name`, `about` | `name` | Localized metadata object: `{ "en": "…", "ar": "…" }` |
+| `author`, `license`, `home` | No | Shown to the user prior to installation |
+| `needs` | No | Requested permissions subset: `"read"`, `"write"`, `"web"` (each toggled independently by the user) |
+| `hosts` | With `web` | Explicit allowlist of up to 10 `https` domain names; all other hosts are blocked |
+| `main` / `code` | With `tools` | Relative JS filename (`main`) or inlined JS source string (`code`) |
+| `tools` | No | Array of up to 40 tool definitions (`name`, `about`, `needs`, and JSON Schema `input`) |
+| `skills`, `staff`, `crews`, `templates` | No | Bundled skills, virtual specialists, crews, and project templates |
 
-```js
+> **Prompt-Injection Filtering:** Tool descriptions are strictly descriptive. Lines phrased as imperative instructions aimed at hijacking the AI model are automatically stripped at load time, and the user is shown how many lines were sanitized.
+
+---
+
+## Writing Tools (`main.js`)
+
+```javascript
 batriq.tool("words", async (args, host) => {
   const text = await host.read(args.file);
-  return { file: args.file, words: text.split(/\s+/).length };
+  return { file: args.file, words: text.trim().split(/\s+/).length };
 });
 ```
 
-`batriq.sdk` هو الإصدار الذي كتبت له. ما ترجعه الأداة نص أو شيء يتحول إلى JSON. الخطأ يُرمى بـ `throw new Error("…")` ويصل للعضو كما هو.
+- `batriq.sdk` exposes the active SDK version string.
+- Return a string or any JSON-serializable value. Throw `new Error("…")` to report a structured tool error back to the requesting agent.
 
-| الطلب | منذ | الصلاحية | حدوده |
-|---|---|---|---|
-| `await host.read(path)` | 1.0 | `read` | ملف نصي داخل المشروع، حتى 2 ميغابايت، وليس من الممنوع قراءته |
-| `await host.write(path, text)` | 1.0 | `write` | ملف نصي داخل المشروع، حتى 1 ميغابايت، وقبله نقطة رجوع |
-| `await host.fetch(url)` | 1.0 | `web` | قراءة نص بـ https من موقع مكتوب في `hosts` |
-| `await host.list()` | 1.1 | `read` | قائمة بمسارات ملفات المشروع، حتى 2000 |
+### Host Capabilities (`host.*`)
 
-كل طلب يُفحص داخل المحرك لحظة تنفيذه. إذا لم يُسمح به يرمي خطأ مفهوماً، ويمكن للإضافة أن تلتقطه وتكمل.
+| Method | Since | Required Permission | Enforced Limits |
+| :--- | :---: | :---: | :--- |
+| `await host.read(path)` | `1.0` | `read` | UTF-8 text file inside project root, `<= 2 MB`, respecting forbidden-file rules |
+| `await host.write(path, text)` | `1.0` | `write` | UTF-8 text file inside project root, `<= 1 MB`, creates an automatic restore checkpoint first |
+| `await host.fetch(url)` | `1.0` | `web` | `https` text fetch strictly restricted to domains listed in `hosts` |
+| `await host.list()` | `1.1` | `read` | Lists allowed project-relative file paths (up to `2,000` entries) |
 
-### الحدود
+---
 
-- تشتغل في متصفح مخفي بملف شخصي فارغ. لا إنترنت مباشراً، ولا Node، ولا وصول للجهاز.
-- 20 ثانية بين طلب وآخر، ودقيقتان للأداة كلها، و200 طلب.
-- يصل للعضو حتى 24,000 حرف من النتيجة، ومعاملتها معاملة نص خارجي وليست تعليمات.
-- العضو يطلب حتى 4 أدوات في المرة، و4 مرات في الرد.
+## Sandbox Boundaries & User Controls
 
-## ما يراه صاحب الجهاز
+- **Zero-Network Isolated Runtime:** Add-ons execute inside a hidden, empty-profile browser sandbox with **no direct network access, no Node.js APIs, and no filesystem access**. Every `host.*` request crosses an IPC boundary and is authorized live by the Rust runtime.
+- **Resource Limits:** `20s` max idle gap between host calls, `2 minutes` total wall time per invocation, max `200` host calls, and `24,000` characters returned to the model (tagged as untrusted external output).
+- **No Silent Permission Escalation:** Every installed tool defaults to **"Ask Me"** (*Allow* / *Ask Me* / *Deny*). Upgrading an add-on never grants permissions that the previous version did not hold, up to 8 prior versions are retained for one-click rollback, and unexpected on-disk tampering disables the add-on immediately.
 
-- قبل التركيب: الاسم، من كتبها، الرخصة، بصمة الملف، وكل صلاحية بمفتاحها. المجلس لا يستطيع إثبات هوية الكاتب، ويقول ذلك.
-- بعده: كل أداة على «اسمح» أو «اسألني» أو «لا». البداية «اسألني».
-- الأداة التي ينقصها إذن تظهر متوقفة بسببها، ولا تُعرض على الأعضاء.
-- إصدار جديد لا يأخذ صلاحية لم تكن للقديم. وآخر 8 إصدارات محفوظة للرجوع.
-- إذا تغيّر ملف الإضافة على القرص بعد تركيبه توقفت.
+---
 
-## الإصدارات والتوافق
+## Model Context Protocol (MCP) Servers
 
-- الرقم الأول (`1`): إذا زاد، فالإضافات القديمة تُرفض برسالة واضحة.
-- الرقم الثاني: إضافات فقط. إضافة كُتبت لـ`1.0` تشتغل على `1.1`، ولا ترى `host.list` لأنه لم يكن موجوداً لها.
-- إضافة تحتاج رقماً أحدث من نسخة المجلس تُرفض قبل التركيب.
+Batriq also connects to standard **MCP servers** over local `stdio` subprocesses or `Streamable HTTP` endpoints (**Skills → Tools**). Unlike sandboxed `.batriq` JavaScript add-ons, external MCP binaries run with your OS user privileges — Batriq clearly discloses this distinction in the UI and sets every discovered MCP tool to **"Ask Me"** by default.
 
-الاختبارات التي تحرس هذا: `cargo test -p batriq-core hub` (قراءة الملف والإصدارات)، `cargo test -p batriq-system --test mcp` (العزل و`host.list`)، و`cargo test -p batriq-runtime --test hub` (الأذونات والرجوع والمنع).
+## Contract Verification Tests
 
-## خوادم MCP
-
-هذه ليست إضافات معزولة. تشتغل بصلاحيات حسابك، ولا يستطيع المجلس عزلها. يدعم برنامجاً على الجهاز (stdio) أو عنواناً (Streamable HTTP). لا يدعم النقل القديم HTTP+SSE، ولا تسجيل الدخول بـ OAuth، ولا الخوادم التي تطلب معلومات أثناء العمل. كل أداة تبدأ على «اسألني».
-
-## In short (English)
-
-An add-on is one JSON file: its words, its tools and a JavaScript program that calls `batriq.tool(name, async (args, host) => …)`. It runs in a hidden browser with no network and no files. `host.read`, `host.write`, `host.fetch` (1.0) and `host.list` (1.1) are asked of the app one at a time, and each is checked against what the owner allowed at that moment. New versions never gain a permission the owner did not give. Start from the two folders in `sdk/examples`, and try them from **Skills → Tools → Add an add-on… → A folder I am making…**
+- `cargo test -p batriq-core hub` — Manifest validation & SDK version compatibility
+- `cargo test -p batriq-system --test addon` & `--test mcp` — Sandbox isolation & `host.*` enforcement
+- `cargo test -p batriq-runtime --test hub` — Permission revocation, tampering checks & version rollback
